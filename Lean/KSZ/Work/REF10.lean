@@ -60,8 +60,9 @@ theorem response_toSeed_raise (K : Kernel) (q : Times) (f : IN04.NW) (c y : ℚ)
     rw [toSeed_raise_height_mem f c hi]
   rw [h1, response_shift]
 
-/-- Countability of rational positive-duration time pairs. -/
-instance : Countable Times := by
+/-- Local countability of rational positive-duration time pairs (avoids duplicating `KSZ.Moving`'s
+global `Countable Times` instance). -/
+private local instance : Countable Times := by
   refine Function.Injective.countable (f := fun q : Times => (q.s, q.t)) ?_
   rintro ⟨s₁, t₁, h₁⟩ ⟨s₂, t₂, h₂⟩ e
   cases e
