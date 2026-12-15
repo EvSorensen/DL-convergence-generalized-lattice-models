@@ -409,13 +409,13 @@ Deduce convergence of the interpolated exponential fields from DV graph converge
 <a id="ref-06"></a>
 ### REF-06 · Prove stationary Brownian evolution with drift and its height mean
 
-§§5–6.1, (T3), including the scaled mean formula · **Requires** [REF-02](#ref-02), [REF-03](#ref-03), [REF-05](#ref-05), [LAT-90](#lat-90), [CMP-06](#cmp-06)
+§§5–6.1, (T3), including the scaled mean formula · **Requires** [REF-02](#ref-02), [REF-03](#ref-03), [REF-05](#ref-05), [CMP-04](#cmp-04)
 
-Specialize the moving-drift invariance and mean result from CMP-06 to the exponential limit. Pass from rational durations to positive real durations using continuity and a uniform integrability bound on compact time intervals, or use reference scaling and skew symmetry with the deterministic height shift.
+Obtain the unit-time pinned law from symmetric balance for the exponential limit. Establish a finite first moment, compare the two-unit mean from independent composition with its value from reference scaling, and use scaling and skew symmetry to recover all durations and drifts. Reuse the drift convention from CMP-04.
 
 **Review** — For every real m and h>0 show the entire repinned output has law B_m and E[P_h B_m(0)]=h m²/4. Supply a centering or stationarity argument for the zero-drift mean, and justify extension from rational to real h wherever used.
 
-**Start** [WalkForward](../Lean/KSZ/WalkForward.lean), [Conclusion](../Lean/KSZ/Conclusion.lean), [PaperEstimates](../Lean/KSZ/PaperEstimates.lean), [ReferenceFar](../Lean/KSZ/ReferenceFar.lean)
+**Start** [SymmetricLimit](../Lean/KSZ/SymmetricLimit.lean), [ReferenceForward](../Lean/KSZ/ReferenceForward.lean), [ReferenceTail](../Lean/KSZ/ReferenceTail.lean), [SectionLaw](../Lean/KSZ/SectionLaw.lean)
 
 **Own** `Lean/KSZ/Work/REF06.lean`
 
