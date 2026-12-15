@@ -1,0 +1,14 @@
+{
+  "module": "KSZ.Work.REF05",
+  "exports": [
+    "KSZ.Work.REF05.graph_value_tendsto",
+    "KSZ.Work.REF05.Matches",
+    "KSZ.Work.REF05.field_eval_tendsto",
+    "KSZ.Work.REF05.tendsto_of_moving_eval",
+    "KSZ.Work.REF05.field_tendsto",
+    "KSZ.Work.REF05.convergence",
+    "KSZ.Work.REF05.symmetricModelLimit",
+    "KSZ.Work.REF05.reference"
+  ],
+  "review": "Checked against ksz.tex §6.1 (lem:reference) and the graph version of DV Corollary 16.1 in IN03. At each strictly forward limiting pair the embedding weight is positive, so graph convergence fixes the height along every moving sequence of matched vertices. REF04 supplies eventual feasibility and simultaneous score matching at N = n + 1. The sixteen interpolation vertices give compact-open convergence for each such sequence. The decreasing closed graph events for a closed kernel event then give the full weak limit by Portmanteau. This replaces the intermediate tightness and subsequence argument for the exponential model only. The proof uses IN03.Source DL and specializes to the law REF01.DL dov for dov : IN02.Source A. The existing symmetric PC witness yields SymmetricModelLimit for REF-06, REF-07, REF-08 and REF-90. No coupling, midpoint hypothesis, general KSZ identification or additional input is assumed."
+}
