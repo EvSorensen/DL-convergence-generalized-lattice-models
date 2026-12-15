@@ -1,5 +1,6 @@
 import KSZ.Work.IN04
 import KSZ.Work.REF01
+import KSZ.Work.REF02
 import KSZ.Characterization
 import KSZ.ReferenceFar
 
@@ -19,16 +20,11 @@ from continuous KSZ kernels:
 * Each positive-duration action factors measurably through the rational slab
   array of its own interval, including the fixed fallback off the measurable
   good-profile event.
-* Subquadratic upper growth for the reference law `DL` follows from
-  `UniformReferenceBoxes DL` (via `ReferenceBoxes.dyadic` and
-  `DyadicTail.upperLaw`, or directly from `UpperLaw DL`), and is transferred
-  jointly with the whole profile law to any candidate `μ` satisfying
-  `SameWedges μ DL`, yielding a single countable simultaneous event over all
-  positive rational intervals and `IN04.NW` seeds.
-
-NOTE on `REF-02` (#38): once `UniformReferenceBoxes (REF01.DL dov)` lands on
-`main`, the general results below parameterized by `UniformReferenceBoxes DL`
-specialize immediately to `REF01.DL dov`.
+* Subquadratic upper growth for the DOV reference law `REF01.DL dov` follows
+  from `REF02.uniform dov` (via `REF02.upper dov`), and is transferred jointly
+  with the whole profile law to any candidate `μ` satisfying
+  `SameWedges μ (REF01.DL dov)`, yielding a single countable simultaneous event
+  over all positive rational intervals and `IN04.NW` seeds.
 -/
 
 open MeasureTheory ProbabilityTheory Set Filter Topology
@@ -1208,14 +1204,30 @@ theorem identDistrib_op_of_sameWedges {μ DL : Law} (hw : SameWedges μ DL)
   rw [hcomp, ← Measure.map_map measurable_profileToState (measurable_rationalWedge q f),
     ← Measure.map_map measurable_profileToState (measurable_rationalWedge q f), hmap]
 
-/-- Specialization hook for the DOV reference law `REF01.DL dov`, waiting only on
-`UniformReferenceBoxes (REF01.DL dov)` from REF-02 (#38). -/
+/-- Reference specialization for `REF01.DL dov` using `REF02.upper dov`: every positive
+rational interval and `IN04.NW` seed almost surely lies in `GoodProfile`. -/
+theorem ae_goodProfile_DL {A : IN02.SheetLaw} (dov : IN02.Source A)
+    (q : Times) (f : IN04.NW) :
+    ∀ᵐ L ∂(REF01.DL dov : Measure Kernel), rationalWedge q f L ∈ GoodProfile :=
+  ae_goodProfile_of_uniformBoxes (REF02.uniform dov) q f
+
+/-- Simultaneous probability-1 event under the DOV reference law `REF01.DL dov`. -/
+theorem ae_simultaneousGood_DL {A : IN02.SheetLaw} (dov : IN02.Source A) :
+    ∀ᵐ L ∂(REF01.DL dov : Measure Kernel), SimultaneousGood L :=
+  ae_simultaneousGood_of_uniformBoxes (REF02.uniform dov)
+
+/-- Simultaneous probability-1 event under any candidate law `μ` satisfying
+`SameWedges μ (REF01.DL dov)`, with no additional growth or tail hypothesis on `μ`. -/
+theorem ae_simultaneousGood_of_sameWedges_DL {A : IN02.SheetLaw} (dov : IN02.Source A)
+    {μ : Law} (hw : SameWedges μ (REF01.DL dov)) :
+    ∀ᵐ K ∂(μ : Measure Kernel), SimultaneousGood K :=
+  ae_simultaneousGood_of_uniformBoxes_sameWedges (REF02.uniform dov) hw
+
+/-- Combined reference and candidate simultaneous event for the DOV reference law `REF01.DL dov`. -/
 theorem ae_simultaneousGood_reference {A : IN02.SheetLaw} (dov : IN02.Source A)
-    (hboxes : UniformReferenceBoxes (REF01.DL dov)) {μ : Law}
-    (hw : SameWedges μ (REF01.DL dov)) :
+    {μ : Law} (hw : SameWedges μ (REF01.DL dov)) :
     (∀ᵐ L ∂(REF01.DL dov : Measure Kernel), SimultaneousGood L) ∧
     (∀ᵐ K ∂(μ : Measure Kernel), SimultaneousGood K) :=
-  ⟨ae_simultaneousGood_of_uniformBoxes hboxes,
-    ae_simultaneousGood_of_uniformBoxes_sameWedges hboxes hw⟩
+  ⟨ae_simultaneousGood_DL dov, ae_simultaneousGood_of_sameWedges_DL dov hw⟩
 
 end KSZ.Work.REF10
