@@ -1,0 +1,22 @@
+{
+  "module": "KSZ.Work.REF02",
+  "exports": [
+    "KSZ.Work.REF02.box",
+    "KSZ.Work.REF02.unit",
+    "KSZ.Work.REF02.restored",
+    "KSZ.Work.REF02.unit_boxes",
+    "KSZ.Work.REF02.normalized",
+    "KSZ.Work.REF02.normalized_boxes",
+    "KSZ.Work.REF02.real_boxes",
+    "KSZ.Work.REF02.spatial_growth",
+    "KSZ.Work.REF02.uniform",
+    "KSZ.Work.REF02.boxes",
+    "KSZ.Work.REF02.dyadic",
+    "KSZ.Work.REF02.origin",
+    "KSZ.Work.REF02.square",
+    "KSZ.Work.REF02.upper",
+    "KSZ.Work.REF02.linear",
+    "KSZ.Work.REF02.far"
+  ],
+  "review": "Compared §6.1 (T2) with DOV Lemma 10.2 and Corollary 10.7. The normalized constants precede every real positive duration, both unit interval locations and the threshold. Restoring the parabola cancels the shear correction. At duration q³ the squared covering count for physical boxes is absorbed uniformly as q tends to zero. Both signs of logarithmic spatial growth hold almost surely at each fixed real pair. Only IN02.Source for the specified Airy sheet, with the same witness as REF-01."
+}
