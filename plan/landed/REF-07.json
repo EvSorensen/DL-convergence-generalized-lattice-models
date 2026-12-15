@@ -1,0 +1,19 @@
+{
+  "module": "KSZ.Work.REF07",
+  "exports": [
+    "KSZ.Work.REF07.revNoise_preserving",
+    "KSZ.Work.REF07.flip_of_convergence",
+    "KSZ.Work.REF07.reversal",
+    "KSZ.Work.REF07.flip_apply",
+    "KSZ.Work.REF07.spatialTranspose",
+    "KSZ.Work.REF07.reflected_section",
+    "KSZ.Work.REF07.TransposeBrownianEvolution",
+    "KSZ.Work.REF07.transpose_of_forward",
+    "KSZ.Work.REF07.TransposeBrownianEvolution.increments",
+    "KSZ.Work.REF07.TransposeBrownianEvolution.equilibrium",
+    "KSZ.Work.REF07.TransposeBrownianEvolution.height",
+    "KSZ.Work.REF07.reference",
+    "KSZ.Work.REF07.transpose"
+  ],
+  "review": "Checked lem:reference (§6.1) and the CMP-15 TransposeEquilibrium interface. Reversal exchanges the endpoints and negates time and space. Rotating the product noise preserves its law. The endpoint difference for finitely many rounded sites tends to zero in probability by REF-04. Moving evaluation and equality of finite-dimensional laws give FlipInvariant for any subsequential exponential limit, hence for the DV target by REF-05. No DOV reversal or reversal assumption on a candidate law enters this step. At fixed duration h the spatial transpose is the reflected section of the translated flip. Reflecting the independent Brownian input and the output changes −m back to m and keeps the pin fixed. REF-06 then gives the full repinned law, integrability and mean h m²/4 for h > 0 and all real drifts. Zero-drift increments cover every real h ≥ 0, including the identity at zero. The reference specialization uses TwoSided W, IN02.Source A and IN03.Source (REF01.DL dov)."
+}
