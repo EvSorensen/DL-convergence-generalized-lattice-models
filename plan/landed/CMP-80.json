@@ -1,0 +1,29 @@
+{
+  "module": "KSZ.Work.CMP80",
+  "exports": [
+    "KSZ.SectionCopies.moving_map",
+    "KSZ.SectionCopies.joint_subseq",
+    "KSZ.SectionCopies.groups_limit",
+    "KSZ.SectionCopies.Groups.pair",
+    "KSZ.SectionCopies.agreement_limit",
+    "KSZ.SectionCopies.read_continuous",
+    "KSZ.SectionCopies.read_groups",
+    "KSZ.SectionCopies.of_resampling",
+    "KSZ.SectionCopies.transfer",
+    "KSZ.SectionCopies.sectionPath_apply",
+    "KSZ.SectionCopies.sectionPath_weak",
+    "KSZ.SectionCopies.apart_iff_disjoint",
+    "KSZ.SectionCopies.separated_iff",
+    "KSZ.SectionCopies.rounded_eventually",
+    "KSZ.SectionCopies.rounded_tendsto",
+    "KSZ.SectionCopies.localized_of_approximation",
+    "KSZ.SectionCopies.Localized.spec",
+    "KSZ.SectionCopies.localized_of_resampling",
+    "KSZ.SectionCopies.independent_joint",
+    "KSZ.SectionCopies.Localized.mono",
+    "KSZ.SectionCopies.localized_of_one_le",
+    "KSZ.SectionCopies.t4_of_large_radii",
+    "KSZ.SectionCopies.t4_of_approximations"
+  ],
+  "review": "§5.1, normalization and final weak-limit paragraph, and (T4) in §1.3. For each fixed finite family, marginal tightness gives one joint subsequential limit. Finite product factorization passes to the limit for every separated collection of groups. Portmanteau at each positive uniform tolerance gives exact whole-path agreement off the same per-center failure budget. The time mesh tends to h, and closed enlarged groups require strict cross-distances greater than 2R. Independent copies cover bounded radii by increasing the prefactor alone. No external inputs. CMP-03 still needs the finite-scale couplings and estimates from CMP-01, CMP-02 and deletion along a weakly convergent subsequence."
+}
