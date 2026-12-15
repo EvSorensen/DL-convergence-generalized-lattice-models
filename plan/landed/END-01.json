@@ -1,0 +1,8 @@
+{
+  "module": "KSZ.Work.END01",
+  "exports": [
+    "KSZ.Work.END01.reference",
+    "KSZ.Work.END01.convergence"
+  ],
+  "review": "Compared §§6.1 and 6.8 with the reference arguments of Model.kszConvergence. REF80 supplies the four comparison properties. REF91 uses REF01 for translations, slab independence and composition, REF02 for boxes, REF05 for the symmetric exponential limit at the same DOV law via DV, and the DZ specialization for characterization. LandscapeInputs derives reference balance via the symmetric limit and square tail. No candidate reversal, pair equality or extra uniqueness assumption. The model PC hypothesis, Midpoints, VertexSharp and BarrierInputs for every subsequential limit remain explicit for END-02."
+}
