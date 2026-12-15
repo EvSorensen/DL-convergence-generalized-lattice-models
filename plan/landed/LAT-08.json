@@ -1,0 +1,15 @@
+{
+  "module": "KSZ.Work.LAT08",
+  "exports": [
+    "KSZ.Work.LAT08.excess_allowance_step",
+    "KSZ.Work.LAT08.stepSize",
+    "KSZ.Work.LAT08.sizeAt",
+    "KSZ.Work.LAT08.point_lower_moment",
+    "KSZ.Work.LAT08.point_moment",
+    "KSZ.Work.LAT08.shiftNoise",
+    "KSZ.Work.LAT08.height_eq_shiftNoise",
+    "KSZ.Work.LAT08.measurePreserving_shiftNoise",
+    "KSZ.Work.LAT08.point_moment_from"
+  ],
+  "review": "Matched ksz.tex §4.1 (lines 783-803, equation (point)) for general J : TiltWindow b r, IN01.Source, every closed K ⊆ Ioo (b.velocity J.hi) (b.velocity J.lo), every e : Environment, every n = i + j ≥ 1 with i / n ∈ K, and every finite real p ≥ 1. Uses the Minkowski excess-allowance reduction (excess_allowance_step, documented in docs/proof-routes/LAT-08.md) to convert LAT07.restart into the linear subharmonic inequality e_p(z)^p ≤ E[e_p(W)^p] for e_p(w) = (r_p(w) - D p (w.1+w.2)^(1/3))_+, proves deterministic strict geometric size shrinkage up to the bounded-size threshold n₁ = max n₀ (⌈2/lam⌉ + 2), propagates finitely supported surviving and first-exit masses across layer sets via LAT07.nextSiteKernel, bounds first-exit probability at step j by C₄ exp(-c₃ n_j) via transition thresholds θ_r = c₂ (n_j / n_r)^(1/6) and LAT07.restart's uniform cubic landing tail, bounds outside-cone and bounded-size costs via LAT06.point_lower_moment_crude_zero summing disjoint pth-moment costs before taking the pth root (point_lower_moment), combines with LAT06.point_upper_moment_subinterval to prove the full interior L^p point estimate ‖G(0, z) - f(z)‖_p ≤ C p n^(1/3) with MemLp and Integrable (|·|^p) (point_moment), and exports the translation-invariant version for arbitrary sources src : Site (point_moment_from). No extra assumptions, placeholders, or non-standard axioms."
+}
