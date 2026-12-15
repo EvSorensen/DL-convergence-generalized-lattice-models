@@ -1,0 +1,32 @@
+{
+  "module": "KSZ.Work.CMP01",
+  "exports": [
+    "KSZ.StripResampling.marks_law",
+    "KSZ.StripResampling.marks_independent",
+    "KSZ.StripResampling.retained",
+    "KSZ.StripResampling.fresh",
+    "KSZ.StripResampling.resample_law",
+    "KSZ.StripResampling.draw_meas",
+    "KSZ.StripResampling.draw_marginals",
+    "KSZ.StripResampling.draw_groups",
+    "KSZ.StripResampling.slabSpace_pos",
+    "KSZ.StripResampling.station_eq_slab",
+    "KSZ.StripResampling.rounded_section",
+    "KSZ.StripResampling.Neighbor.error",
+    "KSZ.StripResampling.coord_vertex",
+    "KSZ.StripResampling.neighbor_coord",
+    "KSZ.StripResampling.slabSpace_tendsto",
+    "KSZ.StripResampling.neighbors_in_strip",
+    "KSZ.StripResampling.translate_coord",
+    "KSZ.StripResampling.vertical_eq_slab",
+    "KSZ.StripResampling.neighbors_feasible",
+    "KSZ.StripResampling.rounded_section_error",
+    "KSZ.StripResampling.strip_disjoint",
+    "KSZ.StripResampling.kernelLaw_spec",
+    "KSZ.StripResampling.sectionLaw_spec",
+    "KSZ.StripResampling.approximation_of_good",
+    "KSZ.StripResampling.approximation_of_grid",
+    "KSZ.StripResampling.t4_of_grid"
+  ],
+  "review": "§5.1. Independent arrays come from an injective reindexing of the given iid law. The copy keeps the original marks throughout its closed strip and uses fresh marks elsewhere. The marginals and mutual independence of arbitrarily many separated groups hold already for full fields. Both adjacent start and terminal stations are eventually in the strip and all four pairs are reachable. The change to slab units is exact, with at most half a mesh of translation error. No external inputs. The conditional reduction t4_of_grid uses CMP-80 and still requires the one-center grid estimate from the exterior deficit and deletion in CMP-02 and CMP-03."
+}
