@@ -1,0 +1,21 @@
+{
+  "module": "KSZ.Work.CMP04",
+  "exports": [
+    "KSZ.Model.Stationary.MovingTilt.row",
+    "KSZ.Model.Stationary.MovingTilt.row_eq",
+    "KSZ.Model.Stationary.MovingTilt.param_eq",
+    "KSZ.Model.Stationary.MovingTilt.admissible",
+    "KSZ.Model.Stationary.MovingTilt.row_pc",
+    "KSZ.Model.Stationary.MovingTilt.addSlope",
+    "KSZ.Model.Stationary.MovingTilt.continuous_addSlope",
+    "KSZ.Model.Stationary.MovingTilt.law",
+    "KSZ.Model.Stationary.MovingTilt.law_zero",
+    "KSZ.Model.Stationary.MovingTilt.convergence",
+    "KSZ.Model.Stationary.MovingTilt.excess",
+    "KSZ.Model.Stationary.MovingTilt.excess_open",
+    "KSZ.Model.Stationary.MovingTilt.envelope",
+    "KSZ.Model.Stationary.MovingTilt.maximal",
+    "KSZ.Model.Stationary.MovingTilt.tight_intercept"
+  ],
+  "review": "§5.2, ksz.tex lines 1159–1181. For PC and TwoSided W, the original plane and scales give slope 2αθ and variance rate two. Eventual admissibility, station rounding, independence of disjoint blocks across zero and the θ = 0 identity are explicit. The two-sided exponential envelope gives a uniform tight intercept and the displayed compact bound after interpolation. No external inputs. Independent kernel and variational output remain CMP-05."
+}
