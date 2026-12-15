@@ -15,6 +15,10 @@ Read [Lean/GOAL.md](Lean/GOAL.md), [the assumptions](docs/assumptions.md), the r
 - Use only the four permitted external inputs as visible typed parameters. No `sorry`, `admit`, local axioms, unreviewed oracle dependencies or circular assumptions. Check inherited assumptions in structures and typeclasses.
 - Leave the manuscript, historical artifacts, pins and plan alone during proof work. Separate interface or dependency changes for review. Avoid `lake update`.
 
+## When the proof differs from the manuscript
+
+If Lean uses a different mathematical argument or changes which hypotheses or intermediate results are needed, add or update `docs/proof-routes/<ID>.md` in the same PR. This note belongs to your package. Follow the [proof route guide](docs/proof-routes/README.md) and link the note in your handoff. Skip routine implementation details. Flag any unresolved mismatch explicitly. Keep manuscript and plan edits separate.
+
 ## Handoff
 
 Run the [checks](docs/verification.md) from the root. Give the exact fully qualified exports, source correspondence, residual assumptions and test results. Include a [completion record](CONTRIBUTING.md#completion-records) only for finished work. If blocked, state the smallest missing lemma and leave the package open. A passing build alone cannot establish that the statement is correct.

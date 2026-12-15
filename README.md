@@ -19,6 +19,8 @@ Without GitHub access, omit `--github` and ask the coordinator to check claims. 
 
 ## How the proof fits together
 
+The [proof route notes](docs/proof-routes/) record where the Lean argument differs from the manuscript and what the authors might simplify.
+
 ```mermaid
 flowchart TD
   KSZ["First KSZ paper"] --> LAT["Lattice bounds and tightness"]

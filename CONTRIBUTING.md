@@ -25,6 +25,10 @@ If several packages need the same definition, settle the type in the claim threa
 
 For a proposed upstream import, provide the source URL, exact version, license, local type comparison and axiom report. See the [reuse guide](docs/reuse.md). Keep dependency changes in their own reviewed PR.
 
+## Alternative proofs
+
+When a mathematical argument or its dependencies differ from the paper, include a [proof route note](docs/proof-routes/README.md) for your package. Link it in the PR and check its conclusion against the exported Lean type. A note can document partial progress independently of the completion record.
+
 ## Completion records
 
 A finished package PR includes one small file at `plan/landed/<ID>.json`. This example illustrates the format only. Replace the illustrative export and review with the actual results.
