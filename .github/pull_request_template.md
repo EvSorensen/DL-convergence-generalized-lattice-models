@@ -15,3 +15,10 @@ For a package PR, put its bracketed ID in the title and link the claim issue. In
 - [ ] I report the result of `python3 scripts/verify.py` or explain what remains unverified.
 - [ ] I identified any edits to a shared interface, dependency pin or historical artifact.
 - [ ] For a completed package I included its result record and requested a statement review.
+
+## Handoff
+
+Keep incomplete work in draft. Mark completed work ready for review once prerequisites land. Leave merging to the designated integration agent or human maintainers under Option B in CONTRIBUTING.md.
+
+- Independent statement review (reviewer and outcome, or pending)
+- Human approval under step 8b (external assumptions, shared foundational definitions, verification infrastructure or final theorem statement). State whether applicable and link any approval.
