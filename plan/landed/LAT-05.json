@@ -1,0 +1,28 @@
+{
+  "module": "KSZ.Work.LAT05",
+  "exports": [
+    "KSZ.Model.TiltWindow.exists_around_zero",
+    "KSZ.Model.TiltWindow.velocity_tilt",
+    "KSZ.Model.TiltWindow.tilt_velocity",
+    "KSZ.Model.TiltWindow.tilt_lipschitz",
+    "KSZ.Model.TiltWindow.tilt_hasDerivAt",
+    "KSZ.Model.TiltWindow.plane_eq_cgf",
+    "KSZ.Model.TiltWindow.plane_eq_means",
+    "KSZ.Model.TiltWindow.plane_hasDerivAt",
+    "KSZ.Model.TiltWindow.phi_lt_plane",
+    "KSZ.Model.TiltWindow.phi_min",
+    "KSZ.Model.TiltWindow.tangent_bound",
+    "KSZ.Model.TiltWindow.deriv_phi_eq_cgf",
+    "KSZ.Model.TiltWindow.deriv_phi_lipschitz",
+    "KSZ.Model.TiltWindow.phi_contDiff",
+    "KSZ.Model.TiltWindow.second_derivative",
+    "KSZ.Model.TiltWindow.uniform_curvature",
+    "KSZ.Model.TiltWindow.strict_tangent",
+    "KSZ.Model.TiltWindow.cubic_tangent",
+    "KSZ.Model.TiltWindow.shape_unit",
+    "KSZ.Model.TiltWindow.shape_min",
+    "KSZ.Model.TiltWindow.shape_tangent_bound",
+    "KSZ.Model.TiltWindow.shape_strict_bound"
+  ],
+  "review": "§§1.2, 3.2 and 4.1. The tilt interval lies in the common open domain. PC gives a window around zero and strict decrease of velocity. The global tangent bound covers both clamps, with exact second derivative −S²/D on the open velocity range and uniform strict loss on the closed range. The §4.3 cubic error is local to each interior tilt. No external inputs."
+}
