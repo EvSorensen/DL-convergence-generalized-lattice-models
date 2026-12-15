@@ -11,9 +11,10 @@ Both updates preserve a product with the unused differences. The two
 triangles of marks used in these scans miss the strict quadrant interior.
 
 A finite lower set describes the cells already swept. At each flip the
-staircase retains its product law jointly with all marks outside that set
-in the rectangle. The mixed transform uses separately tilted independent
-boundaries and the original noise, without a stationarity restriction.
+staircase retains its product law jointly with all strictly interior marks
+outside that set, including those beyond the rectangle. The mixed transform
+uses separately tilted independent boundaries and the original noise,
+without a stationarity restriction.
 -/
 
 open MeasureTheory ProbabilityTheory KSZ.Model KSZ.Model.Stationary
@@ -98,14 +99,17 @@ private def leftPos (x y : ℤ) (t i : ℕ) : Site := (x-i, y+t+i+1)
 def interiorMarks (x y : ℤ) (ω : Noise) (z : ℕ × ℕ) :=
   ω (x+z.1+1,y+z.2+1)
 
+/-- Cell (i,j) uses the mark at displacement (i+1,j+1) from the apex. -/
+def cellIndex (m n : ℕ) : (Fin m × Fin n) ↪ ℕ × ℕ :=
+  ⟨fun z => (z.1.val,z.2.val),fun _ _ he =>
+    Prod.ext (Fin.ext (congrArg Prod.fst he)) (Fin.ext (congrArg Prod.snd he))⟩
+
 private theorem trim_marks (m n : ℕ) :
     MeasurePreserving (fun w : ℕ × ℕ → ℝ => fun i : Fin m × Fin n => w (i.1.val,i.2.val))
       (iid (ℕ × ℕ) Boundary.uniform) (iid (Fin m × Fin n) Boundary.uniform) :=
   ⟨Measurable.of_eval fun _ => measurable_pi_apply _,
     Measure.map_infinitePi_infinitePi_of_inj (P := fun _ : ℕ × ℕ => Boundary.uniform)
-      (show Function.Injective (fun i : Fin m × Fin n => (i.1.val,i.2.val)) from by
-        intro i j h
-        exact Prod.ext (Fin.ext (congrArg Prod.fst h)) (Fin.ext (congrArg Prod.snd h)))⟩
+      (cellIndex m n).injective⟩
 
 def inside (x y : ℤ) (m n : ℕ) (ω : Noise) (z : Fin m × Fin n) :=
   ω (x+z.1.val+1,y+z.2.val+1)
@@ -713,23 +717,28 @@ private theorem edges_step {F : ℕ → ℕ → ℝ} {X : IN01.Input m n}
       ring
     · simp only [edges,flip,Function.update_of_ne h]
 
-/-- The marked staircase law. At each flip exactly one of the unused sites
-is read. The remaining marks stay independent of the full new edge vector. -/
-theorem route_law {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
+/-- The rectangle may draw its innovations from a larger independent family.
+Each flip consumes just the mark of its cell in that family. -/
+private theorem marked_route {T : Type} [DecidableEq T] {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → IN01.Input m n} {F : Ω → ℕ → ℕ → ℝ}
-    (h : B.ConditionalQuantile r) (hx : MeasurePreserving X P (baseLaw B m n))
+    (h : B.ConditionalQuantile r) (ι : (Fin m × Fin n) ↪ T) (W : Ω → T → ℝ)
+    (hx : MeasurePreserving (fun w => ((X w).1, (X w).2.1, W w)) P
+      ((iid (Fin m) (B.μ : Measure ℝ)).prod
+        ((iid (Fin n) (B.ν : Measure ℝ)).prod (iid T Boundary.uniform))))
+    (hw : ∀ w z, (X w).2.2 z = W w (ι z))
     (hf : ∀ w, IN01.Solves r (X w) (F w))
     {u : Fin m → ℕ} {v : Fin n → ℕ} {S : Finset (Fin m × Fin n)} (hr : Route u v S) :
-    MeasurePreserving (fun w => (edges (F w) u v,unused S (X w).2.2)) P
-      ((edgeLaw B m n).prod (iid {z : Fin m × Fin n // z ∉ S} Boundary.uniform)) := by
+    MeasurePreserving (fun w => (edges (F w) u v,unused (S.map ι) (W w))) P
+      ((edgeLaw B m n).prod (iid {z : T // z ∉ S.map ι} Boundary.uniform)) := by
   let : IsProbabilityMeasure (edgeLaw B m n) := by unfold edgeLaw; infer_instance
   induction hr with
   | start =>
+    rw [Finset.map_empty]
     have h₁ := (measurePreserving_prodAssoc (iid (Fin m) (B.μ : Measure ℝ))
-      (iid (Fin n) (B.ν : Measure ℝ)) (iid (Fin m × Fin n) Boundary.uniform)).symm
+      (iid (Fin n) (B.ν : Measure ℝ)) (iid T Boundary.uniform)).symm
         MeasurableEquiv.prodAssoc
     have h₂ := (MeasurePreserving.id (edgeLaw B m n)).prod
-      (initial_unused (T := Fin m × Fin n))
+      (initial_unused (T := T))
     convert h₂.comp (h₁.comp hx) using 1
     funext w
     refine Prod.ext (Prod.ext ?_ ?_) rfl
@@ -740,14 +749,49 @@ theorem route_law {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
       change F w 0 (j.val+1) - F w 0 j.val = (X w).2.1 j
       rw [(hf w).left,add_sub_cancel_left]
   | @step u v S _ i j hu hv fresh ih =>
-    let T := iid {z : Fin m × Fin n // z ∉ insert (i,j) S} Boundary.uniform
-    have h₁ := (MeasurePreserving.id (edgeLaw B m n)).prod (take_mark S (i,j) fresh)
-    have h₂ := (measurePreserving_prodAssoc (edgeLaw B m n) Boundary.uniform T).symm
+    rw [Finset.map_insert]
+    have hnew : ι (i,j) ∉ S.map ι := by simpa using fresh
+    let R := iid {z : T // z ∉ insert (ι (i,j)) (S.map ι)} Boundary.uniform
+    have h₁ := (MeasurePreserving.id (edgeLaw B m n)).prod (take_mark (S.map ι) _ hnew)
+    have h₂ := (measurePreserving_prodAssoc (edgeLaw B m n) Boundary.uniform R).symm
       MeasurableEquiv.prodAssoc
-    have h₃ := (flip_law h i j).prod (MeasurePreserving.id T)
+    have h₃ := (flip_law h i j).prod (MeasurePreserving.id R)
     convert h₃.comp (h₂.comp (h₁.comp ih)) using 1
     funext w
-    exact Prod.ext (edges_step (hf w) i j hu hv) rfl
+    have he := edges_step (hf w) i j hu hv
+    rw [hw] at he
+    exact Prod.ext he rfl
+
+/-- The marked staircase law. At each flip exactly one of the unused sites
+is read. The remaining marks stay independent of the full new edge vector. -/
+theorem route_law {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
+    {X : Ω → IN01.Input m n} {F : Ω → ℕ → ℕ → ℝ}
+    (h : B.ConditionalQuantile r) (hx : MeasurePreserving X P (baseLaw B m n))
+    (hf : ∀ w, IN01.Solves r (X w) (F w))
+    {u : Fin m → ℕ} {v : Fin n → ℕ} {S : Finset (Fin m × Fin n)} (hr : Route u v S) :
+    MeasurePreserving (fun w => (edges (F w) u v,unused S (X w).2.2)) P
+      ((edgeLaw B m n).prod (iid {z : Fin m × Fin n // z ∉ S} Boundary.uniform)) := by
+  have hfull := marked_route (X := X) (F := F) h (Function.Embedding.refl _)
+    (fun w => (X w).2.2) hx (fun _ _ => rfl) hf hr
+  have he : S.map (Function.Embedding.refl _) = S := by ext z; simp
+  rw [he] at hfull
+  exact hfull
+
+/-- After any fixed finite staircase, all unused innovations in the strict
+quadrant interior, even beyond the rectangle, remain an independent product
+jointly independent of the staircase increments. -/
+theorem full_staircase_law (pc : B.PC r) (hs : B.TiltDomain s) (e : Environment)
+    (x y : ℤ) {u : Fin m → ℕ} {v : Fin n → ℕ} {S : Finset (Fin m × Fin n)}
+    (hr : Route u v S) :
+    MeasurePreserving (fun p => (edges (quadrant r x y p) u v,
+        unused (S.map (cellIndex m n)) (interiorMarks x y p.2)))
+      ((iid ℤ (B.tilt hs).diffLaw).prod (e.law : Measure Noise))
+      ((edgeLaw (B.tilt hs) m n).prod
+        (iid {z : ℕ × ℕ // z ∉ S.map (cellIndex m n)} Boundary.uniform)) :=
+  marked_route (X := input r x y m n) (F := quadrant r x y)
+    (pc.tilt hs).toConditionalQuantile (cellIndex m n) (fun p => interiorMarks x y p.2)
+    (full_input_law (pc.tilt hs).toConditionalQuantile e x y m n)
+    (fun _ _ => rfl) (solves r x y m n) hr
 
 theorem staircase_law (pc : B.PC r) (hs : B.TiltDomain s) (e : Environment)
     (x y : ℤ) {u : Fin m → ℕ} {v : Fin n → ℕ} {S : Finset (Fin m × Fin n)}
