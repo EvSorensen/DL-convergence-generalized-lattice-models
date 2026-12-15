@@ -1,0 +1,16 @@
+{
+  "module": "KSZ.Work.FIN03",
+  "exports": [
+    "KSZ.Work.FIN03.vertexMax",
+    "KSZ.Work.FIN03.vertex_error_of_bound",
+    "KSZ.Work.FIN03.vertex_error",
+    "KSZ.Work.FIN03.modulus",
+    "KSZ.Work.FIN03.log_error_zero",
+    "KSZ.Work.FIN03.VertexControl",
+    "KSZ.Work.FIN03.exists_control",
+    "KSZ.Work.FIN03.control_ae",
+    "KSZ.Work.FIN03.uniform_error",
+    "KSZ.Work.FIN03.comparison_ae"
+  ],
+  "review": "Theorem 1.1, §§1.2 and 3.1, and the paragraph at lines 1229–1236. The one-sided vertex error is bounded by log(card I)/(γ vertical) with duplicate labels allowed. FIN-01 supplies simultaneous reachability. The modulus of the merged FIN-02 maximum controls all neighbors, even outside the target window. A deterministic threshold works across the family and compact kernel set. No interchange of max and interpolation. PC supplies the rate and the full-measure event. Joint weak convergence is FIN-04."
+}
