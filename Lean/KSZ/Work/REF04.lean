@@ -680,14 +680,72 @@ def revSite (p : Site) : Site := (-p.1, -p.2)
 /-- 180-degree rotation of the lattice noise field. -/
 def revNoise (ω : Noise) : Noise := fun p => ω (revSite p)
 
-/-- Both-endpoints-included height: adds the omitted source weight `mark (ω p)`. -/
-def bothHeight (ω : Noise) (p q : Site) : ℝ :=
-  rawHeight ω p q + mark (ω p)
+theorem revNoise_measurable : Measurable revNoise :=
+  measurable_pi_iff.mpr fun p => measurable_pi_apply (revSite p)
 
-/-- Both-endpoints-omitted height: omits the terminal weight `mark (ω q)` on nontrivial paths
-and vanishes on zero-step paths. -/
+/-- The 180-degree lattice rotation `revNoise` preserves `Environment.iidUniform.law`. -/
+theorem revNoise_measurePreserving :
+    MeasurePreserving revNoise (Environment.iidUniform.law : Measure Noise)
+      (Environment.iidUniform.law : Measure Noise) := by
+  have hinj : Function.Injective revSite := fun p q h => by
+    have h1 := congrArg Prod.fst h
+    have h2 := congrArg Prod.snd h
+    dsimp [revSite] at h1 h2
+    ext <;> omega
+  refine ⟨revNoise_measurable, ?_⟩
+  have hind : iIndepFun (fun p : Site => fun ω : Noise => ω (revSite p))
+      (Environment.iidUniform.law : Measure Noise) :=
+    Environment.iidUniform.independent.precomp hinj
+  have hmeas : ∀ p : Site, Measurable (fun ω : Noise => ω (revSite p)) :=
+    fun p => measurable_pi_apply (revSite p)
+  have hmap := (iIndepFun_iff_map_fun_eq_infinitePi_map hmeas).mp hind
+  calc
+    Measure.map revNoise (Environment.iidUniform.law : Measure Noise)
+        = Measure.infinitePi (fun p : Site =>
+            Measure.map (fun ω : Noise => ω (revSite p))
+              (Environment.iidUniform.law : Measure Noise)) := hmap
+    _ = Measure.infinitePi (fun _ : Site => Boundary.uniform) := by
+          congr 1
+          funext p
+          exact Environment.iidUniform.uniform (revSite p)
+    _ = (Environment.iidUniform.law : Measure Noise) := rfl
+
+/-- Both-endpoints-included exponential LPP recursion: starts with `mark (ω p)` at step `0`
+and adds `mark (ω u)` at each positive step. -/
+def heightBoth (ω : Noise) (p : Site) : ℕ → ℕ → ℝ
+  | 0, _ => mark (ω p)
+  | n + 1, i =>
+    (if i = 0 then heightBoth ω p n 0
+     else if i = n + 1 then heightBoth ω p n n
+     else max (heightBoth ω p n (i - 1)) (heightBoth ω p n i)) +
+    mark (ω (p.1 + i, p.2 + ((n + 1 : ℕ) : ℤ) - i))
+
+/-- Inductively, charging the source vertex shifts the exponential LPP recursion by `mark (ω p)`. -/
+theorem heightBoth_eq_height_add (ω : Noise) (p : Site) (n i : ℕ) :
+    heightBoth ω p n i = height rule ω p n i + mark (ω p) := by
+  induction n generalizing i with
+  | zero =>
+    simp [heightBoth, height]
+  | succ n ih =>
+    rw [heightBoth, Exponential.step]
+    split_ifs
+    · rw [ih 0]; ring
+    · rw [ih n]; ring
+    · rw [ih (i - 1), ih i, max_add_add_right]; ring
+
+/-- Both-endpoints-included height between `p` and `q`, evaluated from the `heightBoth` recursion. -/
+def bothHeight (ω : Noise) (p q : Site) : ℝ :=
+  heightBoth ω p ((q.1 - p.1) + (q.2 - p.2)).toNat (q.1 - p.1).toNat
+
+/-- Both-endpoints-omitted height: equals the predecessor maximum in `Exponential.step`
+(never evaluating the terminal weight `ω q`) on nontrivial feasible pairs `p ≤ q, p ≠ q`,
+and vanishes on zero-step or infeasible pairs. -/
 def interiorHeight (ω : Noise) (p q : Site) : ℝ :=
-  if p = q then 0 else rawHeight ω p q - mark (ω q)
+  if p ≤ q ∧ p ≠ q then
+    if p.1 = q.1 then rawHeight ω p (q.1, q.2 - 1)
+    else if p.2 = q.2 then rawHeight ω p (q.1 - 1, q.2)
+    else max (rawHeight ω p (q.1 - 1, q.2)) (rawHeight ω p (q.1, q.2 - 1))
+  else 0
 
 /-- Source-charging, terminal-omitting height obtained by 180-degree rotation with exchanged
 endpoints. -/
@@ -695,10 +753,14 @@ def revHeight (ω : Noise) (p q : Site) : ℝ :=
   rawHeight (revNoise ω) (revSite q) (revSite p)
 
 theorem bothHeight_self (ω : Noise) (p : Site) : bothHeight ω p p = mark (ω p) := by
-  simp [bothHeight, rawHeight_self]
+  simp [bothHeight, heightBoth]
 
 theorem interiorHeight_self (ω : Noise) (p : Site) : interiorHeight ω p p = 0 := by
   simp [interiorHeight]
+
+theorem interiorHeight_of_not_le (ω : Noise) {p q : Site} (h : ¬ p ≤ q) :
+    interiorHeight ω p q = 0 := by
+  simp [interiorHeight, h]
 
 theorem revHeight_self (ω : Noise) (p : Site) : revHeight ω p p = 0 := by
   simp [revHeight, rawHeight_self]
@@ -707,12 +769,9 @@ theorem revHeight_self (ω : Noise) (p : Site) : revHeight ω p p = 0 := by
 including `p = q`). -/
 theorem bothHeight_sub_rawHeight (ω : Noise) (p q : Site) :
     bothHeight ω p q - rawHeight ω p q = mark (ω p) := by
-  simp [bothHeight]
-
-/-- Omitting the terminal weight on a nontrivial path shifts the height by exactly `mark (ω q)`. -/
-theorem rawHeight_sub_interiorHeight (ω : Noise) {p q : Site} (hne : p ≠ q) :
-    rawHeight ω p q - interiorHeight ω p q = mark (ω q) := by
-  simp [interiorHeight, hne]
+  unfold bothHeight rawHeight
+  rw [heightBoth_eq_height_add]
+  ring
 
 /-- On every nontrivial feasible pair, `interiorHeight` equals the predecessor maximum in
 `Exponential.step`, confirming independence of the terminal weight `ω q`. -/
@@ -721,20 +780,30 @@ theorem interiorHeight_eq_prevMax (ω : Noise) {p q : Site} (hpq : p ≤ q) (hne
       if p.1 = q.1 then rawHeight ω p (q.1, q.2 - 1)
       else if p.2 = q.2 then rawHeight ω p (q.1 - 1, q.2)
       else max (rawHeight ω p (q.1 - 1, q.2)) (rawHeight ω p (q.1, q.2 - 1)) := by
-  rw [interiorHeight, ite_eq_right hne, rawHeight_step_target ω hpq hne, add_sub_cancel_right]
+  simp [interiorHeight, hpq, hne]
 
-private lemma bothHeight_step_target (ω : Noise) {p q : Site} (hpq : p ≤ q) (hne : p ≠ q) :
+/-- Omitting the terminal weight on a nontrivial feasible path shifts the height by exactly
+`mark (ω q)`. -/
+theorem rawHeight_sub_interiorHeight (ω : Noise) {p q : Site} (hpq : p ≤ q) (hne : p ≠ q) :
+    rawHeight ω p q - interiorHeight ω p q = mark (ω q) := by
+  rw [rawHeight_step_target ω hpq hne, interiorHeight_eq_prevMax ω hpq hne]
+  ring
+
+/-- Target-side recursion for the both-endpoints-included height `bothHeight`. -/
+theorem bothHeight_step_target (ω : Noise) {p q : Site} (hpq : p ≤ q) (hne : p ≠ q) :
     bothHeight ω p q =
       (if p.1 = q.1 then bothHeight ω p (q.1, q.2 - 1)
        else if p.2 = q.2 then bothHeight ω p (q.1 - 1, q.2)
        else max (bothHeight ω p (q.1 - 1, q.2)) (bothHeight ω p (q.1, q.2 - 1))) +
       mark (ω q) := by
-  unfold bothHeight
-  rw [rawHeight_step_target ω hpq hne]
+  have hadd (r : Site) : bothHeight ω p r = rawHeight ω p r + mark (ω p) := by
+    unfold bothHeight rawHeight
+    exact heightBoth_eq_height_add ω p _ _
+  rw [hadd, rawHeight_step_target ω hpq hne]
   split_ifs
-  · ring
-  · ring
-  · rw [max_add_add_right]
+  · rw [hadd]; ring
+  · rw [hadd]; ring
+  · rw [hadd, hadd, max_add_add_right]
     ring
 
 private lemma bothHeight_step_source (ω : Noise) :
@@ -903,10 +972,13 @@ on every feasible pair `p ≤ q` (including `p = q`), the difference is `mark (�
 theorem revHeight_sub_rawHeight (ω : Noise) {p q : Site} (hpq : p ≤ q) :
     revHeight ω p q - rawHeight ω p q = mark (ω p) - mark (ω q) := by
   have h := bothHeight_rev ω hpq
-  unfold bothHeight at h
-  unfold revHeight
+  have h1 : bothHeight ω p q = rawHeight ω p q + mark (ω p) := by
+    linarith [bothHeight_sub_rawHeight ω p q]
+  have h2 : bothHeight (revNoise ω) (revSite q) (revSite p) =
+      revHeight ω p q + mark (revNoise ω (revSite q)) := by
+    unfold revHeight
+    linarith [bothHeight_sub_rawHeight (revNoise ω) (revSite q) (revSite p)]
   have hq : mark (revNoise ω (revSite q)) = mark (ω q) := by simp [revNoise, revSite]
-  rw [hq] at h
   linarith
 
 /-- Under nonnegative endpoint marks, the reversed-convention discrepancy is bounded by the
@@ -1192,7 +1264,7 @@ theorem compact_endpoint_discrepancy_tendsto_zero {K : Set Domain} (hK : IsCompa
       rcases hdisc with h1 | h2 | h3
       · rw [bothHeight_sub_rawHeight, abs_of_nonneg (hnn _)] at h1
         exact ⟨siteOf k i, hpA, h1⟩
-      · rw [rawHeight_sub_interiorHeight ω hne, abs_of_nonneg (hnn _)] at h2
+      · rw [rawHeight_sub_interiorHeight ω hpq hne, abs_of_nonneg (hnn _)] at h2
         exact ⟨siteOf l j, hqA, h2⟩
       · have hle := h3.trans_le (abs_revHeight_sub_rawHeight_le ω hpq (hnn _) (hnn _))
         rcases lt_max_iff.mp hle with hp | hq
@@ -1282,5 +1354,328 @@ theorem compact_grid_rev_discrepancy_tendsto_zero {K : Set Domain} (hK : IsCompa
     _ = (Environment.iidUniform.law : Measure Noise)
           {ω : Noise | ∃ p ∈ A n, 2 * ε * (N n) ^ (1 / 3 : ℝ) < mark (ω p)} := by
           rw [hnull, zero_add]
+
+private lemma rawHeight_meas (p q : Site) : Measurable (fun ω : Noise => rawHeight ω p q) :=
+  height_meas rule p _ _
+
+private lemma bothHeight_meas (p q : Site) : Measurable (fun ω : Noise => bothHeight ω p q) := by
+  have heq : (fun ω : Noise => bothHeight ω p q) =
+      fun ω : Noise => rawHeight ω p q + mark (ω p) := by
+    funext ω
+    linarith [bothHeight_sub_rawHeight ω p q]
+  rw [heq]
+  exact (rawHeight_meas p q).add (mark_meas.comp (measurable_pi_apply p))
+
+private lemma interiorHeight_meas (p q : Site) :
+    Measurable (fun ω : Noise => interiorHeight ω p q) := by
+  unfold interiorHeight
+  by_cases h : p ≤ q ∧ p ≠ q
+  · simp only [ite_eq_left h]
+    by_cases h1 : p.1 = q.1
+    · simp only [ite_eq_left h1]
+      exact rawHeight_meas p (q.1, q.2 - 1)
+    · simp only [ite_eq_right h1]
+      by_cases h2 : p.2 = q.2
+      · simp only [ite_eq_left h2]
+        exact rawHeight_meas p (q.1 - 1, q.2)
+      · simp only [ite_eq_right h2]
+        exact (rawHeight_meas p (q.1 - 1, q.2)).max (rawHeight_meas p (q.1, q.2 - 1))
+  · simp only [ite_eq_right h]
+    exact measurable_const
+
+private lemma revHeight_meas (p q : Site) : Measurable (fun ω : Noise => revHeight ω p q) :=
+  (rawHeight_meas (revSite q) (revSite p)).comp revNoise_measurable
+
+/-- Measurability of the compact-window endpoint discrepancy event (since the continuous
+parameter `d ∈ K` constrains only the countable integer indices `(k, l, i, j)`). -/
+theorem compact_endpoint_discrepancy_measurable (K : Set Domain) (n : ℕ) (ε : ℝ) :
+    MeasurableSet
+      {ω : Noise | ∃ d ∈ K, ∃ k l i j : ℤ,
+        |(k : ℝ) - N n * d.val.1.1| ≤ 1 ∧
+        |(l : ℝ) - N n * d.val.2.1| ≤ 1 ∧
+        |(i : ℝ) - station (boundary.pcScales pc) n k d.val.1.2| ≤ 1 ∧
+        |(j : ℝ) - station (boundary.pcScales pc) n l d.val.2.2| ≤ 1 ∧
+        (ε * (N n) ^ (1 / 3 : ℝ) <
+            |bothHeight ω (siteOf k i) (siteOf l j) - rawHeight ω (siteOf k i) (siteOf l j)| ∨
+          ε * (N n) ^ (1 / 3 : ℝ) <
+            |rawHeight ω (siteOf k i) (siteOf l j) - interiorHeight ω (siteOf k i) (siteOf l j)| ∨
+          ε * (N n) ^ (1 / 3 : ℝ) <
+            |revHeight ω (siteOf k i) (siteOf l j) - rawHeight ω (siteOf k i) (siteOf l j)|)} := by
+  have heq : {ω : Noise | ∃ d ∈ K, ∃ k l i j : ℤ,
+        |(k : ℝ) - N n * d.val.1.1| ≤ 1 ∧
+        |(l : ℝ) - N n * d.val.2.1| ≤ 1 ∧
+        |(i : ℝ) - station (boundary.pcScales pc) n k d.val.1.2| ≤ 1 ∧
+        |(j : ℝ) - station (boundary.pcScales pc) n l d.val.2.2| ≤ 1 ∧
+        (ε * (N n) ^ (1 / 3 : ℝ) <
+            |bothHeight ω (siteOf k i) (siteOf l j) - rawHeight ω (siteOf k i) (siteOf l j)| ∨
+          ε * (N n) ^ (1 / 3 : ℝ) <
+            |rawHeight ω (siteOf k i) (siteOf l j) - interiorHeight ω (siteOf k i) (siteOf l j)| ∨
+          ε * (N n) ^ (1 / 3 : ℝ) <
+            |revHeight ω (siteOf k i) (siteOf l j) - rawHeight ω (siteOf k i) (siteOf l j)|)} =
+      ⋃ k : ℤ, ⋃ l : ℤ, ⋃ i : ℤ, ⋃ j : ℤ,
+        ⋃ (_ : ∃ d ∈ K,
+          |(k : ℝ) - N n * d.val.1.1| ≤ 1 ∧
+          |(l : ℝ) - N n * d.val.2.1| ≤ 1 ∧
+          |(i : ℝ) - station (boundary.pcScales pc) n k d.val.1.2| ≤ 1 ∧
+          |(j : ℝ) - station (boundary.pcScales pc) n l d.val.2.2| ≤ 1),
+          {ω : Noise |
+            ε * (N n) ^ (1 / 3 : ℝ) <
+              |bothHeight ω (siteOf k i) (siteOf l j) - rawHeight ω (siteOf k i) (siteOf l j)| ∨
+            ε * (N n) ^ (1 / 3 : ℝ) <
+              |rawHeight ω (siteOf k i) (siteOf l j) - interiorHeight ω (siteOf k i) (siteOf l j)| ∨
+            ε * (N n) ^ (1 / 3 : ℝ) <
+              |revHeight ω (siteOf k i) (siteOf l j) - rawHeight ω (siteOf k i) (siteOf l j)|} := by
+    ext ω
+    simp only [mem_ofPred_eq, mem_iUnion]
+    constructor
+    · rintro ⟨d, hd, k, l, i, j, hk, hl, hi, hj, hdisc⟩
+      exact ⟨k, l, i, j, ⟨d, hd, hk, hl, hi, hj⟩, hdisc⟩
+    · rintro ⟨k, l, i, j, ⟨d, hd, hk, hl, hi, hj⟩, hdisc⟩
+      exact ⟨d, hd, k, l, i, j, hk, hl, hi, hj, hdisc⟩
+  rw [heq]
+  refine MeasurableSet.iUnion fun k => MeasurableSet.iUnion fun l =>
+    MeasurableSet.iUnion fun i => MeasurableSet.iUnion fun j =>
+      MeasurableSet.iUnion fun _ => ?_
+  have hm1 : Measurable (fun ω : Noise =>
+      |bothHeight ω (siteOf k i) (siteOf l j) - rawHeight ω (siteOf k i) (siteOf l j)|) :=
+    continuous_abs.measurable.comp ((bothHeight_meas _ _).sub (rawHeight_meas _ _))
+  have hm2 : Measurable (fun ω : Noise =>
+      |rawHeight ω (siteOf k i) (siteOf l j) - interiorHeight ω (siteOf k i) (siteOf l j)|) :=
+    continuous_abs.measurable.comp ((rawHeight_meas _ _).sub (interiorHeight_meas _ _))
+  have hm3 : Measurable (fun ω : Noise =>
+      |revHeight ω (siteOf k i) (siteOf l j) - rawHeight ω (siteOf k i) (siteOf l j)|) :=
+    continuous_abs.measurable.comp ((revHeight_meas _ _).sub (rawHeight_meas _ _))
+  exact (measurableSet_lt measurable_const hm1).union
+    ((measurableSet_lt measurable_const hm2).union (measurableSet_lt measurable_const hm3))
+
+/-- Measurability of the compact-window rescaled-grid 180-degree reversal discrepancy event. -/
+theorem compact_grid_rev_discrepancy_measurable (K : Set Domain) (n : ℕ) (ε : ℝ) :
+    MeasurableSet
+      {ω : Noise | ∃ d ∈ K, ∃ k l i j : ℤ,
+        |(k : ℝ) - N n * d.val.1.1| ≤ 1 ∧
+        |(l : ℝ) - N n * d.val.2.1| ≤ 1 ∧
+        |(i : ℝ) - station (boundary.pcScales pc) n k d.val.1.2| ≤ 1 ∧
+        |(j : ℝ) - station (boundary.pcScales pc) n l d.val.2.2| ≤ 1 ∧
+        ε < |grid rule (boundary.pcScales pc) n (revNoise ω) (-l) (-j) (-k) (-i) -
+              grid rule (boundary.pcScales pc) n ω k i l j|} := by
+  have heq : {ω : Noise | ∃ d ∈ K, ∃ k l i j : ℤ,
+        |(k : ℝ) - N n * d.val.1.1| ≤ 1 ∧
+        |(l : ℝ) - N n * d.val.2.1| ≤ 1 ∧
+        |(i : ℝ) - station (boundary.pcScales pc) n k d.val.1.2| ≤ 1 ∧
+        |(j : ℝ) - station (boundary.pcScales pc) n l d.val.2.2| ≤ 1 ∧
+        ε < |grid rule (boundary.pcScales pc) n (revNoise ω) (-l) (-j) (-k) (-i) -
+              grid rule (boundary.pcScales pc) n ω k i l j|} =
+      ⋃ k : ℤ, ⋃ l : ℤ, ⋃ i : ℤ, ⋃ j : ℤ,
+        ⋃ (_ : ∃ d ∈ K,
+          |(k : ℝ) - N n * d.val.1.1| ≤ 1 ∧
+          |(l : ℝ) - N n * d.val.2.1| ≤ 1 ∧
+          |(i : ℝ) - station (boundary.pcScales pc) n k d.val.1.2| ≤ 1 ∧
+          |(j : ℝ) - station (boundary.pcScales pc) n l d.val.2.2| ≤ 1),
+          {ω : Noise |
+            ε < |grid rule (boundary.pcScales pc) n (revNoise ω) (-l) (-j) (-k) (-i) -
+                  grid rule (boundary.pcScales pc) n ω k i l j|} := by
+    ext ω
+    simp only [mem_ofPred_eq, mem_iUnion]
+    constructor
+    · rintro ⟨d, hd, k, l, i, j, hk, hl, hi, hj, hdisc⟩
+      exact ⟨k, l, i, j, ⟨d, hd, hk, hl, hi, hj⟩, hdisc⟩
+    · rintro ⟨k, l, i, j, ⟨d, hd, hk, hl, hi, hj⟩, hdisc⟩
+      exact ⟨d, hd, k, l, i, j, hk, hl, hi, hj, hdisc⟩
+  rw [heq]
+  refine MeasurableSet.iUnion fun k => MeasurableSet.iUnion fun l =>
+    MeasurableSet.iUnion fun i => MeasurableSet.iUnion fun j =>
+      MeasurableSet.iUnion fun _ => ?_
+  have hm : Measurable (fun ω : Noise =>
+      |grid rule (boundary.pcScales pc) n (revNoise ω) (-l) (-j) (-k) (-i) -
+        grid rule (boundary.pcScales pc) n ω k i l j|) :=
+    continuous_abs.measurable.comp
+      (((grid_meas rule (boundary.pcScales pc) n (-l) (-j) (-k) (-i)).comp revNoise_measurable).sub
+        (grid_meas rule (boundary.pcScales pc) n k i l j))
+  exact measurableSet_lt measurable_const hm
+
+private lemma lin_neg (f : ℤ → ℝ) (z : ℝ) :
+    lin f (-z) = lin (fun k => f (-k)) z := by
+  set m : ℤ := ⌊z⌋ with hm_def
+  by_cases hz : (m : ℝ) = z
+  · rw [← hz, ← Int.cast_neg, lin_at, lin_at]
+  · have hlt : (m : ℝ) < z := lt_of_le_of_ne (Int.floor_le z) hz
+    have hgt : z < (m : ℝ) + 1 := Int.lt_floor_add_one z
+    have hfl : ⌊-z⌋ = -m - 1 := by
+      rw [Int.floor_eq_iff]
+      push_cast
+      constructor <;> linarith
+    unfold lin
+    rw [← hm_def, hfl]
+    have h2 : (-m - 1 : ℤ) + 1 = -m := by omega
+    have h1 : (-m - 1 : ℤ) = -(m + 1) := by omega
+    rw [h2, h1]
+    push_cast
+    ring
+
+private lemma lin_comm (f : ℤ → ℤ → ℝ) (x y : ℝ) :
+    lin (fun k => lin (fun l => f k l) y) x =
+      lin (fun l => lin (fun k => f k l) x) y := by
+  unfold lin
+  ring
+
+private lemma lin_sub (f g : ℤ → ℝ) (x : ℝ) :
+    lin (fun k => f k - g k) x = lin f x - lin g x := by
+  unfold lin
+  ring
+
+private lemma lin_abs_le {f : ℤ → ℝ} {x M : ℝ}
+    (h : ∀ k : ℤ, |(k : ℝ) - x| ≤ 1 → |f k| ≤ M) : |lin f x| ≤ M := by
+  have hl := Int.floor_le x
+  have hu := Int.lt_floor_add_one x
+  obtain ⟨a, b⟩ := abs_le.mp (h ⌊x⌋ (by rw [abs_le]; constructor <;> linarith))
+  obtain ⟨c, d⟩ := abs_le.mp (h (⌊x⌋ + 1) (by push_cast; rw [abs_le]; constructor <;> linarith))
+  have hp : 0 ≤ x - (⌊x⌋ : ℝ) := sub_nonneg.mpr hl
+  have hn : 0 ≤ 1 - (x - (⌊x⌋ : ℝ)) := by linarith
+  unfold lin
+  apply abs_le.mpr
+  constructor
+  · linarith only [mul_le_mul_of_nonneg_left a hn, mul_le_mul_of_nonneg_left c hp]
+  · linarith only [mul_le_mul_of_nonneg_left b hn, mul_le_mul_of_nonneg_left d hp]
+
+private lemma station_neg (c : Scales) (n : ℕ) (k : ℤ) (x : ℝ) :
+    station c n (-k) (-x) = -station c n k x := by
+  unfold station
+  push_cast
+  ring
+
+/-- Exact barycentric alignment of `Model.interp` under 180-degree rotation `(s,x;t,y) ↦ (-t,-y;-s,-x)`:
+the rotated interpolant uses the exact same 4-fold linear interpolation weights as the original
+interpolant, evaluated on the rotated grid entries `(-l, -j, -k, -i)`. -/
+theorem interp_rev_eq (r : Rule) (c : Scales) (n : ℕ) (ω : Noise) (s x t y : ℝ) :
+    interp r c n (revNoise ω) (-t) (-y) (-s) (-x) =
+      lin (fun k => lin (fun l =>
+        lin (fun i => lin (fun j => grid r c n (revNoise ω) (-l) (-j) (-k) (-i))
+          (station c n l y)) (station c n k x)) (N n * t)) (N n * s) := by
+  unfold interp
+  rw [mul_neg, mul_neg, lin_neg]
+  have step1 : ∀ l : ℤ,
+      lin (fun k' => lin (fun i' => lin (fun j' => grid r c n (revNoise ω) (-l) i' k' j')
+        (station c n k' (-x))) (station c n (-l) (-y))) (-(N n * s)) =
+      lin (fun k => lin (fun i => lin (fun j => grid r c n (revNoise ω) (-l) (-j) (-k) (-i))
+        (station c n l y)) (station c n k x)) (N n * s) := by
+    intro l
+    rw [lin_neg]
+    congr 1
+    funext k
+    rw [station_neg c n l y, station_neg c n k x, lin_neg]
+    have step2 : ∀ j : ℤ,
+        lin (fun j' => grid r c n (revNoise ω) (-l) (-j) (-k) j') (-(station c n k x)) =
+        lin (fun i => grid r c n (revNoise ω) (-l) (-j) (-k) (-i)) (station c n k x) := by
+      intro j
+      exact lin_neg _ (station c n k x)
+    simp_rw [step2]
+    exact lin_comm (fun j i => grid r c n (revNoise ω) (-l) (-j) (-k) (-i))
+      (station c n l y) (station c n k x)
+  simp_rw [step1]
+  exact lin_comm (fun l k =>
+    lin (fun i => lin (fun j => grid r c n (revNoise ω) (-l) (-j) (-k) (-i))
+      (station c n l y)) (station c n k x)) (N n * t) (N n * s)
+
+/-- Exact difference of the 180-degree rotated interpolant and the original interpolant expressed
+as the 4-fold linear interpolant of the grid endpoint discrepancies. -/
+theorem interp_rev_sub_interp (r : Rule) (c : Scales) (n : ℕ) (ω : Noise) (s x t y : ℝ) :
+    interp r c n (revNoise ω) (-t) (-y) (-s) (-x) - interp r c n ω s x t y =
+      lin (fun k => lin (fun l =>
+        lin (fun i => lin (fun j =>
+          grid r c n (revNoise ω) (-l) (-j) (-k) (-i) - grid r c n ω k i l j)
+          (station c n l y)) (station c n k x)) (N n * t)) (N n * s) := by
+  rw [interp_rev_eq, interp, ← lin_sub]
+  congr 1; funext k
+  rw [← lin_sub]
+  congr 1; funext l
+  rw [← lin_sub]
+  congr 1; funext i
+  rw [← lin_sub]
+
+/-- Pointwise bound on the 180-degree rotated interpolant discrepancy by the maximal grid
+discrepancy over the 16 neighboring interpolation vertices. -/
+theorem abs_interp_rev_sub_interp_le (r : Rule) (c : Scales) (n : ℕ) (ω : Noise)
+    (s x t y M : ℝ)
+    (h : ∀ k l i j : ℤ,
+      |(k : ℝ) - N n * s| ≤ 1 →
+      |(l : ℝ) - N n * t| ≤ 1 →
+      |(i : ℝ) - station c n k x| ≤ 1 →
+      |(j : ℝ) - station c n l y| ≤ 1 →
+      |grid r c n (revNoise ω) (-l) (-j) (-k) (-i) - grid r c n ω k i l j| ≤ M) :
+    |interp r c n (revNoise ω) (-t) (-y) (-s) (-x) - interp r c n ω s x t y| ≤ M := by
+  rw [interp_rev_sub_interp]
+  exact lin_abs_le fun k hk => lin_abs_le fun l hl =>
+    lin_abs_le fun i hi => lin_abs_le fun j hj => h k l i j hk hl hi hj
+
+/-- Measurability of the compact-set interpolant 180-degree reversal discrepancy event
+(reduced to a countable dense subset of `K` by continuity of `Model.interp`). -/
+theorem compact_interp_rev_discrepancy_measurable (K : Set Domain) (n : ℕ) (ε : ℝ) :
+    MeasurableSet
+      {ω : Noise | ∃ d ∈ K,
+        ε < |interp rule (boundary.pcScales pc) n (revNoise ω)
+              (-d.val.2.1) (-d.val.2.2) (-d.val.1.1) (-d.val.1.2) -
+            interp rule (boundary.pcScales pc) n ω
+              d.val.1.1 d.val.1.2 d.val.2.1 d.val.2.2|} := by
+  obtain ⟨D, hD_count, hD_dense⟩ := TopologicalSpace.exists_countable_dense (↥K)
+  let flip : Domain → Domain := fun d =>
+    ⟨((-d.val.2.1, -d.val.2.2), (-d.val.1.1, -d.val.1.2)),
+      neg_lt_neg (show d.val.1.1 < d.val.2.1 from d.property)⟩
+  have hflip_cont : Continuous flip := by
+    unfold flip
+    fun_prop
+  let diff : Noise → Domain → ℝ := fun ω d =>
+    |field rule (boundary.pcScales pc) n (revNoise ω) (flip d) -
+      field rule (boundary.pcScales pc) n ω d|
+  have heq : {ω : Noise | ∃ d ∈ K,
+        ε < |interp rule (boundary.pcScales pc) n (revNoise ω)
+              (-d.val.2.1) (-d.val.2.2) (-d.val.1.1) (-d.val.1.2) -
+            interp rule (boundary.pcScales pc) n ω
+              d.val.1.1 d.val.1.2 d.val.2.1 d.val.2.2|} =
+      ⋃ x ∈ D, {ω : Noise | ε < diff ω x.val} := by
+    ext ω
+    simp only [mem_ofPred_eq, mem_iUnion]
+    constructor
+    · rintro ⟨d, hdK, hlt⟩
+      have hg_cont : Continuous (fun x : ↥K => diff ω x.val) :=
+        ((((field rule (boundary.pcScales pc) n (revNoise ω)).continuous.comp hflip_cont).sub
+          (field rule (boundary.pcScales pc) n ω).continuous).abs).comp continuous_subtype_val
+      have hopen : IsOpen {x : ↥K | ε < diff ω x.val} := isOpen_lt continuous_const hg_cont
+      have hne : ({x : ↥K | ε < diff ω x.val}).Nonempty := ⟨⟨d, hdK⟩, hlt⟩
+      obtain ⟨x, hxopen, hxD⟩ := hD_dense.inter_open_nonempty _ hopen hne
+      exact ⟨x, hxD, hxopen⟩
+    · rintro ⟨x, _, hlt⟩
+      exact ⟨x.val, x.property, hlt⟩
+  rw [heq]
+  refine MeasurableSet.biUnion hD_count fun x _ => ?_
+  have h1 : Measurable (fun ω : Noise =>
+      field rule (boundary.pcScales pc) n (revNoise ω) (flip x.val)) :=
+    ((ContinuousMap.measurable_iff_eval.mp (field_meas rule (boundary.pcScales pc) n))
+      (flip x.val)).comp revNoise_measurable
+  have h2 : Measurable (fun ω : Noise => field rule (boundary.pcScales pc) n ω x.val) :=
+    (ContinuousMap.measurable_iff_eval.mp (field_meas rule (boundary.pcScales pc) n)) x.val
+  exact measurableSet_lt measurable_const (continuous_abs.measurable.comp (h1.sub h2))
+
+/-- Uniform convergence in probability to `0` of the 180-degree rotated `Model.interp` field
+discrepancy over any compact subset `K ⊆ Domain` (bridging `REF-04` directly to `REF-07`). -/
+theorem compact_interp_rev_discrepancy_tendsto_zero {K : Set Domain} (hK : IsCompact K)
+    {ε : ℝ} (hε : 0 < ε) :
+    Tendsto (fun n => (Environment.iidUniform.law : Measure Noise)
+      {ω | ∃ d ∈ K,
+        ε < |interp rule (boundary.pcScales pc) n (revNoise ω)
+              (-d.val.2.1) (-d.val.2.2) (-d.val.1.1) (-d.val.1.2) -
+            interp rule (boundary.pcScales pc) n ω
+              d.val.1.1 d.val.1.2 d.val.2.1 d.val.2.2|})
+      atTop (𝓝 0) := by
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
+    (compact_grid_rev_discrepancy_tendsto_zero hK hε)
+    (Eventually.of_forall fun _ => zero_le) (Eventually.of_forall fun n => ?_)
+  apply measure_mono
+  rintro ω ⟨d, hd, hlt⟩
+  by_contra hnot
+  have hle := abs_interp_rev_sub_interp_le rule (boundary.pcScales pc) n ω
+    d.val.1.1 d.val.1.2 d.val.2.1 d.val.2.2 ε
+    (fun k l i j hk hl hi hj => le_of_not_gt fun hgt =>
+      hnot ⟨d, hd, k, l, i, j, hk, hl, hi, hj, hgt⟩)
+  linarith
 
 end KSZ.Work.REF04

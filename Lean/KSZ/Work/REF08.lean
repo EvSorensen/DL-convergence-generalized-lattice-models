@@ -205,7 +205,7 @@ private theorem step_eq (ω : Noise) {p q : Site} (hpq : p ≤ q) (hne : p ≠ q
        else if p.2 = q.2 then rawHeight ω p (q.1-1, q.2)
        else max (rawHeight ω p (q.1-1, q.2)) (rawHeight ω p (q.1, q.2-1))) + mark (ω q) := by
   rw [← interiorHeight_eq_prevMax ω hpq hne]
-  linarith [rawHeight_sub_interiorHeight ω hne]
+  linarith [rawHeight_sub_interiorHeight ω hpq hne]
 
 private theorem step_le (ω : Noise) {p a q : Site} (hp : p ≤ a) (h : Prev a q) :
     rawHeight ω p a + mark (ω q) ≤ rawHeight ω p q := by
