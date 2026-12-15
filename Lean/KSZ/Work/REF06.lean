@@ -1,3 +1,4 @@
+import KSZ.Work.REF02
 import KSZ.Work.REF05
 import KSZ.Work.CMP04
 import KSZ.ReferenceTail
@@ -694,5 +695,12 @@ theorem BrownianEvolution.height {W : ProfileLaw} {μ : Law} (he : BrownianEvolu
   have ha : (fun p => Y p 0) =ᵐ[inputLaw W μ]
       (fun p => flowAt p.2 h (addSlope m p.1) 0) := hY.mono fun _ he' => (he' 0).2
   exact ⟨hi.congr ha, (integral_congr_ae ha.symm).trans hm⟩
+
+/-- The named reference law satisfies (T3) for every variance-two Brownian input.
+The same DOV witness determines both the box bound and the DV target. -/
+theorem reference {A : IN02.SheetLaw} {W : ProfileLaw} (hw : TwoSided W)
+    (dov : IN02.Source A) (dv : IN03.Source (REF01.DL dov)) :
+    BrownianEvolution W (REF01.DL dov) :=
+  stationary hw dov dv (REF02.boxes dov)
 
 end KSZ.Work.REF06

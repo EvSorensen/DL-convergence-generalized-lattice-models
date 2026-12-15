@@ -1,0 +1,19 @@
+{
+  "module": "KSZ.Work.REF06",
+  "exports": [
+    "KSZ.Work.REF06.scaleB",
+    "KSZ.Work.REF06.shiftB",
+    "KSZ.Work.REF06.scaleB_preserving",
+    "KSZ.Work.REF06.shiftB_preserving",
+    "KSZ.Work.REF06.brownian_mean",
+    "KSZ.Work.REF06.unit_integrable",
+    "KSZ.Work.REF06.mean_double",
+    "KSZ.Work.REF06.zero_drift",
+    "KSZ.Work.REF06.repin",
+    "KSZ.Work.REF06.BrownianEvolution",
+    "KSZ.Work.REF06.stationary",
+    "KSZ.Work.REF06.BrownianEvolution.height",
+    "KSZ.Work.REF06.reference"
+  ],
+  "review": "Compared (T3) in thm:identify with prop:forward and lem:reference (§§5–6.1). For independent two-sided variance-two Brownian input and the named reference, every real h > 0 and real m give a measurable continuous output agreeing almost surely at all spatial targets with the finite variational evolution. Its repinned law is the full drift-m Brownian law. The supremum at zero is integrable with mean h m²/4. Unit-time balance comes from the symmetric exponential limit. The box and Brownian tails justify integrability before independent composition and exact scaling force the zero-drift mean to vanish. Shear by −m/2 shifts the output by hm/2 and adds my + h m²/4. The reference theorem discharges the box hypothesis using REF02.boxes with the same IN02.Source as the IN03.Source target. No general candidate stationarity, additional coupling or independence of the pin from the increments is assumed."
+}
