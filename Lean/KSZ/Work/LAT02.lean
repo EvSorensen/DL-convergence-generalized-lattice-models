@@ -1472,6 +1472,60 @@ theorem stopAtLayer_reflect (k : ℕ) {m n : ℕ} (π : UpRightPath m n) :
       simp only [reflect, stopAtLayer, show j + 1 + (i + 1) = i + 1 + (j + 1) by omega]
       split_ifs <;> simp [ih]
 
+theorem stopAtLayer_bounds (k : ℕ) {m n : ℕ} (π : UpRightPath m n) :
+    (π.stopAtLayer k).1 ≤ m ∧ (π.stopAtLayer k).2 ≤ n := by
+  induction π with
+  | origin => exact ⟨le_rfl, le_rfl⟩
+  | @east i j π ih =>
+    cases j with
+    | zero => exact ⟨le_rfl, le_rfl⟩
+    | succ j =>
+      simp only [stopAtLayer]
+      split_ifs
+      · exact ⟨le_rfl, le_rfl⟩
+      · exact ⟨by omega, ih.2⟩
+  | @north i j π ih =>
+    cases i with
+    | zero => exact ⟨le_rfl, le_rfl⟩
+    | succ i =>
+      simp only [stopAtLayer]
+      split_ifs
+      · exact ⟨le_rfl, le_rfl⟩
+      · exact ⟨ih.1, by omega⟩
+
+/-- The stopped site `π.stopAtLayer k` lies on an axis, on layer `k`, or at the already-stopped
+starting site `(m, n)` with `m + n ≤ k`. -/
+theorem stopAtLayer_spec (k : ℕ) {m n : ℕ} (π : UpRightPath m n) :
+    (π.stopAtLayer k).1 = 0 ∨ (π.stopAtLayer k).2 = 0 ∨
+      (π.stopAtLayer k).1 + (π.stopAtLayer k).2 = k ∨
+      (π.stopAtLayer k = (m, n) ∧ m + n ≤ k) := by
+  induction π with
+  | origin => exact Or.inl rfl
+  | @east i j π ih =>
+    cases j with
+    | zero => exact Or.inr (Or.inl rfl)
+    | succ j =>
+      simp only [stopAtLayer]
+      split_ifs with hk
+      · exact Or.inr (Or.inr (Or.inr ⟨rfl, hk⟩))
+      · rcases ih with h | h | h | ⟨heq, hle⟩
+        · exact Or.inl h
+        · exact Or.inr (Or.inl h)
+        · exact Or.inr (Or.inr (Or.inl h))
+        · exact Or.inr (Or.inr (Or.inl (by rw [heq]; dsimp; omega)))
+  | @north i j π ih =>
+    cases i with
+    | zero => exact Or.inl rfl
+    | succ i =>
+      simp only [stopAtLayer]
+      split_ifs with hk
+      · exact Or.inr (Or.inr (Or.inr ⟨rfl, hk⟩))
+      · rcases ih with h | h | h | ⟨heq, hle⟩
+        · exact Or.inl h
+        · exact Or.inr (Or.inl h)
+        · exact Or.inr (Or.inr (Or.inl h))
+        · exact Or.inr (Or.inr (Or.inl (by rw [heq]; dsimp; omega)))
+
 end UpRightPath
 
 /-- Quenched PMF on finite backward quadrant paths from `(m, n)`. -/
@@ -1528,6 +1582,9 @@ def pathKernel (m n : ℕ) : ProbabilityTheory.Kernel TransitionField (UpRightPa
 
 instance (m n : ℕ) : IsMarkovKernel (pathKernel m n) :=
   ⟨fun q => inferInstanceAs (IsProbabilityMeasure (quenchedPathMeasure q m n))⟩
+
+@[simp] theorem pathKernel_apply (m n : ℕ) (q : TransitionField) :
+    pathKernel m n q = quenchedPathMeasure q m n := rfl
 
 /-- Reflecting a path transforms `quenchedPathMeasure q m n` exactly to `quenchedPathMeasure q.reflect n m`. -/
 theorem map_reflect_quenchedPathMeasure (q : TransitionField) (m n : ℕ) :
@@ -1761,6 +1818,10 @@ instance (b : Boundary) (r : Rule) (h : b.PC r) (m n : ℕ) :
   unfold inputPathKernel
   infer_instance
 
+@[simp] theorem inputPathKernel_apply (b : Boundary) (r : Rule) (h : b.PC r) (m n : ℕ)
+    (ω : IN01.Input m n) :
+    inputPathKernel b r h m n ω = quenchedPathMeasure (inputTransition b r h ω) m n := rfl
+
 /-- Coordinate swap on `IN01.Input m n`, exchanging horizontal and vertical axes and transposing
 bulk uniforms. -/
 def swapInput {m n : ℕ} (ω : IN01.Input m n) : IN01.Input n m :=
@@ -1784,6 +1845,36 @@ def inputTransitionReflected (b : Boundary) (r : Rule) (h : b.PC r) {m n : ℕ}
   fun j i => reflectedRoute b r h
     (if hij : j < n ∧ i < m then ω.2.2 (⟨j, hij.1⟩, ⟨i, hij.2⟩) else 0,
       IN01.fieldAt (swapRule r) ω (j + 1) i - IN01.fieldAt (swapRule r) ω j (i + 1))
+
+theorem measurable_inputTransitionReflected (b : Boundary) (r : Rule) (h : b.PC r) (m n : ℕ) :
+    Measurable (inputTransitionReflected b r h (m := m) (n := n)) := by
+  refine measurable_pi_iff.mpr fun j => measurable_pi_iff.mpr fun i => ?_
+  unfold inputTransitionReflected
+  refine (measurable_reflectedRoute h).comp (Measurable.prodMk ?_
+    ((IN01.fieldAt_meas (swapRule r) (j + 1) i).sub (IN01.fieldAt_meas (swapRule r) j (i + 1))))
+  by_cases hij : j < n ∧ i < m
+  · simp only [dite_eq_left hij]
+    exact (measurable_pi_apply ((⟨j, hij.1⟩ : Fin n), (⟨i, hij.2⟩ : Fin m))).comp
+      measurable_snd.snd
+  · simp only [dite_eq_right hij]
+    exact measurable_const
+
+/-- Measurable Markov kernel for the coordinate-swapped backward path law driven by
+`reflectedRoute`. -/
+def inputPathKernelReflected (b : Boundary) (r : Rule) (h : b.PC r) (m n : ℕ) :
+    ProbabilityTheory.Kernel (IN01.Input n m) (UpRightPath n m) :=
+  (pathKernel n m).comap (inputTransitionReflected b r h)
+    (measurable_inputTransitionReflected b r h m n)
+
+instance (b : Boundary) (r : Rule) (h : b.PC r) (m n : ℕ) :
+    IsMarkovKernel (inputPathKernelReflected b r h m n) := by
+  unfold inputPathKernelReflected
+  infer_instance
+
+@[simp] theorem inputPathKernelReflected_apply (b : Boundary) (r : Rule) (h : b.PC r) (m n : ℕ)
+    (ω : IN01.Input n m) :
+    inputPathKernelReflected b r h m n ω =
+      quenchedPathMeasure (inputTransitionReflected b r h ω) n m := rfl
 
 theorem inputTransition_reflect_eq (b : Boundary) (r : Rule) (h : b.PC r) {m n : ℕ}
     (ω : IN01.Input m n) {i j : ℕ} (hi : i < m) (hj : j < n) :
@@ -2004,6 +2095,9 @@ def layerPathKernel (t₀ h : ℕ) (i : ℤ) :
 instance (t₀ h : ℕ) (i : ℤ) : IsMarkovKernel (layerPathKernel t₀ h i) :=
   ⟨fun Q => inferInstanceAs (IsProbabilityMeasure (layerPathMeasure Q t₀ h i))⟩
 
+@[simp] theorem layerPathKernel_apply (t₀ h : ℕ) (i : ℤ) (Q : LayerTransition) :
+    layerPathKernel t₀ h i Q = layerPathMeasure Q t₀ h i := rfl
+
 /-- Iterated super-inequality for stopping at layer `t₀` after `h` backward steps from `(t₀ + h, i)`,
 including `h = 0` (already stopped). -/
 theorem layerPayoff_le_of_super (Q : LayerTransition) (g : ℕ → ℤ → ℝ) (t₀ h : ℕ) (i : ℤ)
@@ -2145,6 +2239,11 @@ instance (b : Boundary) (r : Rule) (h : b.PC r) (k : ℤ) (s : ℕ) (i : ℤ) :
     IsMarkovKernel (stationaryLayerKernel b r h k s i) := by
   unfold stationaryLayerKernel
   infer_instance
+
+@[simp] theorem stationaryLayerKernel_apply (b : Boundary) (r : Rule) (h : b.PC r)
+    (k : ℤ) (s : ℕ) (i : ℤ) (p : Stationary.Layer × Noise) :
+    stationaryLayerKernel b r h k s i p =
+      layerPathMeasure (stationaryLayerTransition b r h k p) 0 s i := rfl
 
 /-! ## Section 5: Common-uniform path coupling, layer-to-quadrant exit domination, and tilt order -/
 
