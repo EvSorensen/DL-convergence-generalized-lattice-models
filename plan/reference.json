@@ -1,0 +1,236 @@
+[
+  {
+    "id": "REF-01",
+    "title": "Realize the DOV law on the KSZ kernel space",
+    "source": "§6.1, Lemma on the reference landscape, (T1). DOV Definition 10.1, Lemma 10.2 and Theorem 10.9",
+    "start": [
+      "ExternalLandscape",
+      "ReferenceCuts",
+      "Characterization"
+    ],
+    "needs": [
+      "IN-02"
+    ],
+    "deliver": "Map the continuous DOV field to Law on Domain with the paper's order of coordinates. Transport translation invariance, independent restrictions on slabs with disjoint interiors, and simultaneous max-plus composition. Specialize at rational cuts and apply ReferenceComposition.semigroup.",
+    "check": "Produce TranslationInvariant DL, SlabIndependent DL and ReferenceComposition DL for one named law. Check independence for the restricted random kernels, including adjacent slabs, and retain the original all-real statement of (T1)."
+  },
+  {
+    "id": "REF-02",
+    "title": "Control parabolic excess on translated spatial boxes",
+    "source": "§6.1, (T2) and the spatial growth bound. DOV Lemma 10.2 and Corollary 10.7",
+    "start": [
+      "ReferenceTail",
+      "ReferenceFar",
+      "ExternalLandscape"
+    ],
+    "needs": [
+      "IN-02",
+      "REF-01"
+    ],
+    "deliver": "Obtain the normalized duration-one estimate, move the two box centers separately by skew stationarity after restoring the parabola, then apply 1:2:3 scaling. Derive UniformReferenceBoxes on each bounded time horizon by covering the enlarged boxes at small durations and summing the exponential tail.",
+    "check": "Show the normalized estimate for every real h>0 and every pair of unit intervals with uniform constants. Obtain UniformReferenceBoxes DL and its boxes, linear and far consequences. Account for the number of small-duration boxes uniformly as h tends to zero."
+  },
+  {
+    "id": "REF-03",
+    "title": "Complete the PC verification for the symmetric exponential model",
+    "source": "§6.1, first paragraph of the reference proof",
+    "start": [
+      "ExponentialRule",
+      "ExponentialSample",
+      "ExponentialMoments",
+      "Scales"
+    ],
+    "needs": [],
+    "deliver": "Reuse the existing exponential boundary, sample, minimum_law and mark_mono. Establish the support of the gap and assemble the PC fields for the explicit rule, including the two edge infima, edge exponential moment, monotonicity, Lipschitz bound and transformed convexity.",
+    "check": "Export the PC witness for the existing symmetric boundary and rule. Track the quantifiers for every supported gap and mark versus almost every mark. Use the existing symmetry and moment calculations."
+  },
+  {
+    "id": "REF-09",
+    "title": "Construct an iid environment and evaluate the exponential scales",
+    "source": "§6.1, the staggered-layer calculation and even-layer alignment",
+    "start": [
+      "Model",
+      "ExponentialRule",
+      "ExponentialMoments",
+      "SymmetricScale",
+      "Scales"
+    ],
+    "needs": [
+      "REF-03"
+    ],
+    "deliver": "Supply an Environment from iid uniform marks and use bulk_independent and bulk_law for the rate-one weights. Use the existing mean, variance and third moment at rate 1/2 to evaluate pcScales for REF-03.",
+    "check": "Exhibit the environment, prove (v,S,D,α,β)=(1/2,8,16,2,1) and verify the factor 2 per time layer in the centered score. Keep the environment general wherever the scale calculation does not use it."
+  },
+  {
+    "id": "REF-04",
+    "title": "Match DV coordinates, mesh and endpoint weights",
+    "source": "§6.1, rotated exponential coordinates and endpoint conventions. DV Corollary 16.1",
+    "start": [
+      "SymmetricScale",
+      "ExponentialSample",
+      "ExternalLandscape"
+    ],
+    "needs": [
+      "REF-09",
+      "IN-03"
+    ],
+    "deliver": "Relate KSZ vertices and admissible pairs to (i−j,i+j)=(2N^(2/3)x,Nt), including parity and the height divisor 2N^(1/3). Bound the error from adding or omitting the endpoint uniformly over compact interior windows by a maximum of rate-one weights.",
+    "check": "Prove the two coordinate maps converge uniformly on compact windows and that the maximum endpoint error divided by N^(1/3) converges to zero in probability by a polynomial-cardinality union bound."
+  },
+  {
+    "id": "REF-05",
+    "title": "Identify the full exponential kernel law from the graph limit",
+    "source": "§6.1, continuous subsequential limits on s<t. DV Corollary 16.1",
+    "start": [
+      "SymmetricLimit",
+      "ExternalLandscape",
+      "Limit"
+    ],
+    "needs": [
+      "IN-03",
+      "REF-01",
+      "REF-04",
+      "LAT-91"
+    ],
+    "deliver": "Use interpolant tightness and DV graph convergence to identify each subsequential limit jointly with a limiting graph. Approximate a countable dense family of interior pairs by admissible vertices. Continuity and the single-valued graph identify the complete field.",
+    "check": "Conclude convergence of the entire sequence in the compact-open topology and exhibit SymmetricModelLimit DL using REF-03. Check any graph boundary convention only on s<t. The proof must be upstream of KSZ identification."
+  },
+  {
+    "id": "REF-06",
+    "title": "Prove stationary Brownian evolution with drift and its height mean",
+    "source": "§§5–6.1, (T3), including the scaled mean formula",
+    "start": [
+      "WalkForward",
+      "Conclusion",
+      "PaperEstimates",
+      "ReferenceFar"
+    ],
+    "needs": [
+      "REF-02",
+      "REF-03",
+      "REF-05",
+      "LAT-90",
+      "CMP-06"
+    ],
+    "deliver": "Specialize the moving-drift invariance and mean result from CMP-06 to the exponential limit. Pass from rational durations to positive real durations using continuity and a uniform integrability bound on compact time intervals, or use reference scaling and skew symmetry with the deterministic height shift.",
+    "check": "For every real m and h>0 show the entire repinned output has law B_m and E[P_h B_m(0)]=h m²/4. Supply a centering or stationarity argument for the zero-drift mean, and justify extension from rational to real h wherever used."
+  },
+  {
+    "id": "REF-07",
+    "title": "Identify reversal and the zero-drift spatial transpose",
+    "source": "§6.1, reference proof after the endpoint comparison",
+    "start": [
+      "ReferenceFlip",
+      "ReferenceForward",
+      "SymmetricLimit"
+    ],
+    "needs": [
+      "REF-04",
+      "REF-05",
+      "REF-06"
+    ],
+    "deliver": "Transport a 180-degree rotation of the exponential array, with its endpoints exchanged, through the field limit. Identify the section of the rotated kernel and reflect both spatial profiles to transfer zero-drift Brownian invariance to the transpose.",
+    "check": "Give the field identity under (s,x;t,y)↦(−t,−y;−s,−x) and a transpose invariance theorem for zero-drift increments. State the spatial transpose and time reversal as separate maps."
+  },
+  {
+    "id": "REF-08",
+    "title": "Construct reference copies for finitely many centers",
+    "source": "§6.1, (T4) via the localized exponential model",
+    "start": [
+      "ExternalLandscape",
+      "SectionLaw",
+      "Resample"
+    ],
+    "needs": [
+      "REF-03",
+      "REF-05",
+      "CMP-03"
+    ],
+    "deliver": "Instantiate the generic localized copies for the exponential kernel limit, with one coupling for an arbitrary finite collection of real centers. Transport the section law through the rotated normalization and cover all positive real durations.",
+    "check": "Verify the marginal copy law on the closed interval [−R/2,R/2], the uniform per-center error Ce^(−cR), and mutual independence of grouped copies for pairwise disjoint G+[−R,R]."
+  },
+  {
+    "id": "REF-10",
+    "title": "Build the DZ upper semicontinuous state-space interface",
+    "source": "Conclusion of §6, application of DZ Theorem 1.3 and (6)",
+    "start": [
+      "Characterization",
+      "Wedges",
+      "Limit",
+      "ReferenceFar"
+    ],
+    "needs": [
+      "IN-04",
+      "REF-02"
+    ],
+    "deliver": "Represent a finite rational seed as a hypograph and its positive-duration response as a continuous spatial function. Prove measurability and subquadratic upper growth for the reference. For a law satisfying SameWedges, transfer the required output properties by the wedge laws and take the countable simultaneous event.",
+    "check": "Cover times s=t using the seed itself and s<t using continuous outputs. Show the growth and measurability steps apply under the exact hypotheses of Characterization DL, with no additional bound assumed on the candidate."
+  },
+  {
+    "id": "REF-11",
+    "title": "Match DZ transition hypotheses and recover the continuous field law",
+    "source": "Conclusion of §6, rational times, finite wedges and single-source recovery. DZ Theorem 1.3 and (6)",
+    "start": [
+      "Characterization",
+      "Wedges",
+      "Limit"
+    ],
+    "needs": [
+      "IN-04",
+      "REF-10"
+    ],
+    "deliver": "Translate SameWedges to one-time KPZ fixed point transition marginals using the variational formula and rational profile evaluations. Match independent interval actions, order for all allowed time comparisons and vertical shifts. Send a one-point seed through the common landscape realization to recover field coordinates.",
+    "check": "Derive joint equality on a countable dense set of interior pairs from the single common realization, then equality of kernel laws by continuity. Do not infer joint increment laws merely from the one-time marginals."
+  },
+  {
+    "id": "REF-80",
+    "title": "Assemble the reference evolution satisfying (T1)–(T4)",
+    "source": "§6.1, first assertion of the reference lemma and hypotheses of Theorem 1.2",
+    "start": [
+      "ExternalLandscape",
+      "ReferenceCuts",
+      "ReferenceFar",
+      "Conclusion"
+    ],
+    "needs": [
+      "REF-01",
+      "REF-02",
+      "REF-06",
+      "REF-08"
+    ],
+    "deliver": "Package the four properties for the same DOV reference law. Include field invariance, independent slabs and composition, normalized parabolic box estimates, the stationary input for all drifts and its mean, and the coupled localized copies.",
+    "check": "Check all four statements against the displayed manuscript quantifiers, including all h>0, all real drifts, the explicit hm²/4 mean and joint group independence for every finite center set."
+  },
+  {
+    "id": "REF-90",
+    "title": "Deduce reference balance using the checked symmetric limit",
+    "source": "§6.1, staggered layers, joint stationary convergence and the adjoint identity",
+    "start": [
+      "SymmetricLimit",
+      "ReferencePin",
+      "ReferenceIntegrate",
+      "ReferenceFlip"
+    ],
+    "needs": [
+      "REF-02",
+      "REF-05"
+    ],
+    "deliver": "Use the square tail from REF-02 and the exponential limit from REF-05 with SymmetricModelLimit.adjoint and ReferenceAdjoint.balance. Record the pinned pair transformation (B,Y)↦(Y(0)−Y,Y(0)−B) for the reference law and the integrated identity for the actual test class.",
+    "check": "Check that the positive rational durations used by the comparison are covered. Cite the checked staggered-layer and pin-integration proofs. If a consumer needs real durations, justify that extension separately. Use only reference symmetry."
+  },
+  {
+    "id": "REF-91",
+    "title": "Export the DZ characterization for continuous KSZ kernels",
+    "source": "Conclusion of §6 and the characterization field in LandscapeInputs. DZ Theorem 1.3 and (6)",
+    "start": [
+      "Characterization",
+      "ExternalLandscape",
+      "Conclusion"
+    ],
+    "needs": [
+      "REF-11"
+    ],
+    "deliver": "Assemble the DZ specialization as Characterization DL for the reference law and apply identifyLaw with response_shift and the existing order reduction.",
+    "check": "Type-check exactly Characterization DL for arbitrary μ with SlabIndependent, PreservesOrder, the stated rational vertical shifts and SameWedges. The result must not assume a coupling, candidate reversibility or additional tail hypothesis."
+  }
+]

@@ -1,0 +1,56 @@
+# Contributing to the directed landscape formalization
+
+The [scope](Lean/GOAL.md) and [input boundary](docs/assumptions.md) govern mathematical changes. [AGENTS.md](AGENTS.md) is the short handoff for a worker. Infrastructure PRs can explain their scope directly.
+
+## Coordinate one package
+
+1. Start from an up-to-date checkout of main. Run `python3 scripts/plan.py ready --github`. It filters by merged dependency records in your checkout and then removes IDs in open issue and PR titles upstream. The GitHub CLI needs read access. An API error invalidates the search. Offline, run `python3 scripts/plan.py ready` and have someone with access check the queue.
+2. Choose a package and run `python3 scripts/plan.py show LAT-05`, substituting its ID. Copy the brief into a [proof package issue](.github/ISSUE_TEMPLATE/package.md) titled, for example, `[LAT-05] Compact-tilt Taylor bounds`. Record the base commit, worker and proposed public signature. One coordinator can do this for several external workers. Share private sources only with authorized participants.
+3. Recheck open claims before starting. GitHub searches do not lock packages. If claims race, use the earliest open issue as the coordination thread and consolidate duplicates. For an existing claim, agree there on a split or handoff. Keep the issue open while work is active. To release abandoned work, leave the last branch and smallest remaining step, then close the issue and any stale PR.
+4. Work on one branch per package. A separate clone per concurrent worker prevents conflicts in Lake's build directory. Never share a writable checkout or build directory between simultaneous runs.
+
+```sh
+git fetch origin main
+git switch -c work/lat-05 origin/main
+python3 scripts/plan.py show LAT-05
+```
+
+For an external worker, send the brief, exact commit and the relevant source files through an approved channel. Ask for a branch or patch, exact signatures, assumptions, command results and open gaps. The coordinator reviews and tests the result before proposing a merge.
+
+## Keep the interfaces small
+
+For LAT-05, the file is `Lean/KSZ/Work/LAT05.lean` and the module is `KSZ.Work.LAT05`. Each package has its own path. Import existing source modules and completed dependencies directly. Keep new helper declarations local. The integrator adds public imports and reports to `Lean/KSZ.lean` at assembly time. CI finds work files even before integration.
+
+If several packages need the same definition, settle the type in the claim thread and land it once in the earliest prerequisite. Split out a separate prerequisite when necessary. Avoid copying provisional definitions or assuming the conclusion of an open task. For a draft that depends on another branch, identify the exact upstream SHA and wait for its merge before marking your own work complete.
+
+For a proposed upstream import, provide the source URL, exact version, license, local type comparison and axiom report. See the [reuse guide](docs/reuse.md). Keep dependency changes in their own reviewed PR.
+
+## Completion records
+
+A finished package PR includes one small file at `plan/landed/<ID>.json`. This example illustrates the format only. Replace the illustrative export and review with the actual results.
+
+```json
+{
+  "module": "KSZ.Work.LAT05",
+  "exports": ["KSZ.Work.LAT05.exampleBound"],
+  "review": "Compared the uniform tilt range and Taylor remainder with §4.1. No extra inputs."
+}
+```
+
+List fully qualified public declarations defined in that package's module. A worker who finds the needed proof already in the library should identify it and agree on a useful specialization or update the plan, avoiding redundant wrappers. For END-99 write `docs/release-review.md` and repeat END-04's exact module and exports with the independent review summary.
+
+On main, a merged record unlocks consumers. There is no shared progress file to edit. Omit the record from partial work. Check whether a prerequisite has changed since your base SHA before reopening or merging a PR.
+
+## Review and merge
+
+- Run [the verification commands](docs/verification.md). Use a PR titled `[LAT-05] …` with `Closes #<claim-number>` in its body. Complete the [PR template](.github/pull_request_template.md).
+- Have a second reader compare the elaborated type to the paper. Check the quantifiers, signs, scaling constants, measurability, domains and all hidden fields. Ask the next consumer to confirm the interface. A reviewer can accept a conditional reduction while keeping its undischarged package open.
+- Integrate prerequisites first. Resolve changes against current main and rerun checks. Do not overwrite another worker's branch. A maintainer can merge when both the statement review and build pass.
+
+## Maintain the plan
+
+The five lane files in `plan/` are the editable specifications. Keep IDs stable, add explicit dependencies and include a reading list of existing modules relative to `KSZ`. Regenerate the [index](docs/work-packages.md) with `python3 scripts/plan.py render` and check it with `python3 scripts/plan.py check`. Every package must feed END-99. Reserve [source pin](plan/source.json) changes for a reviewed manuscript or toolchain update with a new hash and a check of affected packages.
+
+## Reporting problems
+
+Use the [mismatch template](.github/ISSUE_TEMPLATE/mismatch.md) for a source or build problem. Report suspected credential exposure or a security issue privately to the maintainers. Avoid putting tokens, machine paths or unrelated private documents in issues or logs. Contributions to the software are under [Apache 2.0](LICENSE).

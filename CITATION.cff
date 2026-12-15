@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "For the Lean development, cite this repository and the commit you used. Cite the mathematical papers separately."
+title: "The directed landscape for conditional-quantile growth — Lean formalization"
+type: software
+authors:
+  - name: "KSZ formalization contributors"
+repository-code: "https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - probability
+  - directed landscape
+  - KPZ universality

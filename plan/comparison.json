@@ -1,0 +1,321 @@
+[
+  {
+    "id": "CMP-01",
+    "title": "Resample a finite family of spatial strips",
+    "source": "§5.1, proof of Proposition on localized sections",
+    "start": [
+      "Model",
+      "Slabs",
+      "StationaryGrid"
+    ],
+    "needs": [],
+    "deliver": "On a finite lattice slab, keep the original marks inside each translated strip and take separate independent marks outside it. Construct the joint kernel/section law, its individual marginals and independence of separated groups.",
+    "check": "Check arbitrary finite centers, overlapping strips within a group, multiple disjoint groups, boundary rounding and the neighboring interpolation vertices."
+  },
+  {
+    "id": "CMP-02",
+    "title": "Bound the loss at an exterior split",
+    "source": "§5.1, exterior split and parabolic deficit",
+    "start": [
+      "Deletion",
+      "VertexSharp",
+      "Round"
+    ],
+    "needs": [
+      "LAT-80"
+    ],
+    "deliver": "On the slab's own spatial and height scales, show an exterior split loses cR² relative to the uncut score, simultaneously over starts in the half-strip and adjacent terminal vertices outside probability Ce⁻ᶜᴿ.",
+    "check": "Handle near-end times and distant stations with the global box bound, the remaining compact with sharp coefficient one, and keep R fixed before sending slab length to infinity."
+  },
+  {
+    "id": "CMP-80",
+    "title": "Pass joint section copies to a weak limit",
+    "source": "§5.1, final paragraph and condition (T4)",
+    "start": [
+      "JointLaw",
+      "Moving",
+      "StripIndep"
+    ],
+    "needs": [],
+    "deliver": "Prove a model-independent finite-product transfer lemma. From copied sections with the correct marginals, separated-group independence and a per-center sup-distance error tending to zero off mass ε, construct copies of the limiting sections with exact agreement off mass ε.",
+    "check": "Check joint tightness of a finite product, independence passing in law, and Portmanteau on {distance > η} followed by η ↓ 0. No independence between a copy and the original kernel and no single coupling over all finite sets."
+  },
+  {
+    "id": "CMP-03",
+    "title": "Construct candidate limit copies",
+    "source": "§5.1, deletion estimate and Proposition on localized sections",
+    "start": [
+      "Deletion",
+      "Interpolate",
+      "Moving"
+    ],
+    "needs": [
+      "CMP-01",
+      "CMP-02",
+      "CMP-80"
+    ],
+    "deliver": "Apply the existing deletion inequality to the original and resampled slab, compare each with their common deleted field, and invoke the generic transfer to give (T4) for every candidate subsequential law.",
+    "check": "Bound the number of diamond vertices by CH² and the normalized logarithmic loss by o(1). Record constants per center independent of the family size and account for ⌊Nh⌋/N without imposing scaling invariance."
+  },
+  {
+    "id": "CMP-04",
+    "title": "Prove the moving-tilt walk invariance principle",
+    "source": "§5.2, tilted triangular array",
+    "start": [
+      "Tilts",
+      "WalkDonsker",
+      "WalkMoment",
+      "WalkCLTScale"
+    ],
+    "needs": [],
+    "deliver": "Extend the stationary-walk limit to the triangular array s_N=θN⁻¹ᐟ³, with variance rate two and slope 2αθ. Prove a two-sided maximal inequality with a linear envelope and tight random intercept.",
+    "check": "Use uniform exponential moments near the base tilt, retain the two independent halves and rounding, and recover the existing zero-drift limit at θ=0."
+  },
+  {
+    "id": "CMP-05",
+    "title": "Identify the full variational output at a moving drift",
+    "source": "§5.2, variational limit and centered output",
+    "start": [
+      "WalkForward",
+      "WalkPinValue",
+      "GridCut",
+      "JointLaw"
+    ],
+    "needs": [
+      "CMP-04",
+      "LAT-80"
+    ],
+    "deliver": "Jointly with the independent tilted input and candidate kernel, recover the unpinned variational output on compact target intervals. Identify its pinned increments from the exact stationary output law.",
+    "check": "Trap the maximizing stations using the linear envelope and parabolic box upper bounds with a fixed competitor, control the cut error, and retain the additive height at the rounded origin."
+  },
+  {
+    "id": "CMP-06",
+    "title": "Identify the candidate's additive mean",
+    "source": "§5.2, final paragraph and (T3)",
+    "start": [
+      "WalkPin",
+      "WalkPinCompact",
+      "Velocity",
+      "Stationary"
+    ],
+    "needs": [
+      "CMP-05",
+      "LAT-04"
+    ],
+    "deliver": "Prove uniform integrability of the scaled tilted height from the stationary second moment at the moving characteristic and the product-law increments to the measured station. Evaluate its mean by Taylor expansion and obtain h m²/4.",
+    "check": "Treat every fixed real m and needed rational h>0, verify the O(N²ᐟ³) displacement and rounding, and record uniform normalized constants when rescaling h. No independence of the height and the correction sum is needed."
+  },
+  {
+    "id": "CMP-07",
+    "title": "Bound normalized short-time changes and remote maximizers",
+    "source": "§6.2, change and far estimates",
+    "start": [
+      "BrownianFarSup",
+      "ReferenceFar",
+      "ReferenceTail",
+      "Trial"
+    ],
+    "needs": [
+      "LAT-80",
+      "REF-80"
+    ],
+    "deliver": "Derive unit-interval exponential tails for sup|A(B+g)−(B+g)| and Gaussian-in-distance tails for the existence of a distant maximizing start, for either normalized evolution and deterministic g with bounded Lipschitz constant.",
+    "check": "Sum over all input boxes using Brownian maxima and the translated two-endpoint bounds. Include the spatially transposed kernel through its box law, the diagonal lower competitor, and uniformity in interval duration."
+  },
+  {
+    "id": "CMP-08",
+    "title": "Construct clipped observations and their one-site laws",
+    "source": "§6.2, localized change estimate, §6.3, observations",
+    "start": [
+      "LocalTransform",
+      "StripIndep",
+      "SwitchLaw",
+      "Doubling"
+    ],
+    "needs": [
+      "CMP-03",
+      "CMP-07",
+      "REF-80"
+    ],
+    "deliver": "For a finite set and radius R, realize the T4 copies independently of the Brownian input, take the local supremum and clip the change. Construct the common single-site slope law and Window.LocalCopies at the first radius.",
+    "check": "Check measurable endpoint evaluation, true/clipped agreement ≤Ce⁻ᶜᴿ, a uniform exponential moment after clipping, and unchanged one-site marginals under extra centers. Distinguish the copy's half-window from its independence buffer."
+  },
+  {
+    "id": "CMP-09",
+    "title": "Couple consecutive radii over the same kernel",
+    "source": "§6.2, proof of the two-slopes lemma",
+    "start": [
+      "NestedRadii",
+      "Doubling",
+      "RadiusScale",
+      "Disintegrate"
+    ],
+    "needs": [
+      "CMP-08"
+    ],
+    "deliver": "Glue the radius-R and radius-2R section couplings conditionally on the original kernel. Attach an independent Brownian input. Build ResponseWindow and NestedRadii witnesses for the dyadic sequence of one-site laws.",
+    "check": "Show the added Brownian increments have the required product Gaussian law independent of the smaller observation. Decrease the common slope radius so the agreement loss fits slopeError at every radius."
+  },
+  {
+    "id": "CMP-10",
+    "title": "Realize the diagonal mean experiment",
+    "source": "§6.2, same-slope Brownian change of law",
+    "start": [
+      "CycleReading",
+      "TiltedReading",
+      "NormalTilt"
+    ],
+    "needs": [
+      "CMP-06",
+      "CMP-08",
+      "REF-80"
+    ],
+    "deliver": "Use constant-drift Brownian paths to realize MeanExperiment for each dyadic radius and both evolutions. Match the local mark's tilted law, actual mean and the true and clipped fourth moments.",
+    "check": "In normalized units establish p²/4 for the true change, derive the two-sided density from variance two and verify the same slope radius and moment constant used by RadiusData."
+  },
+  {
+    "id": "CMP-11",
+    "title": "Realize the two-site drift cycle",
+    "source": "§6.2, cycle identity for two slopes",
+    "start": [
+      "FullCycle",
+      "CycleReading",
+      "TiltedReading"
+    ],
+    "needs": [
+      "CMP-06",
+      "CMP-08",
+      "REF-80"
+    ],
+    "deliver": "At separated centers build the piecewise-linear drift input via its normalized Brownian likelihood and use stationary increments to supply PairTilt and the independent localized factors required by PairExperiment.",
+    "check": "Verify signs of the neighboring slopes and telescoping input statistic, fourth moment of the product of true factors, and per-site agreement under the actual tilted law."
+  },
+  {
+    "id": "CMP-12",
+    "title": "Realize the three-site drift cycle",
+    "source": "§6.2, cycle identity for three slopes",
+    "start": [
+      "FullCycle",
+      "CycleReading",
+      "NormalTilt",
+      "CopySubset"
+    ],
+    "needs": [
+      "CMP-06",
+      "CMP-08",
+      "REF-80"
+    ],
+    "deliver": "Realize TripleExperiment for arbitrary three sufficiently small real slopes from a finite Brownian drift change, stationarity and separated copies at the three centers.",
+    "check": "Prove independence of the first copy from the pair and of the latter two. Bound the true triple product by moments without asserting independence of the true heights. Cover coincident slopes."
+  },
+  {
+    "id": "CMP-13",
+    "title": "Assemble the finite data for both short evolutions",
+    "source": "§§6.2–6.4, passage from finite radii to observations",
+    "start": [
+      "FiniteData",
+      "RadiusData",
+      "Multipliers",
+      "StaticSwitch"
+    ],
+    "needs": [
+      "CMP-08",
+      "CMP-09",
+      "CMP-10",
+      "CMP-11",
+      "CMP-12"
+    ],
+    "deliver": "Build Window.FiniteData for the candidate and reference with common positive analytic radius and uniform K for all sufficiently small comparison durations. Identify their radius-zero observations with the literal window coordinates.",
+    "check": "Use one common sequence A per evolution across all center sets. Feed witnesses to the existing site-law, Fourier and switching implications without postulating an adaptive observation law."
+  },
+  {
+    "id": "CMP-14",
+    "title": "Control barrier heights, exterior tests and pin moments",
+    "source": "§6.5, testing the initial and final profiles, regularity lemma",
+    "start": [
+      "BarrierOrbit",
+      "BrownianFar",
+      "WindowRegularity",
+      "PaperWindow"
+    ],
+    "needs": [
+      "CMP-07"
+    ],
+    "deliver": "Transport the short-time change estimates to dominated drifted initial profiles over every cut duration up to t. Bound the four exterior tests, zero-height tests, shift and pin events, and the second moment of the window envelope for both trials.",
+    "check": "Treat zero cut duration by BarrierOrbit.initial, handle both transposes in their actual orientation, sum the exterior ray estimates and include the deterministic 1/δ cutoff in the m⁸⁰ budget."
+  },
+  {
+    "id": "CMP-15",
+    "title": "Localize the lower reference barrier and transfer its drift",
+    "source": "§6.5, lower-barrier transfer estimate",
+    "start": [
+      "ReferenceFar",
+      "ReferenceFlip",
+      "BrownianFarSup",
+      "LocalWeight",
+      "LocalDrift",
+      "WindowRate"
+    ],
+    "needs": [
+      "CMP-07",
+      "REF-90",
+      "REF-07"
+    ],
+    "deliver": "For a dominated lower test, compare the true reference-transpose output and locally modified output on [x−1,x+1]. Apply LocalWeight.transfer with a=log(1/δ)²ᐟ³ to get Transfer uniformly in centers and cut times, and hence Window.LowerControl.",
+    "check": "Use the verified Gaussian density and sixth norm C exp(5a/2), the existing reference far estimate, and ReferenceBalance.transpose with the reference flip and translation laws. Treat u=0 separately and get error small enough for all later mesh unions."
+  },
+  {
+    "id": "CMP-16",
+    "title": "Bound the local oscillations and motion tests",
+    "source": "§6.5, final paragraph of the regularity lemma",
+    "start": [
+      "BrownianFarSup",
+      "WindowRegularity",
+      "PaperWindow",
+      "Transfer"
+    ],
+    "needs": [
+      "CMP-06",
+      "CMP-07",
+      "CMP-15",
+      "REF-80"
+    ],
+    "deliver": "Derive the six local PathTest bounds at the coarse and fine meshes. Use forward Brownian increments for the trial outputs, absolute-change bounds for motion and the localized transfer for the lower barrier.",
+    "check": "Check the union bound at fine width δ¹⁰ and threshold δ³, and the coarse exponent proportional to log²(1/δ). Take the stronger negligible transfer error needed here before weakening it to m⁻²⁴ for LowerControl."
+  },
+  {
+    "id": "CMP-17",
+    "title": "Assemble uniform path regularity at every cut",
+    "source": "§6.5, regularity lemma on the literal subdivision",
+    "start": [
+      "WindowRegularity",
+      "PaperEstimates",
+      "PaperScale",
+      "BarrierOrbit"
+    ],
+    "needs": [
+      "CMP-14",
+      "CMP-16"
+    ],
+    "deliver": "Construct Window.Regularity for both trials at every j<m³⁶, for all windows satisfying the existing AtCut and Paper predicates and every allowed smoothing law.",
+    "check": "Check each of the sixteen constructors against its individual failure bound m⁻¹⁸⁰, plus integrability and second moment ≤m⁸⁰. Thresholds may depend on fixed test data. No oscillation estimate for the upper barrier."
+  },
+  {
+    "id": "CMP-90",
+    "title": "Discharge BarrierInputs for each candidate limit",
+    "source": "§§6.2–6.5, inputs to the one-sided comparison",
+    "start": [
+      "Conclusion",
+      "PaperEstimates",
+      "Experiments",
+      "FiniteData"
+    ],
+    "needs": [
+      "CMP-13",
+      "CMP-15",
+      "CMP-17"
+    ],
+    "deliver": "For every subsequential candidate law, every variance-two Brownian profile law and admissible test, prove Test.ProbabilityEstimates and hence BarrierInputs μ DL from the three constructed witness families.",
+    "check": "Check common r,K, eventual-in-m bounds uniform over every j, arbitrary compactly supported bounded-density smoothing and the quantifiers over both trial versions. The existing comparison and identification implications consume this package."
+  }
+]
