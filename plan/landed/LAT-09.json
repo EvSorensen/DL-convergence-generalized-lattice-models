@@ -1,0 +1,10 @@
+{
+  "module": "KSZ.Work.LAT09",
+  "exports": [
+    "KSZ.Work.LAT09.point_upper_tail_from",
+    "KSZ.Work.LAT09.point_upper_tail",
+    "KSZ.Work.LAT09.point_upper_tail_nat",
+    "KSZ.Work.LAT09.prop_point"
+  ],
+  "review": "Matched ksz.tex §4.1 (Proposition prop:point, lines 723-734 and 805-815, equation (upper)) for general J : TiltWindow b r, IN01.Source, any closed K ⊆ Ioo (b.velocity J.hi) (b.velocity J.lo), and any compact K₀ ⊆ interior K. Proves uniform constants C > 0, c > 0 over all s ∈ Icc J.lo J.hi with b.velocity s ∈ K₀, every e : Environment, every source src : Site, every i, j : ℕ with n = i + j ≥ 1 (including both coordinate axes i = 0 and j = 0), and every u ≥ 1 (and u ≥ 0 in point_upper_tail_from). Inside K, combines TiltWindow.shape_strict_bound and LAT08.point_moment with Markov at order p = u / (2 C_pt) (absorbing u < 2 C_pt into C = 2). Outside K, uses compact separation from Kᶜ and LAT03.tiltDomain_margin to shift the tilt by a fixed small η opposite to the sign of ρ - v_s (leaving a full δ_dom margin inside TiltDomain), proves a uniform linear plane decrease ≤ -c₃ n via a second-order Taylor upper bound using tiltVar and tiltThird, dominates the point height by the shifted stationary quadrant in the same uniforms via LAT06.point_le_quadrant_ae, decomposes the quadrant into bottom horizontal leg (LAT01.input_law) and right vertical leg (LAT01.top_right), and applies a union bound plus separate Chernoff estimates (without assuming leg independence). Exports point_upper_tail_from (arbitrary src, u ≥ 0), point_upper_tail (src = (0, 0), u ≥ 1), point_upper_tail_nat (layer coordinates n ≥ 1, 0 ≤ i ≤ n for LAT-11), and prop_point (full combined Proposition prop:point). No extra assumptions, placeholders, or non-standard axioms."
+}
