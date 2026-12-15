@@ -1,0 +1,25 @@
+{
+  "module": "KSZ.Work.REF11",
+  "exports": [
+    "KSZ.Work.REF11.marginal_op",
+    "KSZ.Work.REF11.iIndepFun_of_subtype_const",
+    "KSZ.Work.REF11.independent_op",
+    "KSZ.Work.REF11.ordered_of_preservesOrder",
+    "KSZ.Work.REF11.ordered_op",
+    "KSZ.Work.REF11.shifts_of_simultaneousGood",
+    "KSZ.Work.REF11.shifts_op",
+    "KSZ.Work.REF11.hypotheses_op",
+    "KSZ.Work.REF11.singleSeed",
+    "KSZ.Work.REF11.variational_singleSeed",
+    "KSZ.Work.REF11.dense_rational_domain",
+    "KSZ.Work.REF11.kernel_eq_of_eq_on_rationals",
+    "KSZ.Work.REF11.law_eq_of_realization",
+    "KSZ.Work.REF11.characterization_of_upperLaw",
+    "KSZ.Work.REF11.characterization_of_boxes",
+    "KSZ.Work.REF11.characterization_of_uniformBoxes",
+    "KSZ.Work.REF11.hypotheses_op_DL",
+    "KSZ.Work.REF11.characterization_reference_of_boxes",
+    "KSZ.Work.REF11.characterization_reference"
+  ],
+  "review": "Verified all five fields of IN04.Hypotheses for REF10.op under the exact premises of Characterization DL: random measurability from REF-10; one-time marginals for s = t via f.state and for s < t via SameWedges and time translation to zero using TranslationInvariant DL; whole-operator independence from SlabIndependent including touching intervals and deterministic zero-length spans via iIndepFun_of_subtype_const; order preservation on the same outcome for both s = r < t (via order_same_start) and s < r < t (via PreservesOrder) extended to ℝ by continuity; vertical shifts extended to ℝ by continuity. Invoked one common IN04.Realization from IN04.Source DL, evaluated singleton height-zero seeds to recover all rational interior kernel evaluations on one probability-1 event, deduced K = L K a.s. by density in s < t and kernel continuity, and concluded μ = DL via Measure.map_congr. Specialized unconditionally to REF01.DL dov using REF01.reference and REF02.uniform."
+}
