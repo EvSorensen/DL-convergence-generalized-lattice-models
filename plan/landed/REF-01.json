@@ -1,0 +1,29 @@
+{
+  "module": "KSZ.Work.REF01",
+  "exports": [
+    "KSZ.Work.REF01.coordinates",
+    "KSZ.Work.REF01.toKernel",
+    "KSZ.Work.REF01.toKernel_apply",
+    "KSZ.Work.REF01.law",
+    "KSZ.Work.REF01.preserves",
+    "KSZ.Work.REF01.preserves_inv",
+    "KSZ.Work.REF01.translation",
+    "KSZ.Work.REF01.RealComposition",
+    "KSZ.Work.REF01.composition",
+    "KSZ.Work.REF01.rational_cuts",
+    "KSZ.Work.REF01.rational_indep",
+    "KSZ.Work.REF01.semigroup",
+    "KSZ.Work.REF01.window",
+    "KSZ.Work.REF01.Restricted",
+    "KSZ.Work.REF01.restrictTo",
+    "KSZ.Work.REF01.restrictTo_cont",
+    "KSZ.Work.REF01.SlabRestrictions",
+    "KSZ.Work.REF01.slab_restrictions",
+    "KSZ.Work.REF01.native",
+    "KSZ.Work.REF01.DL",
+    "KSZ.Work.REF01.native_spec",
+    "KSZ.Work.REF01.law_eq",
+    "KSZ.Work.REF01.reference"
+  ],
+  "review": "§6.1 and (T1). For the specified unit Airy sheet, the single native witness of IN-02.Source is transported by a homeomorphism swapping each endpoint. Full continuous slab restrictions are independent for arbitrary real times, allowing common boundary times, by finite refinement, measurable sheet reconstruction and the process independence criterion. Real composition includes attainment on a common event. Rational specializations give the existing semigroup. Only DOV is used."
+}
