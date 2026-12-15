@@ -1,0 +1,10 @@
+{
+  "module": "KSZ.Work.REF80",
+  "exports": [
+    "KSZ.Work.REF80.Properties",
+    "KSZ.Work.REF80.reference",
+    "KSZ.Work.REF80.Properties.height",
+    "KSZ.Work.REF80.Properties.uniform"
+  ],
+  "review": "Compared the first assertion of lem:reference (§6.1) with (T1)–(T4) in thm:identify. One DOV law, also the DV target, has translation invariance, joint independence of full restrictions on slabs with disjoint interiors and simultaneous attained composition at all real cuts. The normalized box bounds hold for all real unit intervals and positive durations. For every independent variance-two two-sided Brownian input and real drift m, the continuous repinned output has the drifted Brownian law and the actual unpinned supremum is integrable with mean h m²/4. Each finite set has a single coupling for all its groups at each h > 0 and R ≥ 1, with per-center agreement throughout the closed interval and mutual independence of groups with disjoint closed enlargements. Common tail constants cover transposed boxes by swapping the two intervals. No candidate symmetry or identification hypothesis is used."
+}
