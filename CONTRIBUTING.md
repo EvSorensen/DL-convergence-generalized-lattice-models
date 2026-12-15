@@ -49,7 +49,15 @@ On main, a merged record unlocks consumers. There is no shared progress file to 
 
 - Run [the verification commands](docs/verification.md). Use a PR titled `[LAT-05] …` with `Closes #<claim-number>` in its body. Complete the [PR template](.github/pull_request_template.md).
 - Have a second reader compare the elaborated type to the paper. Check the quantifiers, signs, scaling constants, measurability, domains and all hidden fields. Ask the next consumer to confirm the interface. A reviewer can accept a conditional reduction while keeping its undischarged package open.
-- Integrate prerequisites first. Resolve changes against current main and rerun checks. Do not overwrite another worker's branch. A maintainer can merge when both the statement review and build pass.
+- Integrate prerequisites first. Resolve changes against current main and rerun checks. Do not overwrite another worker's branch.
+
+### Option B — independent review and automatic merging
+
+**8. Worker handoff.** Keep incomplete work in draft. For a stacked PR, wait for its prerequisites to land, retarget to main and recheck the diff. When the package is complete, mark the PR ready for review. Leave merging to the designated integration agent or a human maintainer. Workers with existing drafts should update their status when ready.
+
+**8a. Integration agent.** Evan Sorensen’s designated Codex integration agent may merge routine, ready PRs automatically into main. Before merging, confirm that both GitHub checks (work plan and pins, all KSZ modules and axiom audit) passed for the reviewed commit. Confirm that an independent reader checked the actual Lean statement against the paper and found no unauthorized assumptions. A separate reviewer must examine the integration agent’s own proofs. Resolve outstanding objections and recheck any changes since review. A successful build alone does not establish mathematical agreement.
+
+**8b. Human approval.** Obtain explicit human approval before merging changes to external mathematical assumptions, shared foundational definitions, verification infrastructure or the final theorem statement. Keep the independent final audit and separate maintainer approval for release.
 
 ## Maintain the plan
 

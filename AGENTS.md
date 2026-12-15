@@ -21,4 +21,8 @@ If Lean uses a different mathematical argument or changes which hypotheses or in
 
 ## Handoff
 
+Use [Option B](CONTRIBUTING.md#review-and-merge) for pull requests. Keep incomplete work in draft. Once the package is complete and its prerequisites are merged, mark it ready for review. Leave merging to the designated integration agent or a human maintainer.
+
+The integration agent may merge routine work automatically after successful verification and independent mathematical statement review. Changes to external mathematical assumptions, shared foundational definitions, verification infrastructure or the final theorem statement require explicit human approval.
+
 Run the [checks](docs/verification.md) from the root. Give the exact fully qualified exports, source correspondence, residual assumptions and test results. Include a [completion record](CONTRIBUTING.md#completion-records) only for finished work. If blocked, state the smallest missing lemma and leave the package open. A passing build alone cannot establish that the statement is correct.
