@@ -89,10 +89,9 @@
     "needs": [
       "IN-03",
       "REF-01",
-      "REF-04",
-      "LAT-91"
+      "REF-04"
     ],
-    "deliver": "Use interpolant tightness and DV graph convergence to identify each subsequential limit jointly with a limiting graph. Approximate a countable dense family of interior pairs by admissible vertices. Continuity and the single-valued graph identify the complete field.",
+    "deliver": "Deduce convergence of the interpolated exponential fields from DV graph convergence. For moving interior pairs, control every interpolation vertex using the single-valued limit graph. Transfer the resulting compact-open convergence to laws by applying the DV upper bound to closed sets of graphs.",
     "check": "Conclude convergence of the entire sequence in the compact-open topology and exhibit SymmetricModelLimit DL using REF-03. Check any graph boundary convention only on s<t. The proof must be upstream of KSZ identification."
   },
   {
@@ -100,19 +99,18 @@
     "title": "Prove stationary Brownian evolution with drift and its height mean",
     "source": "§§5–6.1, (T3), including the scaled mean formula",
     "start": [
-      "WalkForward",
-      "Conclusion",
-      "PaperEstimates",
-      "ReferenceFar"
+      "SymmetricLimit",
+      "ReferenceForward",
+      "ReferenceTail",
+      "SectionLaw"
     ],
     "needs": [
       "REF-02",
       "REF-03",
       "REF-05",
-      "LAT-90",
-      "CMP-06"
+      "CMP-04"
     ],
-    "deliver": "Specialize the moving-drift invariance and mean result from CMP-06 to the exponential limit. Pass from rational durations to positive real durations using continuity and a uniform integrability bound on compact time intervals, or use reference scaling and skew symmetry with the deterministic height shift.",
+    "deliver": "Obtain the unit-time pinned law from symmetric balance for the exponential limit. Establish a finite first moment, compare the two-unit mean from independent composition with its value from reference scaling, and use scaling and skew symmetry to recover all durations and drifts. Reuse the drift convention from CMP-04.",
     "check": "For every real m and h>0 show the entire repinned output has law B_m and E[P_h B_m(0)]=h m²/4. Supply a centering or stationarity argument for the zero-drift mean, and justify extension from rational to real h wherever used."
   },
   {
@@ -137,16 +135,20 @@
     "title": "Construct reference copies for finitely many centers",
     "source": "§6.1, (T4) via the localized exponential model",
     "start": [
-      "ExternalLandscape",
-      "SectionLaw",
-      "Resample"
+      "Work.REF04",
+      "Work.REF05",
+      "Work.CMP01",
+      "Work.CMP80"
     ],
     "needs": [
+      "REF-01",
       "REF-03",
+      "REF-04",
       "REF-05",
-      "CMP-03"
+      "CMP-01",
+      "CMP-80"
     ],
-    "deliver": "Instantiate the generic localized copies for the exponential kernel limit, with one coupling for an arbitrary finite collection of real centers. Transport the section law through the rotated normalization and cover all positive real durations.",
+    "deliver": "Use a maximizing path in exponential last passage. Extend both ends of the time interval to rule out exits using compact-window bounds from DOV and the exponential field limit. Apply strip resampling and weak transfer at unit time, then use reference scaling to transport the entire coupling to all positive real durations.",
     "check": "Verify the marginal copy law on the closed interval [−R/2,R/2], the uniform per-center error Ce^(−cR), and mutual independence of grouped copies for pairwise disjoint G+[−R,R]."
   },
   {

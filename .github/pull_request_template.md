@@ -5,7 +5,7 @@ For a package PR, put its bracketed ID in the title and link the claim issue. In
 ## Mathematical review
 
 - Source location, exported declarations and exact new or discharged hypotheses
-- Any difference from the manuscript, with signs, scales and quantifier order checked
+- Any difference from the manuscript, with signs, scales and quantifier order checked. Link `docs/proof-routes/<ID>.md` for a different mathematical argument or dependency.
 - External results, copied code, pinned revisions and attribution
 - Dependencies, remaining gaps and next handoff
 

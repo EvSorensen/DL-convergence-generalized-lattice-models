@@ -396,9 +396,9 @@ Relate KSZ vertices and admissible pairs to (i−j,i+j)=(2N^(2/3)x,Nt), includin
 <a id="ref-05"></a>
 ### REF-05 · Identify the full exponential kernel law from the graph limit
 
-§6.1, continuous subsequential limits on s<t. DV Corollary 16.1 · **Requires** [IN-03](#in-03), [REF-01](#ref-01), [REF-04](#ref-04), [LAT-91](#lat-91)
+§6.1, continuous subsequential limits on s<t. DV Corollary 16.1 · **Requires** [IN-03](#in-03), [REF-01](#ref-01), [REF-04](#ref-04)
 
-Use interpolant tightness and DV graph convergence to identify each subsequential limit jointly with a limiting graph. Approximate a countable dense family of interior pairs by admissible vertices. Continuity and the single-valued graph identify the complete field.
+Deduce convergence of the interpolated exponential fields from DV graph convergence. For moving interior pairs, control every interpolation vertex using the single-valued limit graph. Transfer the resulting compact-open convergence to laws by applying the DV upper bound to closed sets of graphs.
 
 **Review** — Conclude convergence of the entire sequence in the compact-open topology and exhibit SymmetricModelLimit DL using REF-03. Check any graph boundary convention only on s<t. The proof must be upstream of KSZ identification.
 
@@ -409,13 +409,13 @@ Use interpolant tightness and DV graph convergence to identify each subsequentia
 <a id="ref-06"></a>
 ### REF-06 · Prove stationary Brownian evolution with drift and its height mean
 
-§§5–6.1, (T3), including the scaled mean formula · **Requires** [REF-02](#ref-02), [REF-03](#ref-03), [REF-05](#ref-05), [LAT-90](#lat-90), [CMP-06](#cmp-06)
+§§5–6.1, (T3), including the scaled mean formula · **Requires** [REF-02](#ref-02), [REF-03](#ref-03), [REF-05](#ref-05), [CMP-04](#cmp-04)
 
-Specialize the moving-drift invariance and mean result from CMP-06 to the exponential limit. Pass from rational durations to positive real durations using continuity and a uniform integrability bound on compact time intervals, or use reference scaling and skew symmetry with the deterministic height shift.
+Obtain the unit-time pinned law from symmetric balance for the exponential limit. Establish a finite first moment, compare the two-unit mean from independent composition with its value from reference scaling, and use scaling and skew symmetry to recover all durations and drifts. Reuse the drift convention from CMP-04.
 
 **Review** — For every real m and h>0 show the entire repinned output has law B_m and E[P_h B_m(0)]=h m²/4. Supply a centering or stationarity argument for the zero-drift mean, and justify extension from rational to real h wherever used.
 
-**Start** [WalkForward](../Lean/KSZ/WalkForward.lean), [Conclusion](../Lean/KSZ/Conclusion.lean), [PaperEstimates](../Lean/KSZ/PaperEstimates.lean), [ReferenceFar](../Lean/KSZ/ReferenceFar.lean)
+**Start** [SymmetricLimit](../Lean/KSZ/SymmetricLimit.lean), [ReferenceForward](../Lean/KSZ/ReferenceForward.lean), [ReferenceTail](../Lean/KSZ/ReferenceTail.lean), [SectionLaw](../Lean/KSZ/SectionLaw.lean)
 
 **Own** `Lean/KSZ/Work/REF06.lean`
 
@@ -435,13 +435,13 @@ Transport a 180-degree rotation of the exponential array, with its endpoints exc
 <a id="ref-08"></a>
 ### REF-08 · Construct reference copies for finitely many centers
 
-§6.1, (T4) via the localized exponential model · **Requires** [REF-03](#ref-03), [REF-05](#ref-05), [CMP-03](#cmp-03)
+§6.1, (T4) via the localized exponential model · **Requires** [REF-01](#ref-01), [REF-03](#ref-03), [REF-04](#ref-04), [REF-05](#ref-05), [CMP-01](#cmp-01), [CMP-80](#cmp-80)
 
-Instantiate the generic localized copies for the exponential kernel limit, with one coupling for an arbitrary finite collection of real centers. Transport the section law through the rotated normalization and cover all positive real durations.
+Use a maximizing path in exponential last passage. Extend both ends of the time interval to rule out exits using compact-window bounds from DOV and the exponential field limit. Apply strip resampling and weak transfer at unit time, then use reference scaling to transport the entire coupling to all positive real durations.
 
 **Review** — Verify the marginal copy law on the closed interval [−R/2,R/2], the uniform per-center error Ce^(−cR), and mutual independence of grouped copies for pairwise disjoint G+[−R,R].
 
-**Start** [ExternalLandscape](../Lean/KSZ/ExternalLandscape.lean), [SectionLaw](../Lean/KSZ/SectionLaw.lean), [Resample](../Lean/KSZ/Resample.lean)
+**Start** [Work.REF04](../Lean/KSZ/Work/REF04.lean), [Work.REF05](../Lean/KSZ/Work/REF05.lean), [Work.CMP01](../Lean/KSZ/Work/CMP01.lean), [Work.CMP80](../Lean/KSZ/Work/CMP80.lean)
 
 **Own** `Lean/KSZ/Work/REF08.lean`
 
