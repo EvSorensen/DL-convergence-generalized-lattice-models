@@ -1,0 +1,23 @@
+{
+  "module": "KSZ.Work.LAT03",
+  "exports": [
+    "KSZ.Work.LAT03.imbalance",
+    "KSZ.Work.LAT03.exitShift",
+    "KSZ.Work.LAT03.imbalance_eq_S_mul",
+    "KSZ.Work.LAT03.imbalance_sub_left",
+    "KSZ.Work.LAT03.imbalance_swap",
+    "KSZ.Work.LAT03.tiltDomain_margin",
+    "KSZ.Work.LAT03.horizontal_exit_hit_le",
+    "KSZ.Work.LAT03.reflectedRoute_le_swapRoute",
+    "KSZ.Work.LAT03.vertical_exit_hit_le",
+    "KSZ.Work.LAT03.horizontal_exit_shift_eq",
+    "KSZ.Work.LAT03.horizontal_exit_tail",
+    "KSZ.Work.LAT03.horizontal_exit_tail_compProd",
+    "KSZ.Work.LAT03.stationaryLayer_quadrant_match",
+    "KSZ.Work.LAT03.layer_landing_right_tail",
+    "KSZ.Work.LAT03.layer_landing_left_tail",
+    "KSZ.Work.LAT03.layer_landing_tail",
+    "KSZ.Work.LAT03.layer_landing_tail_compProd"
+  ],
+  "review": "Matched ksz.tex §3.4 (lines 597-651, Lemma lem:exit, equations (axis), (hit), (landing)) for general b.PC r and IN01.Source, uniform over any compact interval [lo, hi] inside {t | b.TiltDomain t}. Proves the signed positive horizontal exit bound in exponential form (handling probability zero) via (s+ε,-s) vs (s+ε,-s-2ε), rate ε/2, Cauchy-Schwarz, IN01.mixed, and cubic CGF Taylor expansion. Proves the reflected vertical exit bound by comparing LAT02.reflectedRoute ≤ LAT02.route on (swapBoundary b, swapRule r) including interior ties and finite endpoints. Proves quadrant translation via LAT01.staircase_route and LAT01.route_law, deriving Pr(τ_X > (d_s)_+ + w) ≤ C exp(-c w^3 / n^2) for all i+j ≥ 1 and w ≥ 0 (covering both axes, empty events, and floor error). Proves pointwise transition matching (stationaryLayer_quadrant_match) before averaging via LAT01.tilted_input to obtain both tails and the two-sided whole-layer landing bound Pr(|I_* - (i - v_s h)| > u h^(2/3)) ≤ C exp(-c u^3) at an arbitrary translated initial layer k : ℤ for all h ≥ 1 and u ≥ 0. Cauchy-Schwarz and CGF Taylor helpers adapted from kolodziejek/lattice-growth-lean@2c1e4cc (Apache-2.0). No extra assumptions, placeholders, or non-standard axioms."
+}
