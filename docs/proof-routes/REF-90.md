@@ -17,6 +17,20 @@ The paper integrates the input height at the lattice level. To pass the resultin
 
 [`lifted_flow`](../../Lean/KSZ/Work/REF90.lean#L38-L56) verifies that the translated output is the evolution from the translated input, on one full-probability set for all real offsets and spatial arguments at the fixed duration. The [barrier test](../../Lean/KSZ/BarrierBalance.lean#L114) swaps the two barrier laws and leaves the real shift fixed. Only the reference boundary laws need to coincide.
 
+## From the pair law to the operator
+
+Define $\mathfrak m$ as the image of $W\otimes dc$ by $(B,c)\mapsto B+c$. [Splitting off the pin](../../Lean/KSZ/Work/REF90.lean#L114-L165) recovers $(f-f(0),f(0))$ and its product law. In particular $\mathfrak m$ is $\sigma$-finite. Brownian sign symmetry and $c\mapsto-c$ make it invariant under negation.
+
+For an independent kernel $K$ and a measurable version $Y$ of the pinned evolution, use $Z(f,K)=Y(f-f(0),K)+f(0)$. [The variational identity](../../Lean/KSZ/Work/REF90.lean#L169-L220) holds simultaneously at every spatial coordinate for almost every $(f,K)$ under $\mathfrak m\otimes\mathrm{DL}$. Write $Q_tG(f)=\mathbb E_K[G(Z(f,K))]$. Tonelli and the pair identity give the first equality below. Negating the free input gives the second.
+
+$$
+\int F\,Q_tG\,d\mathfrak m
+=\int (\mathcal R G)\,Q_t(\mathcal R F)\,d\mathfrak m
+=\int G\,(\mathcal R Q_t\mathcal R F)\,d\mathfrak m .
+$$
+
+[`operator_adjoint`](../../Lean/KSZ/Work/REF90.lean#L241-L279) allows infinite integrals. The case $F=1$ proves invariance of $\mathfrak m$. Changing the measurable version of the pinned evolution leaves the operator unchanged for $\mathfrak m$-almost every input, simultaneously for all tests.
+
 ## Suggestion for the authors
 
 The proof can avoid passing an infinite measure to the limit by retaining the centered profiles and their height difference as above. For a statement at arbitrary real time, keep the manuscript’s approximation by even layer counts tending to the prescribed duration and justify joint convergence along that sequence. Exact rational alignment suffices for the Lean comparison.

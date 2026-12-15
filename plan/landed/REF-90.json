@@ -8,7 +8,21 @@
     "KSZ.Work.REF90.realization",
     "KSZ.Work.REF90.integrated",
     "KSZ.Work.REF90.adjoint_test",
-    "KSZ.Work.REF90.barrier_test"
+    "KSZ.Work.REF90.barrier_test",
+    "KSZ.Work.REF90.liftPin",
+    "KSZ.Work.REF90.freeLaw",
+    "KSZ.Work.REF90.liftPin_meas",
+    "KSZ.Work.REF90.freeLaw_sign",
+    "KSZ.Work.REF90.freeLaw_test",
+    "KSZ.Work.REF90.freeLaw_sigmaFinite",
+    "KSZ.Work.REF90.freeOutput",
+    "KSZ.Work.REF90.freeOutput_meas",
+    "KSZ.Work.REF90.freeOutput_flow",
+    "KSZ.Work.REF90.action",
+    "KSZ.Work.REF90.action_meas",
+    "KSZ.Work.REF90.operator_adjoint",
+    "KSZ.Work.REF90.action_eq",
+    "KSZ.Work.REF90.action_invariant"
   ],
-  "review": "§6.1, eq:adjoint. At every positive rational duration use the same DOV law, its square tail and its DV exponential limit. The pinned reversal is (Y(0)−Y,Y(0)−B). Integration swaps and negates the two lifted profiles for arbitrary nonnegative measurable tests. Trial existence and the comparison steps t/m^36 are covered. No independence of the pin change or symmetry of a candidate law."
+  "review": "§6.1, eq:adjoint. For each positive rational duration use the same DOV law and its DV exponential limit. The pinned reversal is (Y(0)−Y,Y(0)−B). On the σ-finite free height measure verify the variational formula, version independence, invariance and Q* = ℛQℛ for all nonnegative measurable tests. Trial existence and the comparison steps t/m^36 are covered. No independence of the pin change or symmetry of a candidate law."
 }
