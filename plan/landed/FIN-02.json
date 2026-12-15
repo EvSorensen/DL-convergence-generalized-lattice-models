@@ -1,0 +1,21 @@
+{
+  "module": "KSZ.Work.FIN02",
+  "exports": [
+    "KSZ.Work.FIN02.Target",
+    "KSZ.Work.FIN02.Data",
+    "KSZ.Work.FIN02.point",
+    "KSZ.Work.FIN02.point_cont",
+    "KSZ.Work.FIN02.value",
+    "KSZ.Work.FIN02.value_cont",
+    "KSZ.Work.FIN02.profile",
+    "KSZ.Work.FIN02.profile_cont",
+    "KSZ.Work.FIN02.joint",
+    "KSZ.Work.FIN02.joint_continuous",
+    "KSZ.Work.FIN02.below",
+    "KSZ.Work.FIN02.actual",
+    "KSZ.Work.FIN02.exact_value",
+    "KSZ.Work.FIN02.compact_error",
+    "KSZ.Work.FIN02.compact_enlargement"
+  ],
+  "review": "Theorem 1.1 and the end of §5. The continuous map retains one common kernel. Each finite nonempty site set allows ties. The midpoint cap is eventually inactive uniformly on compact windows after each limiting time. The error tends to zero simultaneously for a finite family. No external inputs."
+}
