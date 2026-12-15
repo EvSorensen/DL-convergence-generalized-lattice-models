@@ -99,19 +99,18 @@
     "title": "Prove stationary Brownian evolution with drift and its height mean",
     "source": "§§5–6.1, (T3), including the scaled mean formula",
     "start": [
-      "WalkForward",
-      "Conclusion",
-      "PaperEstimates",
-      "ReferenceFar"
+      "SymmetricLimit",
+      "ReferenceForward",
+      "ReferenceTail",
+      "SectionLaw"
     ],
     "needs": [
       "REF-02",
       "REF-03",
       "REF-05",
-      "LAT-90",
-      "CMP-06"
+      "CMP-04"
     ],
-    "deliver": "Specialize the moving-drift invariance and mean result from CMP-06 to the exponential limit. Pass from rational durations to positive real durations using continuity and a uniform integrability bound on compact time intervals, or use reference scaling and skew symmetry with the deterministic height shift.",
+    "deliver": "Obtain the unit-time pinned law from symmetric balance for the exponential limit. Establish a finite first moment, compare the two-unit mean from independent composition with its value from reference scaling, and use scaling and skew symmetry to recover all durations and drifts. Reuse the drift convention from CMP-04.",
     "check": "For every real m and h>0 show the entire repinned output has law B_m and E[P_h B_m(0)]=h m²/4. Supply a centering or stationarity argument for the zero-drift mean, and justify extension from rational to real h wherever used."
   },
   {

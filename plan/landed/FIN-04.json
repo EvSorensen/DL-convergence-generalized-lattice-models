@@ -1,0 +1,16 @@
+{
+  "module": "KSZ.Work.FIN04",
+  "exports": [
+    "KSZ.Work.FIN04.Family",
+    "KSZ.Work.FIN04.limit",
+    "KSZ.Work.FIN04.limit_continuous",
+    "KSZ.Work.FIN04.limit_fst",
+    "KSZ.Work.FIN04.limit_apply",
+    "KSZ.Work.FIN04.joint_seq",
+    "KSZ.Work.FIN04.outputLaw",
+    "KSZ.Work.FIN04.limitLaw",
+    "KSZ.Work.FIN04.joint_tendsto",
+    "KSZ.Work.FIN04.finite_sources"
+  ],
+  "review": "Theorem 1.1, final paragraph. FIN01.joint uses the same noise for the kernel and all profiles. FIN02.joint and FIN03.uniform_error give continuous convergence on good samples. Tightness of the kernel laws controls bounded test errors. The limit keeps the same kernel in all finite maxima with each profile on its own open future. The rate follows from PC before choosing the family. Only compact-open convergence of the kernel laws under the given scales is needed for this reduction."
+}
