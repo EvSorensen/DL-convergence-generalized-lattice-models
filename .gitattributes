@@ -1,0 +1,9 @@
+# Preserve the manuscript's original mixed endings and reproducible pins.
+ksz.tex -text
+Lean/lean-toolchain text eol=lf
+Lean/lakefile.toml text eol=lf
+Lean/lake-manifest.json text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.zip binary
+*.pdf binary

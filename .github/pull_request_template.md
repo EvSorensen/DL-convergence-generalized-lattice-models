@@ -1,0 +1,17 @@
+## Scope
+
+For a package PR, put its bracketed ID in the title and link the claim issue. Include the base SHA, changed modules and first consumer. For infrastructure, give the behavior change and verification steps.
+
+## Mathematical review
+
+- Source location, exported declarations and exact new or discharged hypotheses
+- Any difference from the manuscript, with signs, scales and quantifier order checked
+- External results, copied code, pinned revisions and attribution
+- Dependencies, remaining gaps and next handoff
+
+## Checks
+
+- [ ] I ran `python3 scripts/plan.py check` and the relevant tests.
+- [ ] I report the result of `python3 scripts/verify.py` or explain what remains unverified.
+- [ ] I identified any edits to a shared interface, dependency pin or historical artifact.
+- [ ] For a completed package I included its result record and requested a statement review.

@@ -1,0 +1,139 @@
+[
+  {
+    "id": "FIN-01",
+    "title": "Put a finite family of inputs on the common grid",
+    "source": "§1.2, thm:main, finite-source paragraph",
+    "start": [
+      "Model",
+      "FiniteSources",
+      "Scales"
+    ],
+    "needs": [],
+    "deliver": "Specify finite nonempty site sets on a common layer per profile, converging deterministic data and the centered finite-source field. Verify measurability on each compact domain after its start time.",
+    "check": "Respect negative infinity outside the support, possible coincident limiting sites, eventually feasible pairs and different start layers across profiles. Keep one environment."
+  },
+  {
+    "id": "FIN-02",
+    "title": "Prove continuity of a moving finite maximum",
+    "source": "§1.2, thm:main and §5, end of convergence argument",
+    "start": [
+      "Continuum",
+      "Wedges",
+      "Model"
+    ],
+    "needs": [],
+    "deliver": "For locally uniformly converging kernels and converging finite source data, bound the error of the shifted maximum on compact target sets strictly after the start. Give a continuous mapping statement retaining the original kernel coordinate.",
+    "check": "Use a common compact enlargement for the moving coordinates and any finite family. No independence or unique maximizer is available."
+  },
+  {
+    "id": "FIN-03",
+    "title": "Pass the deterministic finite-source error through interpolation",
+    "source": "§1.2 and §3.1, finite-source estimates",
+    "start": [
+      "FiniteSources",
+      "Interpolate",
+      "Model"
+    ],
+    "needs": [
+      "FIN-01"
+    ],
+    "deliver": "Use height_error_ae and the fixed-cardinality logarithmic error, scaled vertically. Compare interpolated outputs to maxima of shifted kernels on compact sets via a modulus of continuity.",
+    "check": "Control all neighboring vertices together. Interpolation and max need not commute. Exclude infeasible placeholders from variational expressions."
+  },
+  {
+    "id": "FIN-04",
+    "title": "Obtain joint weak convergence of profiles and kernel",
+    "source": "§1.2, thm:main, final paragraph",
+    "start": [
+      "FiniteSources",
+      "JointLaw",
+      "Conclusion"
+    ],
+    "needs": [
+      "FIN-02",
+      "FIN-03"
+    ],
+    "deliver": "Given compact-open kernel convergence, combine the finite-maximum mapping and negligible interpolation error into the joint conclusion for every fixed finite family.",
+    "check": "Use the same limiting landscape sample throughout. Test the one-site case and two profiles with different starting times. No appeal to a separate KPZ fixed point result."
+  },
+  {
+    "id": "END-01",
+    "title": "Match the reference parameters in the convergence theorem",
+    "source": "§6.1 and §6.8, Lemma 6.1 and identification",
+    "start": [
+      "ExternalLandscape",
+      "Conclusion",
+      "SymmetricLimit"
+    ],
+    "needs": [
+      "REF-80",
+      "REF-90",
+      "REF-91"
+    ],
+    "deliver": "Produce the arguments of kszConvergence from the same reference law via the existing reductions, using the DOV, DV and DZ adapters.",
+    "check": "Trace LandscapeInputs field by field. No assumed pair equality, transpose invariance of the candidate or new uniqueness principle."
+  },
+  {
+    "id": "END-02",
+    "title": "Close joint kernel convergence at the base law",
+    "source": "§1.2 thm:main, §§5–6",
+    "start": [
+      "Conclusion",
+      "ExternalLandscape"
+    ],
+    "needs": [
+      "IN-05",
+      "END-01",
+      "LAT-90",
+      "LAT-91",
+      "CMP-90"
+    ],
+    "deliver": "Instantiate kszConvergence at the paper’s normalized law and prove the joint four-coordinate compact-open convergence result relative to the named inputs.",
+    "check": "Review the full elaborated type and every nested structure. Midpoints, VertexSharp, estimates and all reference specializations must be discharged. Check the interpolation at all feasible neighbors."
+  },
+  {
+    "id": "END-03",
+    "title": "Recompute the limit at every fixed interior tilt",
+    "source": "§1.2 thm:main, second sentence",
+    "start": [
+      "Conclusion",
+      "Tilts",
+      "Velocity"
+    ],
+    "needs": [
+      "END-02"
+    ],
+    "deliver": "Use the existing tilt transport and the base proof with opposite signs, recomputing the characteristic, centering and scales at each interior tilt.",
+    "check": "Compare kszConvergence_tilt and the new signature. Preserve the edge condition and quantify over every fixed interior tilt. Avoid inferring uniform convergence over all tilts."
+  },
+  {
+    "id": "END-04",
+    "title": "Assemble the entire relative Theorem 1.1",
+    "source": "§1.2 thm:main, all conclusions",
+    "start": [
+      "Conclusion",
+      "FiniteSources"
+    ],
+    "needs": [
+      "END-03",
+      "FIN-04"
+    ],
+    "deliver": "Give one public theorem (or documented equivalent family) for the kernel, fixed tilt and finite-source clauses, with the four external sources explicitly delimited.",
+    "check": "Cross-read the original statement, including simultaneous finite families, product topology and deterministic scaling. List every residual input with source and specialization."
+  },
+  {
+    "id": "END-99",
+    "title": "Audit the release statement and reproduce the build",
+    "source": "thm:main and Lean/GOAL.md completion criteria",
+    "start": [
+      "Conclusion",
+      "ExternalLandscape",
+      "FiniteSources"
+    ],
+    "needs": [
+      "END-04"
+    ],
+    "deliver": "Independently compare the elaborated public statement and assumptions with the manuscript and four papers. Record the clean pinned build, live axiom audit, source hashes and archive reproduction in a release review.",
+    "check": "Verify there are no internal probability estimates as parameters. Review all imports including files outside the historical report. Publish a new archive only after separate maintainer approval."
+  }
+]

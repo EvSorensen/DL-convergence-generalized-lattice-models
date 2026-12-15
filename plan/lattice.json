@@ -1,0 +1,302 @@
+[
+  {
+    "id": "LAT-01",
+    "title": "Realize stationary quadrants and the mixed transform",
+    "source": "§3.3, ksz.tex:517–559, (mixed), first KSZ Proposition 3.2",
+    "start": [
+      "Stationary",
+      "StationaryGrid",
+      "Tilts",
+      "Model"
+    ],
+    "needs": [
+      "IN-01"
+    ],
+    "deliver": "Extend the checked layer-increment stationarity to translated pinned quadrants, with the marked finite staircase independent of strictly interior uniforms. Transfer the mixed transform for H^(a,b) to this realization.",
+    "check": "Test arbitrary finite axis lengths and the two boundary cases i=0 and j=0. The coefficient of H is −(a+b), the horizontal cumulant difference is Kμ(−b)−Kμ(a), and the vertical difference is Kν(−a)−Kν(b)."
+  },
+  {
+    "id": "LAT-02",
+    "title": "Construct and order the finite supporting paths",
+    "source": "§3.3, ksz.tex:560–593, (tangent), first KSZ §§5–7",
+    "start": [
+      "Forms",
+      "Minorant",
+      "Envelope",
+      "Quantile",
+      "Model"
+    ],
+    "needs": [
+      "IN-01"
+    ],
+    "deliver": "Build the measurable finite backward path kernel with south weight p and west weight 1−p. Iterate the checked single-step supporting bound to a stopped axis or layer, for ordinary finite height differences and for exponentials with a missing parent. Couple ordered tilts by common uniforms.",
+    "check": "Handle finite support endpoints with a one-sided supporting choice and use the reflected choice 1−p(−v) after exchanging coordinates. Prove the ordering up to first axis contact, including ties."
+  },
+  {
+    "id": "LAT-03",
+    "title": "Transfer the signed exit estimate to whole-layer landings",
+    "source": "§3.4, ksz.tex:597–651, (axis), (hit), (landing), first KSZ Lemma 9.2",
+    "start": [
+      "StationaryGrid",
+      "Velocity",
+      "Tilts",
+      "Model"
+    ],
+    "needs": [
+      "LAT-01",
+      "LAT-02"
+    ],
+    "deliver": "Match the signed bound log P(hit) ≤ Δ_s ε²/2+C n ε³ for (s+ε,−s) versus (s+ε,−s−2ε), then derive the translated quadrant exit and both tails of the whole-layer landing.",
+    "check": "At the right-hand apex b=floor(i−v_s h+u h^(2/3)), use Δ=S_s(i−b−v_s h). Cover empty events, rounding, bounded u h^(2/3), and exhibit constants uniform for s in a compact interval."
+  },
+  {
+    "id": "LAT-04",
+    "title": "Bound all stationary characteristic moments",
+    "source": "§3.4, ksz.tex:653–700, Lemma stationary, first KSZ §§9–10",
+    "start": [
+      "Tilts",
+      "StationaryGrid",
+      "ExponentialMoments"
+    ],
+    "needs": [
+      "LAT-01",
+      "LAT-03"
+    ],
+    "deliver": "Prove the two-sided Lᵖ bound C p n^(1/3) on |i−v_s n|≤2 via mixed exponential estimates and boundary perturbations. Record bounds uniform on compact tilt intervals and for all p≥1.",
+    "check": "Separate the mixed-field comparison, exponential maximum for coupled boundary increments, and exit event. Check both tails without assuming that marks and exits are independent. Distinguish the all-order conclusion from the earlier variance bound."
+  },
+  {
+    "id": "LAT-05",
+    "title": "Identify the compact-tilt shape and its Taylor bounds",
+    "source": "§4.1, ksz.tex:704–722, §3.2, Lemma curvature",
+    "start": [
+      "Curvature",
+      "Velocity",
+      "Scales"
+    ],
+    "needs": [],
+    "deliver": "Minimize the tilted plane over a compact interval, prove the minimizer is the clamped inverse velocity, and provide global tangent-remainder and interior strict-curvature bounds. Reuse the checked sign and derivative of v.",
+    "check": "Check φ″=−S²/D on the interior, continuity of φ′ across the two clamping points and the uniform quadratic remainder even when a Taylor interval crosses an endpoint."
+  },
+  {
+    "id": "LAT-06",
+    "title": "Dominate single-source heights and control boundary directions",
+    "source": "§4.1, ksz.tex:735–748, proof of Proposition point",
+    "start": [
+      "Model",
+      "StationaryGrid",
+      "Minorant",
+      "Forms"
+    ],
+    "needs": [
+      "LAT-01",
+      "LAT-04",
+      "LAT-05"
+    ],
+    "deliver": "Couple the source-omitting feasible point score with stationary data for the upper characteristic moment. Build the crude lower estimate from one fixed edge path, obtaining ||(f−G)₊||ₚ ≤ C(n+p) in all directions.",
+    "check": "Identify the fresh uniforms and single-source convention on axes and at the apex. Establish the crude bound up to the boundary, uniformly in n,p, without using the interior estimate under construction."
+  },
+  {
+    "id": "LAT-07",
+    "title": "Prove the late-cut restart inequality",
+    "source": "§4.1, ksz.tex:747–782, (restart)",
+    "start": [
+      "GridCut",
+      "StationaryGrid",
+      "Slabs",
+      "WalkMomentGrid"
+    ],
+    "needs": [
+      "LAT-02",
+      "LAT-03",
+      "LAT-04",
+      "LAT-05"
+    ],
+    "deliver": "Use a fresh pinned stationary walk at the late cut with the same future innovations as the point field. Compare along a supporting path and use conditional Jensen to obtain rₚ(z) ≤ C p n^(1/3)+(E rₚ(W)^p)^(1/p).",
+    "check": "Pin at the rounded characteristic station. Bound the centered walk at its selected site by a maximum and a landing tail. Prove the upper field and landing independent of the lower field including all cut-layer uniforms."
+  },
+  {
+    "id": "LAT-08",
+    "title": "Close the stopped recursion throughout the interior cone",
+    "source": "§4.1, ksz.tex:783–803, (point)",
+    "start": [
+      "Model",
+      "Velocity",
+      "GridCut"
+    ],
+    "needs": [
+      "LAT-03",
+      "LAT-06",
+      "LAT-07"
+    ],
+    "deliver": "Iterate the scalar recursion using a finite Markov chain of marginal landing kernels, stopped upon leaving a larger cone or reaching bounded size. Combine the two signs into the uniform point estimate.",
+    "check": "Bound the probability of first exit at size n_j by C exp(−c n_j) via transition thresholds proportional to (n_j/n_k)^(1/6). Sum the disjoint pth-moment exit costs before taking the pth root."
+  },
+  {
+    "id": "LAT-09",
+    "title": "Prove a one-point upper bound in every direction",
+    "source": "§4.1, ksz.tex:805–815, (upper)",
+    "start": [
+      "Velocity",
+      "StationaryGrid",
+      "ExponentialMoments"
+    ],
+    "needs": [
+      "LAT-01",
+      "LAT-05",
+      "LAT-08"
+    ],
+    "deliver": "Convert interior pth moments and curvature to the negative quadratic penalty. Outside the interior cone shift the tilt by a fixed small amount opposite to the sign of ρ−v_s and bound the stationary height by its two legs.",
+    "check": "Deliver P(F_s>−c(i−v_s n)²/n+u n^(1/3))≤C exp(−cu) with constants uniform on an inner tilt interval, including axes. Chernoff each leg separately."
+  },
+  {
+    "id": "LAT-10",
+    "title": "Chain the lower side of the uniform box estimate",
+    "source": "§4.2, ksz.tex:824–872, (box)",
+    "start": [
+      "GridCut",
+      "Core",
+      "Round",
+      "Model"
+    ],
+    "needs": [
+      "LAT-05",
+      "LAT-08"
+    ],
+    "deliver": "Construct the dyadic grid of reachable coarse and fine connector endpoints in a translated moving box. Use one-point lower tails, superadditivity, and a union bound to get a simultaneous lower bound for all eligible pairs.",
+    "check": "Count at most C 2^(4j) links at generation j, include rounding and the terminal fine generation, and verify that the weighted link costs sum to C a m^(1/3). Handle small m separately."
+  },
+  {
+    "id": "LAT-11",
+    "title": "Bound both sides of one box and the upper side of separated boxes",
+    "source": "§4.2, ksz.tex:872–886, (box), (two-box)",
+    "start": [
+      "GridCut",
+      "Core",
+      "Model"
+    ],
+    "needs": [
+      "LAT-09",
+      "LAT-10"
+    ],
+    "deliver": "Add external vertices before and after the endpoint boxes. Compare the total score to the two connectors and use the single-pair estimate to get the upper single-box bound and the upper two-box bound C a m^(1/3)−c d²/m.",
+    "check": "Track displacement using the centers in the moving frame and feasibility for m/2≤duration≤2m. Cover remote centers, connector costs, and bounded m without assuming independence between boxes."
+  },
+  {
+    "id": "LAT-12",
+    "title": "Scale and sum the global lattice envelope",
+    "source": "§4.3, ksz.tex:893–935, (global)",
+    "start": [
+      "Model",
+      "Scales",
+      "Round",
+      "GridCut"
+    ],
+    "needs": [
+      "LAT-11"
+    ],
+    "deliver": "Partition dyadic layer durations and moving coordinates in a finite time window. Weight the exceptional probabilities to prove the simultaneous upper envelope on every feasible lattice pair, with arbitrary spatial endpoints.",
+    "check": "Keep the term −c(y−x)²/h and both positive logarithms, log₊(1/h) and log(2+|x|+|y|). Verify summability uniformly in the integer scale and handle the smallest positive layer gap."
+  },
+  {
+    "id": "LAT-13",
+    "title": "Retilt compact cells and recover the unit parabola",
+    "source": "§4.3, ksz.tex:935–969, (sharp) and fixed-cut refinement",
+    "start": [
+      "Scales",
+      "Velocity",
+      "Curvature",
+      "Round"
+    ],
+    "needs": [
+      "LAT-05",
+      "LAT-11"
+    ],
+    "deliver": "Cover compact endpoint sets by cells in their local characteristic frames. Solve for v_σ at the central displacement and Taylor-expand the plane with the canonical space and height scales. Supply the sharp compact estimate and the two-fixed-cuts estimate.",
+    "check": "Prove the coefficient of (y−x)²/h is exactly one. Keep the compact remainder deterministic at fixed T,R,ε, uniform over endpoints, and the fixed-cut tail constants independent of interval locations and h. Track one-layer rounding."
+  },
+  {
+    "id": "LAT-80",
+    "title": "Export the translated two-endpoint box estimates",
+    "source": "§4.2–4.3, ksz.tex:824–969, Lemmas boxes and scaled, uses in §§6–7",
+    "start": [
+      "Model",
+      "Scales",
+      "GridCut",
+      "Round",
+      "LocalDriftGeometry"
+    ],
+    "needs": [
+      "LAT-11",
+      "LAT-12",
+      "LAT-13"
+    ],
+    "deliver": "Package the one-box fluctuation, separated-box upper tail, global envelope, sharp compact bound, and fixed-cuts h^(2/3)-interval estimate for the actual lattice environment. Expose moving-frame and translated-slab formulations for later localization and moving drift.",
+    "check": "Specialize at arbitrary translated cut and spatial interval centers and at a variable slab size with canonical rescaling. Document the probability quantifiers, allowable tilt range, feasibility, and dependence of constants versus the eventual lattice threshold."
+  },
+  {
+    "id": "LAT-14",
+    "title": "Confine the recursive midpoint witnesses",
+    "source": "§5, ksz.tex:980–1006, dyadic split and compact confinement",
+    "start": [
+      "GridCut",
+      "Round",
+      "FiniteSources",
+      "Model"
+    ],
+    "needs": [
+      "LAT-80"
+    ],
+    "deliver": "Use the checked cut theorem to select finite maximizing witnesses recursively and group through any one selected station. Combine the global envelope with the lower bound on root scores to confine every selected station to a common deterministic compact.",
+    "check": "Show the total error is at most 2^J e_N with e_N=O(log(2+N)/N^(1/3)). The compact and limsup exceptional probability are independent of J when N tends to infinity at fixed depth."
+  },
+  {
+    "id": "LAT-15",
+    "title": "Control end connectors under perturbation of both endpoints",
+    "source": "§5, ksz.tex:1007–1039, parabolic deficit and modulus",
+    "start": [
+      "GridCut",
+      "Round",
+      "Interpolate",
+      "VertexSharp"
+    ],
+    "needs": [
+      "LAT-14",
+      "LAT-80"
+    ],
+    "deliver": "Use the parabolic deficit at each rounded split to bound the deviation and the first and last segment displacements. Compare old and perturbed pairs through their common middle segment in both orders to obtain the lattice modulus.",
+    "check": "For perturbation at most 4^(−J), prove feasibility and comparable terminal durations. Bound displacement by C 2^(−2J/3)√(1+J)+o_J(1) and the score modulus by C(1+J)2^(−J/3)+o_J(1). Uniformity in the enlarged compact must survive rounding."
+  },
+  {
+    "id": "LAT-90",
+    "title": "Prove the existing VertexSharp predicate",
+    "source": "§4.3, ksz.tex:893–917, (sharp), Lean/KSZ/VertexSharp.lean:20–38",
+    "start": [
+      "VertexSharp",
+      "Model",
+      "Scales"
+    ],
+    "needs": [
+      "LAT-80"
+    ],
+    "deliver": "Instantiate the compact sharp estimate for every pair of lattice layers within one layer of the two prescribed times, using the canonical scales and the actual environment law. Prove VertexSharp r c e with the existing quantifier order.",
+    "check": "Use each endpoint’s own layer in vertexSpace and the actual positive vertex duration (l−k)/(n+1). Match the feasible index conditions, absorb the fixed-duration and remainder terms, and feed the result to the already checked VertexSharp.interpolate."
+  },
+  {
+    "id": "LAT-91",
+    "title": "Prove Midpoints for the interpolated lattice laws",
+    "source": "§5, ksz.tex:980–1043, Lean/KSZ/Conclusion.lean:34–43",
+    "start": [
+      "Conclusion",
+      "Interpolate",
+      "Tightness",
+      "Model"
+    ],
+    "needs": [
+      "LAT-15",
+      "LAT-80"
+    ],
+    "deliver": "Transfer compact boundedness and the two-sided grid modulus through the spacetime interpolation, including enlarged endpoint windows. Prove the exact Midpoints predicate for the point-field laws as an input to the checked tightness argument.",
+    "check": "Produce M,C,q with q=2^(−1/3), and deterministic e(j,n)→0 for each fixed j. At tolerance ε obtain eventually j, eventually n, failure probability ≤ε simultaneously for boundedOn and oscillationOn at distance 4^(−j). Cover interpolation vertices at slightly larger separation."
+  }
+]

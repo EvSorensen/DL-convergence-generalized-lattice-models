@@ -1,0 +1,71 @@
+[
+  {
+    "id": "IN-01",
+    "title": "Specify the first KSZ paper’s boundary interfaces",
+    "source": "§§3–4 and Lean/GOAL.md, original KSZ §§2–7, 9–11",
+    "start": [
+      "Model",
+      "Scales",
+      "Quantile",
+      "Tilts",
+      "Stationary"
+    ],
+    "needs": [],
+    "deliver": "Identify the exact first-paper propositions still needed here. Match the finite quadrant, conditional rule, positive temperature, tilt signs and support to KSZ. Expose only missing cited results as named parameters with a source table. Link checked equivalents when available.",
+    "check": "Compare the cited edition to lattice-growth-lean’s v6 labels and signatures. Keep joint copies, simultaneous boxes and all-moment estimates out of the input. Document any missing source access."
+  },
+  {
+    "id": "IN-02",
+    "title": "Specify the DOV reference law and bounds",
+    "source": "§6.1, DOV Definition 10.1, Lemma 10.2, Corollary 10.7, Theorem 10.9",
+    "start": [
+      "ExternalLandscape",
+      "DOVBound",
+      "ReferenceCuts"
+    ],
+    "needs": [],
+    "deliver": "Identify the exact continuous-law, disjoint-slab, composition, symmetry and tail statements for a single reference object from the cited edition. Separate source statements from their specialization to KSZ coordinates.",
+    "check": "Include domain, independent increments, probability quantifiers, two spatial shifts, parabola and the tail range. Do not supply derived ReferenceBoxes or an adjoint as extra hypotheses."
+  },
+  {
+    "id": "IN-03",
+    "title": "Specify the rotated exponential input",
+    "source": "§6.1, Dauvergne–Virág v4 Corollary 16.1",
+    "start": [
+      "ExponentialRule",
+      "Model",
+      "SymmetricLimit"
+    ],
+    "needs": [],
+    "deliver": "Capture the source statement with its random metric, endpoint convention, sampling grid, coordinates, mode of convergence and reference marginal. Reconcile its law name with the DOV target without assuming equality of the KSZ fields.",
+    "check": "Identify the topology and any coupling needed. Leave mesh conversion, endpoint error and SymmetricModelLimit to REF. No assumed convergence of a general conditional-quantile model."
+  },
+  {
+    "id": "IN-04",
+    "title": "Specify the DZ uniqueness input",
+    "source": "§6.8, Dauvergne–Zhang v3 Theorem 1.3 and (6)",
+    "start": [
+      "Characterization",
+      "Transition",
+      "Wedges"
+    ],
+    "needs": [],
+    "deliver": "Translate the published uniqueness principle into a typed source statement, listing precisely the state space, profile class, order, shifts, transitions and independence assumptions.",
+    "check": "Keep Characterization DL and the passage from rational-time continuous kernels to the cited objects downstream. Check that the source conclusion identifies the right joint law."
+  },
+  {
+    "id": "IN-05",
+    "title": "Check the manuscript-to-model translation",
+    "source": "§1.1–1.2, thm:main, eq:constants and eq:scaling",
+    "start": [
+      "Model",
+      "Scales",
+      "Quantile",
+      "Tilts",
+      "Stationary"
+    ],
+    "needs": [],
+    "deliver": "Match each assumption on the conditional law, quantile version, edge infima and moments to the existing Boundary, Rule, Environment and PC fields. Provide the required constructors or a checked equivalence where representations differ.",
+    "check": "Check a.s. marks vs every supported gap, missing parents, the source at zero, no endpoint double counting and N = n+1. List any genuinely additional hypothesis explicitly."
+  }
+]
