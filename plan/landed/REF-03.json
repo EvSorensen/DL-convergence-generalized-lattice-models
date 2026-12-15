@@ -1,0 +1,8 @@
+{
+  "module": "KSZ.Work.REF03",
+  "exports": [
+    "KSZ.Model.Exponential.support_eq_univ",
+    "KSZ.Model.Exponential.pc"
+  ],
+  "review": "Matched ksz.tex §6.1 (opening proof paragraph of lem:reference), §1.1 ((M), (PC), (eq:edges), conditional quantile) and §1.2 (Theorem 1.1 / thm:main edge exponential moment) to Boundary.I, ConditionalQuantile, Edges and PC in Lean/KSZ/Scales.lean for the existing symmetric rate-1/2 exponential boundary and rate-1 exponential rule. Quantifiers verified: support_eq_univ gives boundary.I = Set.univ (hence Set.OrdConnected); sample reuses KSZ.Model.Exponential.sample (KSZ.ExponentialSample) directly; ordered gives MonotoneOn (fun u => rule.θ u v) (Set.Ioo 0 1) for every v ∈ boundary.I via mark_mono; edges holds for every u : ℝ (hence ∀ᵐ u ∂Boundary.uniform) with both infima equal to mark u and attained at v = 0 ∈ boundary.I; edgeExp holds with c = 1/4 > 0 using mark_nonneg on Set.Ioo 0 1 (a.e. under Boundary.uniform via ae_restrict_mem measurableSet_Ioo), mark_law and exp_integrable at rate 1; monoLip holds for all u ∈ Set.Ioo 0 1 and all v, w ∈ boundary.I with v ≤ w; convex holds with γ = 1 > 0 for all u ∈ Set.Ioo 0 1 on J = Set.Ioi 0 where F x = Real.exp (mark u) * max x 1. No extra parameters, no external inputs, and no remaining assumptions beyond standard Lean axioms (propext, Classical.choice, Quot.sound)."
+}
