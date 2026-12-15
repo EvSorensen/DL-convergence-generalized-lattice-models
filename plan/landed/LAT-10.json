@@ -1,0 +1,22 @@
+{
+  "module": "KSZ.Work.LAT10",
+  "exports": [
+    "KSZ.Work.LAT10.Feasible",
+    "KSZ.Work.LAT10.Feasible.layer_le",
+    "KSZ.Work.LAT10.Feasible.refl",
+    "KSZ.Work.LAT10.Feasible.trans",
+    "KSZ.Work.LAT10.movingPos",
+    "KSZ.Work.LAT10.InBox",
+    "KSZ.Work.LAT10.centeredHeight",
+    "KSZ.Work.LAT10.plane_add_steps",
+    "KSZ.Work.LAT10.centeredHeight_super",
+    "KSZ.Work.LAT10.centeredHeight_zero_eq_grid_mul",
+    "KSZ.Work.LAT10.exists_tiltWindow_with_K₀",
+    "KSZ.Work.LAT10.boxFinset",
+    "KSZ.Work.LAT10.mem_boxFinset_of_inBox",
+    "KSZ.Work.LAT10.card_boxFinset_le",
+    "KSZ.Work.LAT10.box_lower",
+    "KSZ.Work.LAT10.box_lower_around_zero"
+  ],
+  "review": "Matched ksz.tex §4.2 (Lemma lem:boxes, lines 818-872, lower half of equation (box)) for general J : TiltWindow b r, IN01.Source, any closed K ⊆ Ioo (b.velocity J.hi) (b.velocity J.lo), compact K₀ ⊆ interior K, and positive widths c₀, C₀ > 0, with specialization around tilt zero via TiltWindow.exists_around_zero (exists_tiltWindow_with_K₀, box_lower_around_zero). Proves uniform constants C > 0, c > 0 over all s ∈ Icc J.lo J.hi with b.velocity s ∈ K₀, every e : Environment, every box origin (k₀, w₀) : ℝ × ℝ (including negative layers and positions), every real scale m ≥ 1, and every real threshold a ≥ 1. For large m (32 B ≤ c₀ m), uses exact integer dyadic scales b_r = B 2^(J* - r), Euclidean floor division with +3 b_r / -2 b_r offsets, 2^r spatial cells with unique parent links giving O(4^r) links per generation, LAT08.point_moment_from + TiltWindow.shape_tangent_bound + L^p Markov at geometric moment orders p_r = 20 a (6/5)^r, and Model.height_super with exact plane additivity on the common a.s. gradient/mark event (documented in docs/proof-routes/LAT-10.md). For small m (c₀ m < 32 B), uses a bounded union over boxFinset with LAT06.point_lower_excess_exp_tail covering all directions including axes. Avoids importing LAT09. No extra assumptions, placeholders, or non-standard axioms."
+}
