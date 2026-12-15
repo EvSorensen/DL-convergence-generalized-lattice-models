@@ -1,0 +1,14 @@
+{
+  "module": "KSZ.Work.REF90",
+  "exports": [
+    "KSZ.Work.REF90.adjoint",
+    "KSZ.Work.REF90.balance",
+    "KSZ.Work.REF90.lifted_flow",
+    "KSZ.Work.REF90.pinned",
+    "KSZ.Work.REF90.realization",
+    "KSZ.Work.REF90.integrated",
+    "KSZ.Work.REF90.adjoint_test",
+    "KSZ.Work.REF90.barrier_test"
+  ],
+  "review": "§6.1, eq:adjoint. At every positive rational duration use the same DOV law, its square tail and its DV exponential limit. The pinned reversal is (Y(0)−Y,Y(0)−B). Integration swaps and negates the two lifted profiles for arbitrary nonnegative measurable tests. Trial existence and the comparison steps t/m^36 are covered. No independence of the pin change or symmetry of a candidate law."
+}
