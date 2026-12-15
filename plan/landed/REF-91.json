@@ -1,0 +1,10 @@
+{
+  "module": "KSZ.Work.REF91",
+  "exports": [
+    "KSZ.Work.REF91.characterization",
+    "KSZ.Work.REF91.identifyLaw_of_sources",
+    "KSZ.Work.REF91.identifyLaw_of_order_shift",
+    "KSZ.Work.REF91.landscapeInputs_of_rotated"
+  ],
+  "review": "Exported KSZ.Work.REF91.characterization with exact type {A : IN02.SheetLaw} → (dov : IN02.Source A) → IN04.Source (REF01.DL dov) → Characterization (REF01.DL dov) from REF-11 and the REF-01/REF-02 reference specializations, together with identifyLaw_of_sources (applying identifyLaw with order_of_superadditive and response_shift), identifyLaw_of_order_shift, and landscapeInputs_of_rotated for END-01. Verified against the adapted external Check.lean consumer replacing characterized by REF91.characterization dov dz, with no extra coupling, reversibility, tail, or within-slab hypothesis on μ."
+}
