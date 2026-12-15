@@ -435,13 +435,13 @@ Transport a 180-degree rotation of the exponential array, with its endpoints exc
 <a id="ref-08"></a>
 ### REF-08 · Construct reference copies for finitely many centers
 
-§6.1, (T4) via the localized exponential model · **Requires** [REF-03](#ref-03), [REF-05](#ref-05), [CMP-03](#cmp-03)
+§6.1, (T4) via the localized exponential model · **Requires** [REF-01](#ref-01), [REF-03](#ref-03), [REF-04](#ref-04), [REF-05](#ref-05), [CMP-01](#cmp-01), [CMP-80](#cmp-80)
 
-Instantiate the generic localized copies for the exponential kernel limit, with one coupling for an arbitrary finite collection of real centers. Transport the section law through the rotated normalization and cover all positive real durations.
+Use a maximizing path in exponential last passage. Extend both ends of the time interval to rule out exits using compact-window bounds from DOV and the exponential field limit. Apply strip resampling and weak transfer at unit time, then use reference scaling to transport the entire coupling to all positive real durations.
 
 **Review** — Verify the marginal copy law on the closed interval [−R/2,R/2], the uniform per-center error Ce^(−cR), and mutual independence of grouped copies for pairwise disjoint G+[−R,R].
 
-**Start** [ExternalLandscape](../Lean/KSZ/ExternalLandscape.lean), [SectionLaw](../Lean/KSZ/SectionLaw.lean), [Resample](../Lean/KSZ/Resample.lean)
+**Start** [Work.REF04](../Lean/KSZ/Work/REF04.lean), [Work.REF05](../Lean/KSZ/Work/REF05.lean), [Work.CMP01](../Lean/KSZ/Work/CMP01.lean), [Work.CMP80](../Lean/KSZ/Work/CMP80.lean)
 
 **Own** `Lean/KSZ/Work/REF08.lean`
 

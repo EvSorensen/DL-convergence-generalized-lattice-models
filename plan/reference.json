@@ -135,16 +135,20 @@
     "title": "Construct reference copies for finitely many centers",
     "source": "§6.1, (T4) via the localized exponential model",
     "start": [
-      "ExternalLandscape",
-      "SectionLaw",
-      "Resample"
+      "Work.REF04",
+      "Work.REF05",
+      "Work.CMP01",
+      "Work.CMP80"
     ],
     "needs": [
+      "REF-01",
       "REF-03",
+      "REF-04",
       "REF-05",
-      "CMP-03"
+      "CMP-01",
+      "CMP-80"
     ],
-    "deliver": "Instantiate the generic localized copies for the exponential kernel limit, with one coupling for an arbitrary finite collection of real centers. Transport the section law through the rotated normalization and cover all positive real durations.",
+    "deliver": "Use a maximizing path in exponential last passage. Extend both ends of the time interval to rule out exits using compact-window bounds from DOV and the exponential field limit. Apply strip resampling and weak transfer at unit time, then use reference scaling to transport the entire coupling to all positive real durations.",
     "check": "Verify the marginal copy law on the closed interval [−R/2,R/2], the uniform per-center error Ce^(−cR), and mutual independence of grouped copies for pairwise disjoint G+[−R,R]."
   },
   {
