@@ -396,9 +396,9 @@ Relate KSZ vertices and admissible pairs to (i−j,i+j)=(2N^(2/3)x,Nt), includin
 <a id="ref-05"></a>
 ### REF-05 · Identify the full exponential kernel law from the graph limit
 
-§6.1, continuous subsequential limits on s<t. DV Corollary 16.1 · **Requires** [IN-03](#in-03), [REF-01](#ref-01), [REF-04](#ref-04), [LAT-91](#lat-91)
+§6.1, continuous subsequential limits on s<t. DV Corollary 16.1 · **Requires** [IN-03](#in-03), [REF-01](#ref-01), [REF-04](#ref-04)
 
-Use interpolant tightness and DV graph convergence to identify each subsequential limit jointly with a limiting graph. Approximate a countable dense family of interior pairs by admissible vertices. Continuity and the single-valued graph identify the complete field.
+Deduce convergence of the interpolated exponential fields from DV graph convergence. For moving interior pairs, control every interpolation vertex using the single-valued limit graph. Transfer the resulting compact-open convergence to laws by applying the DV upper bound to closed sets of graphs.
 
 **Review** — Conclude convergence of the entire sequence in the compact-open topology and exhibit SymmetricModelLimit DL using REF-03. Check any graph boundary convention only on s<t. The proof must be upstream of KSZ identification.
 

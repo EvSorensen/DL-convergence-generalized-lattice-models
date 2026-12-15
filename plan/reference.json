@@ -89,10 +89,9 @@
     "needs": [
       "IN-03",
       "REF-01",
-      "REF-04",
-      "LAT-91"
+      "REF-04"
     ],
-    "deliver": "Use interpolant tightness and DV graph convergence to identify each subsequential limit jointly with a limiting graph. Approximate a countable dense family of interior pairs by admissible vertices. Continuity and the single-valued graph identify the complete field.",
+    "deliver": "Deduce convergence of the interpolated exponential fields from DV graph convergence. For moving interior pairs, control every interpolation vertex using the single-valued limit graph. Transfer the resulting compact-open convergence to laws by applying the DV upper bound to closed sets of graphs.",
     "check": "Conclude convergence of the entire sequence in the compact-open topology and exhibit SymmetricModelLimit DL using REF-03. Check any graph boundary convention only on s<t. The proof must be upstream of KSZ identification."
   },
   {
