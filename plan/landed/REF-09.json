@@ -1,0 +1,9 @@
+{
+  "module": "KSZ.Work.REF09",
+  "exports": [
+    "KSZ.Model.Environment.iidUniform",
+    "KSZ.Model.Exponential.parameters",
+    "KSZ.Model.Exponential.grid_of_feasible"
+  ],
+  "review": "Matched ksz.tex §§1.2 and 6.1 (opening paragraph of lem:reference). Environment.iidUniform constructs the full-lattice Site = ℤ × ℤ product measure Stationary.iid Site Boundary.uniform of independent uniform(0,1) marks via iIndepFun_infinitePi and infinitePi_map_eval, keeping the probability instance on Boundary.uniform local; Exponential.bulk_independent and Exponential.bulk_law specialize directly to yield independent rate-1 exponential weights mark (ω p). Exponential.parameters evaluates boundary.pcScales pc from REF-03 with no free environment or extra hypotheses using the symmetric rate-1/2 exponential moments (edge_mean = 2, edge_variance = 4, edge_third = 16, symmetric) and boundary.α_cube pc.C3_pos with Odd.pow_inj, yielding S = 8, D = 16, v = 1/2, α = 2, β = 1, mx = 2, my = 2. Exponential.grid_of_feasible verifies deterministically for every scale n (with N n = n + 1), noise realization ω, and feasible pair i ≤ j ∧ k - i ≤ l - j (including same-site and axis boundary cases) that Model.grid equals (height rule ω (i, k - i) (l - k).toNat (j - i).toNat - 2 * ((l - k : ℤ) : ℝ)) / (2 * (N n) ^ (1 / 3 : ℝ)), matching the source-omitting height, centering 2 per layer, and height divisor 2 N^(1/3). Parity, DV coordinate conversion, and convergence remain for REF-04 and later packages. Only standard Lean axioms (propext, Classical.choice, Quot.sound) are used."
+}
