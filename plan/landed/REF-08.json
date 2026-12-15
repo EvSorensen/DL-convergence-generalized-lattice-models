@@ -1,0 +1,17 @@
+{
+  "module": "KSZ.Work.REF08",
+  "exports": [
+    "KSZ.Work.REF08.scales",
+    "KSZ.Work.REF08.unitTime",
+    "KSZ.Work.REF08.WindowGood",
+    "KSZ.Work.REF08.window_tail",
+    "KSZ.Work.REF08.raw_super",
+    "KSZ.Work.REF08.exit_vertex",
+    "KSZ.Work.REF08.unit_grid",
+    "KSZ.Work.REF08.localized_of_unit",
+    "KSZ.Work.REF08.t4_of_unit",
+    "KSZ.Work.REF08.reference",
+    "KSZ.Work.REF08.copies"
+  ],
+  "review": "Compared (T4) in thm:identify, prop:copies (§5.1) and lem:reference (§6.1). For the reference law from IN02.Source and IN03.Source targeting that same law, a single coupling covers any finite center set at any real h > 0 and R ≥ 1. Each copy has the normalized section law and agrees on the entire closed interval [−R/2,R/2] except with probability at most C exp(−cR), uniformly in h, R, the centers and their number. The copy groups are mutually independent for pairwise disjoint closed R-enlargements. A first exit on an exponential maximizing path and extension to times −1 and 2 allow the compact-window estimate from the DOV tail and REF05 convergence. CMP01 and CMP80 transfer the grid coupling. Dilation acts only on the original field. This argument is specific to the reference law and leaves the general candidate localization problem open."
+}
