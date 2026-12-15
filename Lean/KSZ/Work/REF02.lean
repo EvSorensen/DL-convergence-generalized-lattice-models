@@ -396,4 +396,162 @@ theorem far (h : Source A) (t : ℝ) (ht : 0 < t) :
         M * Real.exp (-k*a^2) :=
   (uniform h).far t ht
 
+/-! ### Extension of the localization estimates to real durations -/
+
+private theorem rat_approx {u : ℝ} (hu : 0 < u) :
+    ∃ w : ℕ → Set.Ioi (0:ℝ), Tendsto w atTop (𝓝 (⟨u,hu⟩ : Set.Ioi (0:ℝ))) ∧
+      ∀ n, (w n).val ≤ u ∧ ∃ q : ℚ, (w n).val = (q:ℝ) := by
+  have h (n : ℕ) : max 0 (u - 1 / ((n:ℝ) + 1)) < u :=
+    max_lt hu (sub_lt_self _ (by positivity))
+  choose q hq hq' using fun n => exists_rat_btwn (h n)
+  refine ⟨fun n => ⟨q n, (max_lt_iff.mp (hq n)).1⟩, tendsto_subtype_rng.mpr ?_,
+    fun n => ⟨(hq' n).le, q n, rfl⟩⟩
+  have ht := (tendsto_const_nhds (x := u)).sub
+    (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
+  rw [sub_zero] at ht
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le ht tendsto_const_nhds
+    (fun n => (max_lt_iff.mp (hq n)).2.le) (fun n => (hq' n).le)
+
+/-- Transfer a uniform probability bound under eventual pointwise inclusion.
+Continuity from below applies to the outer measures of the increasing tail sets. -/
+private theorem transfer_bound {P : Measure Kernel} [IsProbabilityMeasure P]
+    {S : Set Kernel} {E : ℕ → Set Kernel} {B : ℝ}
+    (h : ∀ K ∈ S, ∀ᶠ n in atTop, K ∈ E n) (hb : ∀ n, P.real (E n) ≤ B) :
+    P.real S ≤ B := by
+  let T (n : ℕ) := {K | ∀ m ≥ n, K ∈ E m}
+  have ht : Monotone T := fun _ _ hnm _ hK i hi => hK i (hnm.trans hi)
+  have hs : S ⊆ ⋃ n, T n := fun K hK => mem_iUnion.mpr (eventually_atTop.mp (h K hK))
+  have hB : 0 ≤ B := measureReal_nonneg.trans (hb 0)
+  apply (ENNReal.le_ofReal_iff_toReal_le (measure_ne_top P S) hB).mp
+  refine (measure_mono hs).trans ?_
+  rw [ht.measure_iUnion]
+  refine iSup_le fun n => ?_
+  exact (measure_mono (show T n ⊆ E n from fun _ hK => hK n le_rfl)).trans
+    ((ENNReal.le_ofReal_iff_toReal_le (measure_ne_top P (E n)) hB).mpr (hb n))
+
+private theorem slice_cont (K : Kernel) (y v : ℝ) :
+    Continuous (fun u : Ioi (0:ℝ) => timeSlice u.property K y v) :=
+  K.continuous.comp (show Continuous (fun u : Ioi (0:ℝ) =>
+    (⟨((0,y),(u.val,v)),u.property⟩ : Domain)) by fun_prop)
+
+/-- A strict inequality at the limiting duration remains strict for the
+same witnesses along all sufficiently close rational durations. Only
+the duration varies, never the sample. -/
+private theorem real_duration {P : Measure Kernel} [IsProbabilityMeasure P]
+    (E : Ioi (0:ℝ) → Set Kernel) (ho : ∀ K, IsOpen {u | K ∈ E u})
+    {t u B : ℝ} (hu : 0 < u) (hut : u ≤ t)
+    (hb : ∀ v : ℝ, ∀ hv : 0 < v, v ≤ t → (∃ q : ℚ, v = (q:ℝ)) →
+      P.real (E ⟨v,hv⟩) ≤ B) :
+    P.real (E ⟨u,hu⟩) ≤ B := by
+  obtain ⟨w,hw,hq⟩ := rat_approx hu
+  refine transfer_bound (E := fun n => E (w n)) ?_
+    (fun n => hb _ (w n).property ((hq n).1.trans hut) (hq n).2)
+  exact fun K hK => hw.eventually ((ho K).mem_nhds hK)
+
+/-- The same linear estimate for every real duration, uniformly up to t. -/
+theorem linear_real (h : Source A) (t : ℝ) (ht : 0 < t) :
+    ∃ C M k : ℝ, 0 < C ∧ 0 < M ∧ 0 < k ∧
+      ∀ x u : ℝ, ∀ hu : 0 < u, u ≤ t → ∀ a : ℝ, 1 ≤ a →
+        (REF01.DL h : Measure Kernel).real (UniformReferenceBoxes.linearExcess hu x C a) ≤
+          M * Real.exp (-k*a) := by
+  obtain ⟨C,M,k,hC,hM,hk,hb⟩ := linear h t ht
+  refine ⟨C,M,k,hC,hM,hk,?_⟩
+  intro x u hu hut a ha
+  refine real_duration (fun w => UniformReferenceBoxes.linearExcess w.property x C a)
+    ?_ hu hut (fun v hv hvt hq => hb x v hv hvt hq a ha)
+  intro K
+  refine isOpen_iff_mem_nhds.mpr ?_
+  rintro w ⟨y,hy,v,hv⟩
+  have hc : Continuous (fun z : Ioi (0:ℝ) =>
+      |timeSlice z.property K y v + (y-v)^2/z.val|) :=
+    ((slice_cont K y v).add (continuous_const.div continuous_subtype_val
+      (fun z => (show 0 < z.val from z.property).ne'))).abs
+  exact Filter.mem_of_superset ((isOpen_lt continuous_const hc).mem_nhds hv)
+    (fun _ h' => ⟨y,hy,v,h'⟩)
+
+/-- A single threshold for the distant-endpoint estimate works throughout
+the real interval (0,t], including the right endpoint. -/
+theorem far_real (h : Source A) (t : ℝ) (ht : 0 < t) :
+    ∃ c M k : ℝ, 0 < c ∧ 0 < M ∧ 0 < k ∧ ∀ᶠ a : ℝ in atTop,
+      ∀ x u : ℝ, ∀ hu : 0 < u, u ≤ t →
+      (REF01.DL h : Measure Kernel).real {K | ∃ y ∈ Set.Icc (x-1) (x+1), ∃ v : ℝ,
+        a < |v-x| ∧ timeSlice hu K y y < timeSlice hu K y v + |v-y| + c*(v-x)^2} ≤
+        M * Real.exp (-k*a^2) := by
+  obtain ⟨c,M,k,hc,hM,hk,hb⟩ := far h t ht
+  refine ⟨c,M,k,hc,hM,hk,?_⟩
+  filter_upwards [hb] with a ha x u hu hut
+  refine real_duration (fun w => {K | ∃ y ∈ Set.Icc (x-1) (x+1), ∃ v : ℝ,
+    a < |v-x| ∧ timeSlice w.property K y y <
+      timeSlice w.property K y v + |v-y| + c*(v-x)^2}) ?_ hu hut (ha x)
+  intro K
+  refine isOpen_iff_mem_nhds.mpr ?_
+  rintro w ⟨y,hy,v,hv,hl⟩
+  have hc' : Continuous (fun z : Ioi (0:ℝ) =>
+      timeSlice z.property K y v + |v-y| + c*(v-x)^2) :=
+    ((slice_cont K y v).add continuous_const).add continuous_const
+  exact Filter.mem_of_superset ((isOpen_lt (slice_cont K y y) hc').mem_nhds hl)
+    (fun _ h' => ⟨y,hy,v,hv,h'⟩)
+
+/-! ### A free starting point for the forward evolution -/
+
+private def reverseAt (u : ℝ) : Kernel → Kernel :=
+  REF01.toKernel ∘ IN02.flip ∘ shiftTime u ∘ REF01.toKernel.symm
+
+private theorem reverse_preserves {A : SheetLaw} (h : Source A) (u : ℝ) :
+    MeasurePreserving (reverseAt u) (REF01.DL h : Measure Kernel) (REF01.DL h : Measure Kernel) := by
+  let P := REF01.native h
+  have hs : Symmetries P := (REF01.native_spec h).2.1
+  have ht : MeasurePreserving (shiftTime u) (P : Measure Landscape) (P : Measure Landscape) :=
+    ⟨shiftTime_meas u, hs.time u⟩
+  have hf : MeasurePreserving IN02.flip (P : Measure Landscape) (P : Measure Landscape) :=
+    ⟨flip_meas, hs.reversal⟩
+  exact (REF01.preserves P).comp (hf.comp (ht.comp (REF01.preserves_inv P)))
+
+private theorem reverse_apply {u : ℝ} (hu : 0 < u) (K : Kernel) (y v : ℝ) :
+    timeSlice hu (reverseAt u K) (-y) (-v) = timeSlice hu K v y := by
+  change K ⟨((-u + u, - -v), (-0 + u, - -y)), by change -u + u < -0 + u; simpa using hu⟩ =
+    K ⟨((0,v),(u,y)),hu⟩
+  simp
+
+private theorem reverse_le (h : Source A) (u : ℝ) {S E : Set Kernel}
+    (hs : S ⊆ reverseAt u ⁻¹' E) :
+    (REF01.DL h : Measure Kernel).real S ≤ (REF01.DL h : Measure Kernel).real E :=
+  ENNReal.toReal_mono (measure_ne_top _ _)
+    ((measure_mono hs).trans ((reverse_preserves h u).measure_preimage_le E))
+
+/-- Linear control with the starting point v free and the ending point y
+bounded, as needed for the forward variational formula. Only the DOV
+reference law is reflected. -/
+theorem linear_first (h : Source A) (t : ℝ) (ht : 0 < t) :
+    ∃ C M k : ℝ, 0 < C ∧ 0 < M ∧ 0 < k ∧
+      ∀ x u : ℝ, ∀ hu : 0 < u, u ≤ t → ∀ a : ℝ, 1 ≤ a →
+        (REF01.DL h : Measure Kernel).real {K | ∃ y ∈ Set.Icc (x-1) (x+1), ∃ v : ℝ,
+          C * (a + |v-x|) < |timeSlice hu K v y + (v-y)^2/u|} ≤
+          M * Real.exp (-k*a) := by
+  obtain ⟨C,M,k,hC,hM,hk,hb⟩ := linear_real h t ht
+  refine ⟨C,M,k,hC,hM,hk,?_⟩
+  intro x u hu hut a ha
+  refine le_trans (reverse_le h u ?_) (hb (-x) u hu hut a ha)
+  rintro K ⟨y,hy,v,hv⟩
+  refine ⟨-y,⟨by linarith [hy.2],by linarith [hy.1]⟩,-v,?_⟩
+  rw [reverse_apply,neg_sub_neg,neg_sub_neg,abs_sub_comm x v]
+  exact hv
+
+/-- The forward distant-endpoint estimate. The exceptional probability
+is exponentially small in the squared distance. -/
+theorem far_first (h : Source A) (t : ℝ) (ht : 0 < t) :
+    ∃ c M k : ℝ, 0 < c ∧ 0 < M ∧ 0 < k ∧ ∀ᶠ a : ℝ in atTop,
+      ∀ x u : ℝ, ∀ hu : 0 < u, u ≤ t →
+      (REF01.DL h : Measure Kernel).real {K | ∃ y ∈ Set.Icc (x-1) (x+1), ∃ v : ℝ,
+        a < |v-x| ∧ timeSlice hu K y y < timeSlice hu K v y + |v-y| + c*(v-x)^2} ≤
+        M * Real.exp (-k*a^2) := by
+  obtain ⟨c,M,k,hc,hM,hk,hb⟩ := far_real h t ht
+  refine ⟨c,M,k,hc,hM,hk,?_⟩
+  filter_upwards [hb] with a ha x u hu hut
+  refine le_trans (reverse_le h u ?_) (ha (-x) u hu hut)
+  rintro K ⟨y,hy,v,hv,hl⟩
+  refine ⟨-y,⟨by linarith [hy.2],by linarith [hy.1]⟩,-v,?_⟩
+  simp only [neg_sub_neg,abs_sub_comm x v,abs_sub_comm y v,reverse_apply,show (x-v)^2 = (v-x)^2 by ring]
+  exact ⟨hv,hl⟩
+
 end KSZ.Work.REF02
