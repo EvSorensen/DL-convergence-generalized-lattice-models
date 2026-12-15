@@ -1,0 +1,16 @@
+.lake/
+.olean
+*.olean
+*.ilean
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+.env
+.env.*
+*.pem
+*.key
+.vscode/
+Thumbs.db
