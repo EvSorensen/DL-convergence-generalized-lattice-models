@@ -1,0 +1,25 @@
+{
+  "module": "KSZ.Work.LAT12",
+  "exports": [
+    "KSZ.Work.LAT12.score",
+    "KSZ.Work.LAT12.boxExcess",
+    "KSZ.Work.LAT12.TwoBox",
+    "KSZ.Work.LAT12.weight",
+    "KSZ.Work.LAT12.Good",
+    "KSZ.Work.LAT12.Envelope",
+    "KSZ.Work.LAT12.Cell",
+    "KSZ.Work.LAT12.cost",
+    "KSZ.Work.LAT12.budget",
+    "KSZ.Work.LAT12.budget_ge",
+    "KSZ.Work.LAT12.sum_budget",
+    "KSZ.Work.LAT12.size",
+    "KSZ.Work.LAT12.dyadic",
+    "KSZ.Work.LAT12.cost_bound",
+    "KSZ.Work.LAT12.scale_ratio",
+    "KSZ.Work.LAT12.transfer",
+    "KSZ.Work.LAT12.global_envelope",
+    "KSZ.Work.LAT12.canonical_boxes",
+    "KSZ.Work.LAT12.global_pc"
+  ],
+  "review": "Compared §4.3 (global) with Good and Envelope. Each fixed time window and lattice size has a single event over all feasible endpoint pairs, including one-layer gaps and unrestricted spatial positions. The common positive rate precedes the time window. The upper bound retains both logarithms and the negative quadratic term. canonical_boxes supplies TwoBox at zero tilt from LAT11.two_box_around_zero and LAT10.centeredHeight_zero_eq_grid_mul. global_pc discharges that input for the canonical PC model under IN01.Source."
+}

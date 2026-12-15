@@ -1,4 +1,5 @@
 import KSZ.VertexSharp
+import KSZ.Work.LAT11
 import Mathlib.Analysis.PSeries
 
 /-!
@@ -423,5 +424,41 @@ theorem global_envelope {r : Rule} {c : Scales} {e : Environment} {C b : ℝ}
     exact mul_le_mul (le_max_left _ _)
       (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (neg_le_neg hγ) (by linarith)))
       (Real.exp_pos _).le (hK.le.trans (le_max_left _ _))
+
+/-- The box hypothesis at the original characteristic, uniformly over the
+environment. The centering identity holds at every grid normalization. -/
+theorem canonical_boxes (src : IN01.Source) {b : Boundary} {r : Rule} (pc : b.PC r) :
+    ∃ C q : ℝ, 0 < C ∧ 0 < q ∧ ∀ e : Environment, TwoBox r (b.pcScales pc) e C q := by
+  obtain ⟨J,δ,C,q,_,hd,_,hC,hq,hbox⟩ := LAT11.two_box_around_zero src pc
+  refine ⟨C,q,hC,hq,?_⟩
+  intro e m K L U V a hm _ ha
+  have h := hbox 0 ⟨by linarith,hd.le⟩ e K U L V m a hm ha
+  rw [b.velocity_zero] at h
+  have htail := ENNReal.ofReal_le_ofReal h
+  rw [measureReal_def, ENNReal.ofReal_toReal (measure_ne_top _ _)] at htail
+  have inside {k i : ℤ} {t u : ℝ} (hk : |(k:ℝ)-t| ≤ m/2)
+      (hi : |((i:ℝ)-b.v*k)-u| ≤ m^(2/3:ℝ)/2) :
+      LAT10.InBox b.v (t-m/2) (u-m^(2/3:ℝ)/2) m (m^(2/3:ℝ)) k i := by
+    obtain ⟨hl,hr⟩ := abs_le.mp hk
+    obtain ⟨hu,hv⟩ := abs_le.mp hi
+    unfold LAT10.InBox LAT10.movingPos
+    simp only [mem_Icc]
+    exact ⟨⟨by linarith,by linarith⟩,by constructor <;> linarith⟩
+  refine (measure_mono ?_).trans htail
+  rintro ω ⟨k,i,l,j,hf,hf',ht,ht',hk,hl,hi,hj,hs⟩
+  have hr : i ≤ j ∧ k-i ≤ l-j := ⟨hf,hf'⟩
+  refine ⟨k,i,l,j,inside hk hi,inside hl hj,hr,ht,ht',?_⟩
+  have hv : 0 < vertical (b.pcScales pc) 0 :=
+    mul_pos (b.pcScales pc).ha (Real.rpow_pos_of_pos (by unfold N; positivity) _)
+  rw [LAT10.centeredHeight_zero_eq_grid_mul J 0 ω hr,grid,ite_eq_left hr,
+    mul_div_cancel₀ _ hv.ne']
+  exact hs
+
+/-- The simultaneous global bound for the PC model, using only the
+mixed transform in addition to the model data. -/
+theorem global_pc (src : IN01.Source) {b : Boundary} {r : Rule} (pc : b.PC r)
+    (e : Environment) : ∃ q : ℝ, 0 < q ∧ Envelope r (b.pcScales pc) e q := by
+  obtain ⟨_,_,hC,hq,h⟩ := canonical_boxes src pc
+  exact global_envelope (h e) hC hq
 
 end KSZ.Work.LAT12

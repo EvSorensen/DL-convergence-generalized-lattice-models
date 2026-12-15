@@ -2,8 +2,11 @@
 
 In §4.3, `lem:scaled`, [LAT12.global_envelope](../../Lean/KSZ/Work/LAT12.lean)
 deduces `eq:global` from the separated-box estimate `eq:two-box` at a
-single speed. The premise `TwoBox` remains to be supplied by LAT-11.
-Both estimates use the same environment and centering plane.
+single speed. `canonical_boxes` derives `TwoBox` from LAT-11 at zero
+tilt. `global_pc` therefore gives the bound on the actual PC model
+with only the original mixed transform as an external input. The
+normalization cancels in `LAT10.centeredHeight_zero_eq_grid_mul`,
+so both estimates use the same environment and centering plane.
 
 ## Suggested replacement for the counting paragraph
 
