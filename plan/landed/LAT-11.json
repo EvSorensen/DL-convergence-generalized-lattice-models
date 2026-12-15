@@ -1,0 +1,12 @@
+{
+  "module": "KSZ.Work.LAT11",
+  "exports": [
+    "KSZ.Work.LAT11.two_box_upper",
+    "KSZ.Work.LAT11.box",
+    "KSZ.Work.LAT11.two_box",
+    "KSZ.Work.LAT11.two_box_dist",
+    "KSZ.Work.LAT11.box_around_zero",
+    "KSZ.Work.LAT11.two_box_around_zero"
+  ],
+  "review": "Completed ksz.tex §4.2 (Lemma lem:boxes, lines 824-886, equations (box) and (two-box)) for general J : TiltWindow b r, IN01.Source, any closed K ⊆ Ioo (b.velocity J.hi) (b.velocity J.lo), and compact K₀ ⊆ interior K, plus tilt-zero specializations box_around_zero and two_box_around_zero. Builds a unified exterior-vertex engine (two_box_upper) placing p_* and q_* at buffer L * m with L = max 1 ((C_box / 2 + 2) / η_v), making all local connectors feasible uniformly for all real m ≥ 1 without a small-m case split (documented in docs/proof-routes/LAT-11.md). Tracks moving-frame displacement via exterior rounding error |Δ - (w₂ - w₁)| ≤ 1, handles remote centers and infeasible pairs cleanly (empty bad event when no eligible pair exists), combines LAT10.box_lower on enlarged connector boxes with LAT09.point_upper_tail_nat on (p_*, q_*) via LAT10.centeredHeight_super on the common a.s. Gradients ∧ Marks event without assuming independence between boxes, and proves box (arbitrary c₀, C₀ > 0), two_box (unrestricted time centers and moving separation), and two_box_dist (verbatim |k₂ - k₁| ≤ 4 m, |w₂ - w₁| = d form). No extra assumptions, placeholders, or non-standard axioms."
+}
