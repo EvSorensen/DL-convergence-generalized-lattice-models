@@ -1,0 +1,20 @@
+{
+  "module": "KSZ.Work.LAT06",
+  "exports": [
+    "KSZ.Work.LAT06.height_apex",
+    "KSZ.Work.LAT06.height_bottom_axis",
+    "KSZ.Work.LAT06.height_left_axis",
+    "KSZ.Work.LAT06.eastNorthSite",
+    "KSZ.Work.LAT06.eastNorthSite_injective",
+    "KSZ.Work.LAT06.eastNorthSite_ne_source",
+    "KSZ.Work.LAT06.deterministic_path_lower",
+    "KSZ.Work.LAT06.point_le_quadrant_ae",
+    "KSZ.Work.LAT06.point_upper_moment_tilt",
+    "KSZ.Work.LAT06.point_upper_moment",
+    "KSZ.Work.LAT06.point_upper_moment_subinterval",
+    "KSZ.Work.LAT06.point_lower_excess_exp_tail",
+    "KSZ.Work.LAT06.point_lower_moment_crude",
+    "KSZ.Work.LAT06.point_lower_moment_crude_zero"
+  ],
+  "review": "Matched ksz.tex §4.1 (lines 723-746, first two estimates of Proposition prop:point). Part 1 (upper characteristic moment): couples the source-omitting point height height r ω src (i+j) i with the pinned stationary quadrant walk LAT01.quadrant r src.1 src.2 in the same uniforms via Stationary.stationary_height (point_le_quadrant_ae), and applies LAT04.stationary_moment_quadrant to obtain MemLp, eLpNorm, Integrable, and Bochner L^p moment bound ‖(G - f)_+‖_p ≤ C p n^(1/3) uniformly for all i+j ≥ 1, all directions i/n in the closed velocity range [v_{J.hi}, v_{J.lo}] (point_upper_moment), any closed subinterval K ⊆ (v_{J.hi}, v_{J.lo}) at src = (0,0) (point_upper_moment_subinterval), and along characteristic bands |i - v_s n| ≤ 2 (point_upper_moment_tilt), for every finite real p ≥ 1, taking only J : TiltWindow b r and IN01.Source. Part 2 (crude lower estimate in all directions): verifies the single-source apex and axis conventions (height_apex, height_bottom_axis, height_left_axis), proves the deterministic east-then-north feasible path lower bound visiting i+j pairwise distinct non-source sites (eastNorthSite, deterministic_path_lower), combines J.shape_min, J.pc.edgeExp, product independence of distinct site marks, Markov, and LAT04.memLp_and_eLpNorm_le_of_exp_tail + Minkowski to obtain the uniform exponential tail Pr((f - G)_+ > C₀ n + t) ≤ exp(-c t) (point_lower_excess_exp_tail) and the uniform crude moment bound ‖(f - G)_+‖_p ≤ C (n + p) for ALL i, j : ℕ (including axes and apex i = j = 0) and every finite real p ≥ 1 (point_lower_moment_crude, point_lower_moment_crude_zero), using ONLY J : TiltWindow b r and NO IN01.Source. No extra assumptions, placeholders, or non-standard axioms."
+}
