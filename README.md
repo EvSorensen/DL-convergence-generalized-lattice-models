@@ -15,7 +15,7 @@ The main difficulty is to identify a limit when the growth rule supplies no equi
 The kernel converges jointly with the profiles from any fixed finite family of convergent deterministic initial data. Each profile starts from a nonempty finite set on its own starting layer. For example, two sources at time $s$ with limiting locations $x_1,x_2$ and limiting centered heights $a_1,a_2$ give the limiting profile
 
 $$
-\max\{a_1+\mathcal L(s,x_1;t,y),\ a_2+\mathcal L(s,x_2;t,y)\}, \qquad t>s.
+\max\left\lbrace a_1+\mathcal L(s,x_1;t,y),\ a_2+\mathcal L(s,x_2;t,y)\right\rbrace, \qquad t>s.
 $$
 
 The same random landscape drives both terms and every profile in the family. If two starting points coincide, the higher initial height wins.
