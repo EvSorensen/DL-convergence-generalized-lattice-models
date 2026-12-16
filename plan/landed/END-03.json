@@ -1,0 +1,7 @@
+{
+  "module": "KSZ.Work.END03",
+  "exports": [
+    "KSZ.Work.END03.tilt"
+  ],
+  "review": "Checked Theorem 1.1 at each fixed interior opposite tilt. The update, edge scores and environment are unchanged. Both plane terms, speed, positive curvature and scales match the cumulant derivatives at s and −s. The limit uses the original DOV law. No extra input or uniformity across tilts."
+}
