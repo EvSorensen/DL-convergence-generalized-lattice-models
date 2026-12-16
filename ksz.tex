@@ -238,12 +238,12 @@ kernel for any fixed finite family of such initial data.
 
 \subsubsection*{Examples covered by Theorem~\ref{thm:main}}
 
-The same proof applies to the four classical exactly solvable lattice
-polymers studied together in \cite{CN} and to a larger class for which
-no exact solution is needed. In particular the proof applies to
-nonlinear models that are not expected to be exactly solvable. The examples below use the boundary laws
-of \cite[Appendix~A]{KSZ}. The distinction between two point-source
-conventions for the beta polymer is important.
+Theorem~\ref{thm:main} gives a unified proof of convergence for the
+four classical exactly solvable lattice polymers studied in \cite{CN}
+and for a larger class of growth models that are not expected to be
+exactly solvable in general. The examples use the boundary laws in
+\cite[Appendix~A]{KSZ}. The beta polymer requires a comparison of
+two point-source conventions.
 
 \paragraph{Four polymers.}
 Let $G_{a,c}$ have the gamma law of shape $a$ and rate $c$, let
@@ -388,8 +388,9 @@ Since $F'>0$ and $F-zF'\ge F(1)-F'(1)=0$, (PC) holds at $\gamma=1$.
 The edge scores are $\log(W/(1+W)),0$. Here $I=(-\infty,0]$ and $s>-a$.
 The exponential moment conditions follow from the densities.
 
-One can even vary a function in the update. In the construction of
-\cite[Appendix~A]{KSZ}, take $c,d>0$, $0<\lambda<1/d$ and a
+\paragraph{A family beyond the classical solvable models.}
+The update in \cite[Appendix~A.4, Proposition~A.2]{KSZ} depends on a
+freely chosen function subject to a differential inequality. Take $c,d>0$, $0<\lambda<1/d$ and a
 $C^1$ function $f:\mathbb R\to[1,2]$ with $f'\le(c-\gamma)f$
 for some $\gamma>0$. Define
 \[
@@ -417,9 +418,12 @@ at $-\infty$ and $e^{-x/d}$ at $+\infty$, which also verifies the
 moment conditions on $X$ and the edges. Here $I=\mathbb R$
 and $-\lambda<s<1/d-\lambda$. For example one can take
 $f(x)=3/2+\sin(x)/4$, $c=1$ and $\gamma=1/2$.
-Such examples illustrate the scope of the argument beyond the
-classical solvable models. We make no claim that exact formulas
-are impossible for a particular choice of $f$.
+As Ko{\l}odziejek, Sorensen and Zeng explain in
+\cite[\S1.4, p.~7]{KSZ}, the family contains examples outside the
+quadrirational Yang--Baxter framework they discuss. They do not
+expect exact formulas from RSK or Yang--Baxter structures in general.
+The argument here needs only the product equilibrium, curvature and
+moment conditions verified above.
 
 \paragraph{Normalization.}
 The normalization is forced by the variance and the mean of the
@@ -2825,7 +2829,7 @@ K.~Johansson.
 B.~Ko{\l}odziejek, E.~Sorensen and X.~Zeng.
 \emph{KPZ and Edwards--Wilkinson scale fluctuation bounds for a
 generalized class of lattice growth models}.
-\href{https://github.com/kolodziejek/lattice-growth-lean/tree/manuscript-v6-arxiv1/manuscript/v6-arxiv1}{Manuscript, version 6, 15 December 2026}.
+\href{https://arxiv.org/abs/2612.24334v1}{arXiv:2612.24334v1} (2026).
 
 \bibitem[MQR]{MQR}
 K.~Matetski, J.~Quastel and D.~Remenik.
