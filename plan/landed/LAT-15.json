@@ -1,0 +1,30 @@
+{
+  "module": "KSZ.Work.LAT15",
+  "exports": [
+    "KSZ.Work.LAT15.q",
+    "KSZ.Work.LAT15.q_pos",
+    "KSZ.Work.LAT15.q_lt",
+    "KSZ.Work.LAT15.q_cube",
+    "KSZ.Work.LAT15.contract",
+    "KSZ.Work.LAT15.Stable",
+    "KSZ.Work.LAT15.contraction",
+    "KSZ.Work.LAT15.connector",
+    "KSZ.Work.LAT15.Near",
+    "KSZ.Work.LAT15.Regular",
+    "KSZ.Work.LAT15.Modulus",
+    "KSZ.Work.LAT15.Accurate",
+    "KSZ.Work.LAT15.accurate",
+    "KSZ.Work.LAT15.small_near",
+    "KSZ.Work.LAT15.Span",
+    "KSZ.Work.LAT15.Span.split",
+    "KSZ.Work.LAT15.Span.bounds",
+    "KSZ.Work.LAT15.terminal",
+    "KSZ.Work.LAT15.Fine",
+    "KSZ.Work.LAT15.fine",
+    "KSZ.Work.LAT15.follow",
+    "KSZ.Work.LAT15.compare",
+    "KSZ.Work.LAT15.deterministic",
+    "KSZ.Work.LAT15.modulus"
+  ],
+  "review": "Checked §5, lines 1005–1039. The rounded split contracts both displacements. The terminal links give feasibility and connector bounds. Following each outer branch costs Jδ. Confinement at half the minimum duration allows the mixed pair on the same event. modulus gives simultaneous boundedness and two-sided oscillation with constants before eventual J then eventual n. Only IN01.Source and the PC model are required."
+}
