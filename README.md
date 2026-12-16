@@ -1,23 +1,24 @@
 # Strong KPZ universality for a generalized class of lattice growth models
 
-[Read the paper](output/pdf/ksz.pdf) · [LaTeX source](ksz.tex) · [Theorem 1.1 in Lean](Lean/KSZ/Work/END04.lean) · [Statement review](docs/release-review.md) · [Build history](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/actions/workflows/verify.yml)
+[Read the paper](output/pdf/ksz.pdf) · [LaTeX source](ksz.tex) · [Theorem 1.1 in Lean](Lean/KSZ/Work/END04.lean) · [Statement review](docs/three-sources.md) · [Build history](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/actions/workflows/verify.yml)
 
 Bartosz Kołodziejek, Evan Sorensen and Xiaolin Zeng prompted the AI agents that generated this proof. This private repository is for mathematical review.
 
-**Verification.** Two independent local builds of the [integrated proof](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/commit/73ae566047a3f64a6a56260f091f4de9e61ee9f8) passed. The [review record](docs/release-review.md) gives the precise scope, source checks and reproduction instructions. The maintainer authorized local verification for the last merges when GitHub Actions could not start.
+**Verification.** The [three-source review](docs/three-sources.md) covers this revision. The [earlier build record](docs/release-review.md) documents the original four-input version.
 
 ## What Lean verifies
 
-**Theorem 1.1, conditional on results from four papers.** Under the model, polymer convexity and moment hypotheses, the rescaled point-source field converges in law to the directed landscape. Both endpoints vary, with uniform convergence on compact sets of strictly ordered times. Each fixed interior tilt has its own centering and scaling. The joint law includes the kernel and the profiles from any fixed finite family of deterministic, convergent initial data. Each profile starts from a nonempty finite set on its own starting layer. Coincident labels combine by maximum. One limiting landscape drives all these profiles.
+**Theorem 1.1, conditional on results from three directed landscape papers.** Under the model, polymer convexity and moment hypotheses, the rescaled point-source field converges in law to the directed landscape. Both endpoints vary, with uniform convergence on compact sets of strictly ordered times. Each fixed interior tilt has its own centering and scaling. The joint law includes the kernel and the profiles from any fixed finite family of deterministic, convergent initial data. Each profile starts from a nonempty finite set on its own starting layer. Coincident labels combine by maximum. One limiting landscape drives all these profiles.
 
 Start with [`theorem_1_1` and `Joint`](Lean/KSZ/Work/END04.lean). The source assumptions are arguments visible in the statement. [The source guide](docs/assumptions.md) identifies the papers, the corresponding Lean types and the work done here to apply them.
 
 | Paper | Input used by the proof |
 | --- | --- |
-| [Kołodziejek–Sorensen–Zeng](Lean/KSZ/Work/IN01.lean) | Mixed boundary transform with finite exponential moments at the four specified tilt arguments |
 | [Dauvergne–Ortmann–Virág](Lean/KSZ/Work/IN02.lean) | Reference landscape with the specified unit sheet law, its symmetries and parabolic bound |
 | [Dauvergne–Virág](Lean/KSZ/Work/IN03.lean) | Rotated exponential last-passage limit |
 | [Dauvergne–Zhang](Lean/KSZ/Work/IN04.lean) | Characterization via the KPZ fixed point |
+
+The [local proof of KSZ Proposition 3.2](Lean/KSZ/Work/LAT16.lean) supplies the mixed boundary transform. It adapts the [Rains–EJS argument](docs/proof-routes/LAT-16.md) to the finite arrays used here. No external KSZ result is required.
 
 The comparison argument is verified for the subsequential limits arising here. The general one-sided criterion for arbitrary kernels in Theorem 1.2, the counterexample and the extensions in Section 7 are outside the Lean endpoint. Lean checks the [symmetric exponential reference](Lean/KSZ/Work/REF03.lean). The other model examples and the comparison with the usual linear beta boundary are manuscript arguments.
 
@@ -46,6 +47,7 @@ For a warm build omit `--cache`. The [verification guide](docs/verification.md) 
 
 ```lean
 import KSZ.Work.END04
+#print axioms KSZ.Work.LAT16.rains_ejs
 #check @KSZ.Work.END04.theorem_1_1
 #print KSZ.Work.END04.Joint
 #print KSZ.Model.Paper.Matches
@@ -53,7 +55,7 @@ import KSZ.Work.END04
 #print axioms KSZ.Work.END04.theorem_1_1
 ```
 
-The axiom report checks logical dependencies. The [statement review](docs/release-review.md) explains why the parameters and conclusions match the paper. The root [zip file](KSZ-Lean.zip), [named axiom report](Lean/axioms.txt) and [earlier written audit](audit.md) are historical snapshots. The statement review identifies the proof revision and the scope of the checks.
+The axiom report checks logical dependencies. The [statement review](docs/three-sources.md) explains why the parameters and conclusions match the paper. The root [zip file](KSZ-Lean.zip), [named axiom report](Lean/axioms.txt) and [earlier written audit](audit.md) are historical snapshots. The [original review](docs/release-review.md) identifies the proof revision behind those checks.
 
 ## Contributing
 

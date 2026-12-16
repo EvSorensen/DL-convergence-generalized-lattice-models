@@ -1,6 +1,6 @@
 # KSZ convergence in Lean
 
-**Start with [Theorem 1.1](KSZ/Work/END04.lean).** Import `KSZ.Work.END04` and inspect `KSZ.Work.END04.theorem_1_1` and `KSZ.Work.END04.Joint`. The [assumption guide](../docs/assumptions.md) describes the four input papers and the model. Follow the [full build instructions](../docs/verification.md) for all modules and the [review](../docs/release-review.md) for the assembled proof.
+**Start with [Theorem 1.1](KSZ/Work/END04.lean).** Import `KSZ.Work.END04` and inspect `KSZ.Work.END04.theorem_1_1` and `KSZ.Work.END04.Joint`. The [assumption guide](../docs/assumptions.md) describes the three directed landscape inputs and the model. Follow the [full build instructions](../docs/verification.md) for all modules and the [review](../docs/three-sources.md) for the assembled proof.
 
 The rest of this guide describes earlier reductions used by the proof. Their intermediate hypotheses are visible in [Conclusion](KSZ/Conclusion.lean) and [ExternalLandscape](KSZ/ExternalLandscape.lean). [END-02](KSZ/Work/END02.lean) supplies the bounds and the comparison for subsequential limits. [END-03](KSZ/Work/END03.lean) handles every fixed interior tilt. [FIN-04](KSZ/Work/FIN04.lean) gives joint convergence of the kernel and a fixed finite family of profiles.
 
