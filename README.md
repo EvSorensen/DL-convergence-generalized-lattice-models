@@ -1,14 +1,24 @@
 # Strong KPZ universality for a generalized class of lattice growth models
 
-[Read the paper](output/pdf/ksz.pdf) · [LaTeX source](ksz.tex) · [Theorem 1.1 in Lean](Lean/KSZ/Work/END04.lean) · [Statement review](docs/release-review.md) · [Build history](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/actions/workflows/verify.yml)
+[Read the paper](output/pdf/ksz.pdf) · [LaTeX source](ksz.tex) · [Theorem 1.1 in Lean](Lean/KSZ/Work/END04.lean) · [Join the discussion](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/discussions/142)
 
-Bartosz Kołodziejek, Evan Sorensen and Xiaolin Zeng prompted the AI agents that generated this proof. This private repository is for mathematical review.
+What happens when we vary both endpoints of a growth process in the same random environment? For the conditional-quantile lattice models of Kołodziejek, Sorensen and Zeng, the paper proves that the entire point-source field converges in law to the **directed landscape** after centering and KPZ rescaling. The hypotheses include polymer convexity and exponential moment bounds on the boundary laws and edge scores.
 
-**Verification.** Two independent local builds of the [integrated proof](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/commit/73ae566047a3f64a6a56260f091f4de9e61ee9f8) passed. The [review record](docs/release-review.md) gives the precise scope, source checks and reproduction instructions. The maintainer authorized local verification for the last merges when GitHub Actions could not start.
+The main difficulty is to identify a limit when the growth rule supplies no equilibrium law for the reversed evolution. We adapt the comparison argument of Bou-Rabee, Yang and Zhang. We use Brownian equilibrium in the forward direction for the candidate limit and time reversal only for the reference landscape.
+
+**Community review.** Bartosz Kołodziejek, Evan Sorensen and Xiaolin Zeng prompted the AI agents that generated this proof. We invite the community to help us better understand KPZ universality. [Ask a question, suggest a simpler argument or flag a gap](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/discussions/142). No Lean experience is needed.
 
 ## What Lean verifies
 
-**Theorem 1.1, conditional on results from four papers.** Under the model, polymer convexity and moment hypotheses, the rescaled point-source field converges in law to the directed landscape. Both endpoints vary, with uniform convergence on compact sets of strictly ordered times. Each fixed interior tilt has its own centering and scaling. The joint law includes the kernel and the profiles from any fixed finite family of deterministic, convergent initial data. Each profile starts from a nonempty finite set on its own starting layer. Coincident labels combine by maximum. One limiting landscape drives all these profiles.
+**Theorem 1.1 is formalized conditional on results from four papers.** The field converges in distribution in the topology of uniform convergence on compact sets of pairs of space-time points with strictly ordered times. The result holds separately at each fixed interior tilt, with centering and scaling recomputed there.
+
+The kernel converges jointly with the profiles from any fixed finite family of convergent deterministic initial data. Each profile starts from a nonempty finite set on its own starting layer. For example, two sources at time $s$ with limiting locations $x_1,x_2$ and limiting centered heights $a_1,a_2$ give the limiting profile
+
+$$
+\max\{a_1+\mathcal L(s,x_1;t,y),\ a_2+\mathcal L(s,x_2;t,y)\}, \qquad t>s.
+$$
+
+The same random landscape drives both terms and every profile in the family. If two starting points coincide, the higher initial height wins.
 
 Start with [`theorem_1_1` and `Joint`](Lean/KSZ/Work/END04.lean). The source assumptions are arguments visible in the statement. [The source guide](docs/assumptions.md) identifies the papers, the corresponding Lean types and the work done here to apply them.
 
@@ -23,6 +33,26 @@ The comparison argument is verified for the subsequential limits arising here. T
 
 ## Follow the proof
 
+The two sides of the comparison play different roles. The lattice estimates control possible limits of the model, while the exponential model supplies identities for the reference landscape.
+
+```mermaid
+flowchart TD
+    A["Model hypotheses and KSZ transform"] --> B["Estimates at both endpoints"]
+    B --> C["Tightness and subsequential limits"]
+    C --> D["Local copies and forward Brownian equilibrium"]
+    E["Dauvergne–Ortmann–Virág landscape"] --> F["Reference comparison identities"]
+    V["Dauvergne–Virág exponential limit"] --> F
+    D --> G["One-sided comparison of transition laws"]
+    F --> G
+    G --> H["Identification of each limit"]
+    Z["Dauvergne–Zhang characterization"] --> H
+    C --> I["Joint kernel convergence"]
+    H --> I
+    I --> J["Reapply at each fixed interior tilt"]
+    I --> K["Finite-source profiles in one landscape"]
+    J --> K
+```
+
 | Question | Where to start |
 | --- | --- |
 | How do the hypotheses and coordinates match the manuscript? | [Model correspondence](Lean/KSZ/Work/IN05.lean) and [original scaling definitions](Lean/KSZ/Scales.lean) |
@@ -33,6 +63,10 @@ The comparison argument is verified for the subsequential limits arising here. T
 The [proof notes](docs/proof-routes/) explain differences between the paper and Lean. The [work plan](docs/work-packages.md) and [completion records](plan/landed/) give the dependency graph and the fully qualified names for each package. Line numbers in the original plans and records refer to the [earlier manuscript](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/blob/4887f05346c05f152a15c876e19c9bf74bf663c1/ksz.tex). The [current statement](ksz.tex#L222-L237) and [finite-source proof](ksz.tex#L1475-L1483) have the same mathematical content.
 
 ## Reproduce the checks
+
+[![Verify main](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/actions/workflows/verify.yml?query=branch%3Amain) · [Independent statement review](docs/release-review.md) · [Build history](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/actions/workflows/verify.yml)
+
+The [review record](docs/release-review.md) documents two independent local builds of the integrated proof and explains how the Lean statement matches the paper. The GitHub workflow checks the work plan, pinned files, compilation of all KSZ modules and their axiom dependencies.
 
 Install [Elan](https://github.com/leanprover/elan) and Python 3.9 or later. Run these commands from the repository root on Linux. The first run downloads the pinned dependencies.
 
@@ -53,11 +87,13 @@ import KSZ.Work.END04
 #print axioms KSZ.Work.END04.theorem_1_1
 ```
 
-The axiom report checks logical dependencies. The [statement review](docs/release-review.md) explains why the parameters and conclusions match the paper. The root [zip file](KSZ-Lean.zip), [named axiom report](Lean/axioms.txt) and [earlier written audit](audit.md) are historical snapshots. The statement review identifies the proof revision and the scope of the checks.
+For the current proof, build from this checkout. The [historical archive](archive/) contains an earlier Lean snapshot and an audit of a previous manuscript.
 
 ## Contributing
 
-See the [contribution guide](CONTRIBUTING.md), [agent instructions](AGENTS.md), [reuse guide](docs/reuse.md) and [Lean overview](Lean/README.md).
+[Join the mathematical discussion](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/discussions/142) or [report a specific discrepancy](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/issues/new?template=mismatch.md). We especially welcome independent checks of the four inputs, extensions of the one-sided criterion and examples of models satisfying polymer convexity.
+
+[Contribution guide](CONTRIBUTING.md) · [Lean overview](Lean/README.md) · [Reuse guide](docs/reuse.md) · [Agent instructions](AGENTS.md)
 
 ## License and citation
 
