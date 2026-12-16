@@ -18,7 +18,7 @@ Thus `full_staircase_law` includes marks beyond the rectangle, even after a comp
 
 ## Mixed transform
 
-The [manuscript](../../ksz.tex#L793-L805) proves `eq:mixed` by changing the boundary measure. Lean takes original KSZ Proposition 3.2 as part of [`IN01.Source`](../../Lean/KSZ/Work/IN01.lean#L447-L476). [`log_mixed`](../../Lean/KSZ/Work/LAT01.lean#L890-L920) transfers it to the translated rectangle under the project’s (PC) hypotheses and [four finite exponential moments](../../Lean/KSZ/Work/IN01.lean#L61-L66). The boundary tilts need not be opposite.
+The [manuscript](../../ksz.tex#L793-L805) proves `eq:mixed` by changing the boundary measure. [LAT-16](LAT-16.md) proves KSZ Proposition 3.2 in the form [`IN01.Source`](../../Lean/KSZ/Work/IN01.lean#L447-L476). [`log_mixed`](../../Lean/KSZ/Work/LAT01.lean#L890-L920) transfers it to the translated rectangle under the project’s (PC) hypotheses and [four finite exponential moments](../../Lean/KSZ/Work/IN01.lean#L61-L66). The boundary tilts need not be opposite.
 
 ## Suggestion for the authors
 

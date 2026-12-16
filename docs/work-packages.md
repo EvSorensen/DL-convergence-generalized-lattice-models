@@ -101,6 +101,19 @@ Extend the checked layer-increment stationarity to translated pinned quadrants, 
 
 **Own** `Lean/KSZ/Work/LAT01.lean`
 
+<a id="lat-16"></a>
+### LAT-16 · Prove the mixed boundary transform
+
+§3.3, eq:mixed, KSZ Proposition 3.2 · **Requires** [LAT-01](#lat-01)
+
+Construct IN01.Source on finite arrays using the untilted staircase law and a change of measure on the axes.
+
+**Review** — Include empty sides, allow the four finite moment arguments at endpoints and verify the outgoing tilts −b and −a. Check that the proof takes no paper parameters.
+
+**Start** [Work.IN01](../Lean/KSZ/Work/IN01.lean), [Work.LAT01](../Lean/KSZ/Work/LAT01.lean), [Tilts](../Lean/KSZ/Tilts.lean)
+
+**Own** `Lean/KSZ/Work/LAT16.lean`
+
 <a id="lat-02"></a>
 ### LAT-02 · Construct and order the finite supporting paths
 
@@ -863,9 +876,9 @@ Use the existing tilt transport and the base proof with opposite signs, recomput
 <a id="end-04"></a>
 ### END-04 · Assemble the entire relative Theorem 1.1
 
-§1.2 thm:main, all conclusions · **Requires** [END-03](#end-03), [FIN-04](#fin-04)
+§1.2 thm:main, all conclusions · **Requires** [END-03](#end-03), [FIN-04](#fin-04), [LAT-16](#lat-16)
 
-Give one public theorem (or documented equivalent family) for the kernel, fixed tilt and finite-source clauses, with the four external sources explicitly delimited.
+Prove the kernel, fixed tilt and finite-source clauses with LAT-16 supplying Proposition 3.2. Expose only the three directed landscape sources as external mathematical inputs.
 
 **Review** — Cross-read the original statement, including simultaneous finite families, product topology and deterministic scaling. List every residual input with source and specialization.
 
@@ -878,7 +891,7 @@ Give one public theorem (or documented equivalent family) for the kernel, fixed 
 
 thm:main and Lean/GOAL.md completion criteria · **Requires** [END-04](#end-04)
 
-Independently compare the elaborated public statement and assumptions with the manuscript and four papers. Record the clean pinned build, live axiom audit, source hashes and archive reproduction in a release review.
+Independently compare the elaborated public statement and assumptions with the manuscript and three directed landscape papers. Record the clean pinned build, live axiom audit, source hashes and archive reproduction in a release review.
 
 **Review** — Verify there are no internal probability estimates as parameters. Review all imports including files outside the historical report. Publish a new archive only after separate maintainer approval.
 

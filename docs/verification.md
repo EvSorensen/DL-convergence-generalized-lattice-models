@@ -19,8 +19,12 @@ python3 scripts/verify.py --cache
 
 The audit tool is adapted from [lattice-growth-lean's checker](https://github.com/kolodziejek/lattice-growth-lean/blob/2c1e4ccb9109887d45d4531d14856012c2d60193/scripts/Audit.lean) under Apache 2.0. The all-module scan and per-package export checks address the layout of this repository.
 
+## Test the public theorem
+
+After the build, run `lake env lean ../scripts/ThreeSources.lean` from `Lean/`. This [client](../scripts/ThreeSources.lean) checks the closed proof of `IN01.Source` and applies the public theorem to the kernel and finite-source conclusions at the base law and at a fixed interior tilt. The [review](three-sources.md) records the scope of these checks.
+
 ## What a human or independent agent reviews
 
 For each exported theorem, inspect its elaborated type and relevant definitions with `#check` and `#print`, then run `#print axioms` on that declaration. Compare it to the cited statement and the first place it is used. Record any new assumption, including implicit instances and fields of structures. The dependency audit cannot tell whether an implication has the intended premise or whether a package solves its assigned mathematical problem.
 
-For the final review, start in a clean checkout of the exact candidate commit. Check the [four-paper boundary](assumptions.md), all three clauses of Theorem 1.1, the public import path and the archive contents. Record commands, versions, hashes, exports and unresolved differences in the END-99 review. Keep the earlier archive and report available as historical evidence.
+For the final review, start in a clean checkout of the exact candidate commit. Check the [three-paper boundary](assumptions.md), all three clauses of Theorem 1.1, the public import path and the archive contents. Record commands, versions, hashes, exports and unresolved differences in the END-99 review. Keep the earlier archive and report available as historical evidence.

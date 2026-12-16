@@ -16,6 +16,21 @@
     "check": "Test arbitrary finite axis lengths and the two boundary cases i=0 and j=0. The coefficient of H is −(a+b), the horizontal cumulant difference is Kμ(−b)−Kμ(a), and the vertical difference is Kν(−a)−Kν(b)."
   },
   {
+    "id": "LAT-16",
+    "title": "Prove the mixed boundary transform",
+    "source": "§3.3, eq:mixed, KSZ Proposition 3.2",
+    "start": [
+      "Work.IN01",
+      "Work.LAT01",
+      "Tilts"
+    ],
+    "needs": [
+      "LAT-01"
+    ],
+    "deliver": "Construct IN01.Source on finite arrays using the untilted staircase law and a change of measure on the axes.",
+    "check": "Include empty sides, allow the four finite moment arguments at endpoints and verify the outgoing tilts −b and −a. Check that the proof takes no paper parameters."
+  },
+  {
     "id": "LAT-02",
     "title": "Construct and order the finite supporting paths",
     "source": "§3.3, ksz.tex:560–593, (tangent), first KSZ §§5–7",

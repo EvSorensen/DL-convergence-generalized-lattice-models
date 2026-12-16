@@ -4,5 +4,5 @@
     "KSZ.Work.END04.Joint",
     "KSZ.Work.END04.theorem_1_1"
   ],
-  "review": "Checked Theorem 1.1, lines 171–185 and 1229–1237. Joint specifies compact-open kernel convergence and joint convergence for every fixed finite family with deterministic convergent scaled data at every admissible rate. Each family uses the same marks and a common limiting landscape. The base law and each fixed interior tilt use the stated plane and scales. Only the model and four agreed sources remain."
+  "review": "Checked Theorem 1.1, ksz.tex lines 222–237 and 1475–1483. Joint specifies compact-open kernel convergence and joint convergence for every fixed finite family with deterministic convergent scaled data at every admissible rate. Each family uses the same marks and a common limiting landscape. The base law and each fixed interior tilt use the stated plane and scales. LAT16.rains_ejs supplies IN01.Source internally. Only the model and IN02, IN03 and IN04 sources remain."
 }
