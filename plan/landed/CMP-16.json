@@ -1,0 +1,24 @@
+{
+  "module": "KSZ.Work.CMP16",
+  "exports": [
+    "KSZ.Work.CMP16.excursion",
+    "KSZ.Work.CMP16.excursion_meas",
+    "KSZ.Work.CMP16.transfer_excursion",
+    "KSZ.Work.CMP16.small_excursion",
+    "KSZ.Work.CMP16.forward_excursion",
+    "KSZ.Work.CMP16.varies_cover",
+    "KSZ.Work.CMP16.motion_cover",
+    "KSZ.Work.CMP16.Mesh",
+    "KSZ.Work.CMP16.meshes",
+    "KSZ.Work.CMP16.motion_tail",
+    "KSZ.Work.CMP16.motion_small",
+    "KSZ.Work.CMP16.Variations",
+    "KSZ.Work.CMP16.variations",
+    "KSZ.Work.CMP16.motion",
+    "KSZ.Work.CMP16.LocalTests",
+    "KSZ.Work.CMP16.tests_of_bounds",
+    "KSZ.Work.CMP16.local_tests",
+    "KSZ.Work.CMP16.comparison"
+  ],
+  "review": "Checked the six local tests in §6.5. Both meshes cover the enlarged interval. The fine spacing lies between δ^10/2 and δ^10 with threshold δ³. The post-transfer estimate m^(−700) per center covers at most m^400 centers. Both trial versions use the forward laws from CMP13 and REF90. The resulting fixed-power errors feed CMP17."
+}
