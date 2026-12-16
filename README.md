@@ -10,7 +10,9 @@ The main difficulty is to identify a limit when the growth rule supplies no equi
 
 ## What Lean verifies
 
-**Theorem 1.1 is formalized conditional on results from four papers.** The field converges in distribution in the topology of uniform convergence on compact sets of pairs of space-time points with strictly ordered times. The result holds separately at each fixed interior tilt, with centering and scaling recomputed there.
+**Lean verifies Theorem 1.1 conditional on three directed landscape papers.** The proof no longer assumes any result from the original Kołodziejek–Sorensen–Zeng (KSZ) paper. The project now [proves KSZ Proposition 3.2](Lean/KSZ/Work/LAT16.lean), the mixed boundary transform, directly in Lean. The [proof note](docs/proof-routes/LAT-16.md) explains the argument and its adaptation from Bartosz Kołodziejek’s formalization.
+
+The field converges in distribution in the topology of uniform convergence on compact sets of pairs of space-time points with strictly ordered times. The result holds separately at each fixed interior tilt, with centering and scaling recomputed there.
 
 The kernel converges jointly with the profiles from any fixed finite family of convergent deterministic initial data. Each profile starts from a nonempty finite set on its own starting layer. For example, two sources at time $s$ with limiting locations $x_1,x_2$ and limiting centered heights $a_1,a_2$ give the limiting profile
 
@@ -24,7 +26,6 @@ Start with [`theorem_1_1` and `Joint`](Lean/KSZ/Work/END04.lean). The source ass
 
 | Paper | Input used by the proof |
 | --- | --- |
-| [Kołodziejek–Sorensen–Zeng](Lean/KSZ/Work/IN01.lean) | Mixed boundary transform with finite exponential moments at the four specified tilt arguments |
 | [Dauvergne–Ortmann–Virág](Lean/KSZ/Work/IN02.lean) | Reference landscape with the specified unit sheet law, its symmetries and parabolic bound |
 | [Dauvergne–Virág](Lean/KSZ/Work/IN03.lean) | Rotated exponential last-passage limit |
 | [Dauvergne–Zhang](Lean/KSZ/Work/IN04.lean) | Characterization via the KPZ fixed point |
@@ -39,7 +40,8 @@ The two sides of the comparison play different roles. The lattice estimates cont
 
 ```mermaid
 flowchart TD
-    A["Model hypotheses and KSZ transform"] --> B["Estimates at both endpoints"]
+    A["Model hypotheses"] --> M["Mixed boundary transform proved in Lean"]
+    M --> B["Estimates at both endpoints"]
     B --> C["Tightness and subsequential limits"]
     C --> D["Local copies and forward Brownian equilibrium"]
     E["Dauvergne–Ortmann–Virág landscape"] --> F["Reference comparison identities"]
@@ -66,9 +68,9 @@ The [proof notes](docs/proof-routes/) explain differences between the paper and 
 
 ## Reproduce the checks
 
-[![Verify main](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/actions/workflows/verify.yml?query=branch%3Amain) · [Independent statement review](docs/release-review.md) · [Build history](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/actions/workflows/verify.yml)
+[![Verify main](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/actions/workflows/verify.yml?query=branch%3Amain) · [Independent statement review](docs/three-sources.md) · [Build history](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/actions/workflows/verify.yml)
 
-The [review record](docs/release-review.md) documents two independent local builds of the integrated proof and explains how the Lean statement matches the paper. The GitHub workflow checks the work plan, pinned files, compilation of all KSZ modules and their axiom dependencies.
+The [three-input review](docs/three-sources.md) explains how Lean discharges the KSZ hypothesis and records the checks of the theorem at the base law and at each fixed interior tilt. The GitHub workflow checks the work plan, pinned files, compilation of all KSZ modules and their axiom dependencies.
 
 Install [Elan](https://github.com/leanprover/elan) and Python 3.9 or later. Run these commands from the repository root on Linux. The first run downloads the pinned dependencies.
 
@@ -78,10 +80,11 @@ python3 -m unittest discover -s scripts
 python3 scripts/verify.py --cache
 ```
 
-For a warm build omit `--cache`. The [verification guide](docs/verification.md) describes the module and axiom checks. For a quick inspection after the build, save the following as a fresh Lean file and run `lake env lean /path/to/file.lean` from the `Lean` directory.
+For a warm build omit `--cache`. The [verification guide](docs/verification.md) describes the module and axiom checks. To check all four applications of the three-input theorem, run `lake env lean ../scripts/ThreeSources.lean` from `Lean/`. For a quick inspection after the build, save the following as a fresh Lean file and run `lake env lean /path/to/file.lean` from the `Lean` directory.
 
 ```lean
 import KSZ.Work.END04
+#check KSZ.Work.LAT16.rains_ejs
 #check @KSZ.Work.END04.theorem_1_1
 #print KSZ.Work.END04.Joint
 #print KSZ.Model.Paper.Matches
@@ -93,7 +96,7 @@ For the current proof, build from this checkout. The [historical archive](archiv
 
 ## Contributing
 
-[Join the mathematical discussion](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/discussions/142) or [report a specific discrepancy](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/issues/new?template=mismatch.md). We especially welcome independent checks of the four inputs, extensions of the one-sided criterion and examples of models satisfying polymer convexity.
+[Join the mathematical discussion](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/discussions/142) or [report a specific discrepancy](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/issues/new?template=mismatch.md). We especially welcome independent checks of the three landscape inputs, extensions of the one-sided criterion and examples of models satisfying polymer convexity.
 
 [Contribution guide](CONTRIBUTING.md) · [Lean overview](Lean/README.md) · [Reuse guide](docs/reuse.md) · [Agent instructions](AGENTS.md)
 

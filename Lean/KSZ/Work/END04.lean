@@ -1,8 +1,9 @@
 import KSZ.Work.END03
 import KSZ.Work.FIN04
+import KSZ.Work.LAT16
 
 /-!
-# Theorem 1.1 relative to the four source results
+# Theorem 1.1 relative to three directed landscape results
 
 Import `KSZ.Work.END04` and use `KSZ.Work.END04.theorem_1_1`.
 The model hypotheses are `Boundary`, `Boundary.PC` and `Environment`.
@@ -42,7 +43,7 @@ private theorem joint_of_kernel {b : Boundary} {r : Rule} {c : Scales}
 /-- Theorem 1.1. The base law and each fixed interior opposite tilt
 converge to the same directed landscape. Each assertion includes the
 simultaneous finite-source conclusion at that normalization. -/
-theorem theorem_1_1 (src : IN01.Source) {S : IN02.SheetLaw} (dov : IN02.Source S)
+theorem theorem_1_1 {S : IN02.SheetLaw} (dov : IN02.Source S)
     (dv : IN03.Source (REF01.DL dov)) (dz : IN04.Source (REF01.DL dov))
     {b : Boundary} {r : Rule} (pc : b.PC r) (e : Environment) :
     (0 < Paper.curvature b 0 ∧ Paper.Matches b 0 (b.pcScales pc) ∧
@@ -51,6 +52,7 @@ theorem theorem_1_1 (src : IN01.Source) {S : IN02.SheetLaw} (dov : IN02.Source S
       let c := (b.tilt hs).pcScales (pc.tilt hs)
       0 < Paper.curvature b s ∧ Paper.Matches b s c ∧
         Joint (b.tilt hs) r c e (REF01.DL dov) := by
+  have src : IN01.Source := LAT16.rains_ejs
   obtain ⟨hp,hm⟩ := Paper.base_constants pc
   refine ⟨⟨hp,hm,joint_of_kernel pc (END02.convergence src dov dv dz pc e)⟩,?_⟩
   intro s hs

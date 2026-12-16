@@ -1,5 +1,7 @@
 # Theorem 1.1 under four external results
 
+This record covers the original four-input revision. See the [three-input review](three-sources.md) for the proof that discharges KSZ Proposition 3.2.
+
 **END-99 review.** [The integrated proof](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/commit/73ae566047a3f64a6a56260f091f4de9e61ee9f8) establishes Theorem 1.1 under the four source results. [The paper revision](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/commit/8b70f1fe75d69968f330c591d6d24ac9d8c4ff1a) preserves all 299 Lean files and all 20 formal statement blocks. The independent checks covered the actual theorem arguments and the joint conclusions. This is a private mathematical review. Publication requires separate maintainer approval.
 
 [Theorem 1.1](../ksz.tex#L222-L237) · [Finite-source proof](../ksz.tex#L1475-L1483) · [Lean theorem](../Lean/KSZ/Work/END04.lean) · [Assumptions](assumptions.md) · [Build instructions](verification.md)

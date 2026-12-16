@@ -1,6 +1,6 @@
 # What Theorem 1.1 assumes
 
-Compare [the statement](../ksz.tex#L222-L237) and [finite-source argument](../ksz.tex#L1475-L1483) with [`KSZ.Work.END04.theorem_1_1`](../Lean/KSZ/Work/END04.lean). Its parameters separate the growth model from the results used from four papers. The [review](release-review.md) records the checked revision and the correspondence with each source. The [original goal](../Lean/GOAL.md) describes the broader set of results permitted during development.
+Compare [the statement](../ksz.tex#L222-L237) and [finite-source argument](../ksz.tex#L1475-L1483) with [`KSZ.Work.END04.theorem_1_1`](../Lean/KSZ/Work/END04.lean). Its parameters separate the growth model from the results used from three directed landscape papers. The [review](three-sources.md) records the checked revision and the correspondence with each source. The [formalization goal](../Lean/GOAL.md) distinguishes the current three inputs from the original development plan.
 
 ## Model and conclusion
 
@@ -8,13 +8,15 @@ Compare [the statement](../ksz.tex#L222-L237) and [finite-source argument](../ks
 * At the base law and separately at every fixed interior opposite tilt, the conclusion includes positive curvature, the normalization and `Joint`. [END-03](../Lean/KSZ/Work/END03.lean) keeps the update and recomputes the constants at that tilt.
 * `Joint` includes kernel convergence in law on compact sets of strictly ordered pairs. It also gives an admissible extension rate and the simultaneous finite-source conclusion at every such rate. [FIN-01](../Lean/KSZ/Work/FIN01.lean) specifies convergence of the deterministic initial data. [FIN-04](../Lean/KSZ/Work/FIN04.lean) identifies the limit of each profile as a maximum involving the same landscape as the kernel. Each member of the finite family has finitely many labels, at least one, on a common starting layer of its own.
 
-## Four external results
+## KSZ Proposition 3.2 is proved locally
 
-### KSZ
-
-[IN01.Source](../Lean/KSZ/Work/IN01.lean) uses only the **mixed boundary transform** in [Kołodziejek–Sorensen–Zeng, Proposition 3.2](https://arxiv.org/pdf/2612.24334v1#page=19). The exponent is $-(a+b)H$. The moment conditions include $a,-b$ for the first law and $b,-a$ for the second. Dimensions may be zero. The input is stated for the supported lower quantile. The transfer to the specified version and the estimates needed here are proved locally.
+[LAT16.rains_ejs](../Lean/KSZ/Work/LAT16.lean) proves [IN01.Source](../Lean/KSZ/Work/IN01.lean), the **mixed boundary transform** in [Kołodziejek–Sorensen–Zeng, Proposition 3.2](https://arxiv.org/pdf/2612.24334v1#page=19). The exponent is $-(a+b)H$. The moment conditions include $a,-b$ for the first law and $b,-a$ for the second. Dimensions may be zero. The identity is stated for the supported lower quantile. The transfer to the specified version and the estimates needed here are proved locally.
 
 The [posted version](https://arxiv.org/abs/2612.24334v1) matches the [v6 source](https://github.com/kolodziejek/lattice-growth-lean/blob/2c1e4ccb9109887d45d4531d14856012c2d60193/manuscript/v6-arxiv1/manuscript.tex). Earlier references to Propositions 2.8–2.9 and Corollary 2.10 correspond to Propositions 2.10–2.11 and Corollary 2.12. Proposition 3.2 retains its number. See the [upstream Lean project](https://github.com/kolodziejek/lattice-growth-lean/tree/2c1e4ccb9109887d45d4531d14856012c2d60193) for related proofs.
+
+The [proof note](proof-routes/LAT-16.md) describes the adaptation. Earlier reductions still take `IN01.Source` as an argument. The public theorem supplies this proof for the base law and every fixed interior tilt.
+
+## Three external results
 
 ### Reference landscape
 
@@ -40,7 +42,7 @@ The comparison draws on Bou-Rabee–Yang–Zhang. Only the reference uses revers
 
 ## Deferred work
 
-The four-paper boundary lets us defer foundational constructions of the Airy sheet and directed landscape, a proof of the rotated exponential scaling limit, and the general KPZ fixed-point uniqueness theorem. Any later effort to remove one of these inputs can target the corresponding IN interface independently.
+The three remaining inputs let us defer foundational constructions of the Airy sheet and directed landscape, a proof of the rotated exponential scaling limit, and the general KPZ fixed-point uniqueness theorem. Any later effort to remove one of these inputs can target the corresponding IN interface independently.
 
 Three other parts of the standalone manuscript have separate goals. They are outside the current dependency graph.
 

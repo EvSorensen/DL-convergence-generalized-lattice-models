@@ -12,7 +12,7 @@ Read [Lean/GOAL.md](Lean/GOAL.md), [the assumptions](docs/assumptions.md), the r
 
 - One package, branch and working directory per worker. Write in its assigned `Lean/KSZ/Work/` file. Import the narrowest existing modules and merged prerequisites directly. Keep helper names private or scoped. Avoid shared root imports, unrelated formatting and edits to other workers' files.
 - Agree on the exact signature with consumers before a shared change. Report a mismatch with the source, counterexample or missing hypothesis. Do not silently weaken a target or add an input.
-- Use only the four permitted external inputs as visible typed parameters. No `sorry`, `admit`, local axioms, unreviewed oracle dependencies or circular assumptions. Check inherited assumptions in structures and typeclasses.
+- Use only the three permitted directed landscape inputs as visible typed parameters. No `sorry`, `admit`, local axioms, unreviewed oracle dependencies or circular assumptions. Check inherited assumptions in structures and typeclasses.
 - Leave the manuscript, historical artifacts, pins and plan alone during proof work. Separate interface or dependency changes for review. Avoid `lake update`.
 
 ## When the proof differs from the manuscript

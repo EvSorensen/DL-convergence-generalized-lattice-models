@@ -1,6 +1,6 @@
 # KSZ convergence in Lean
 
-**Start with [Theorem 1.1](KSZ/Work/END04.lean).** Import `KSZ.Work.END04` and inspect `KSZ.Work.END04.theorem_1_1` and `KSZ.Work.END04.Joint`. The [assumption guide](../docs/assumptions.md) describes the four input papers and the model. Follow the [full build instructions](../docs/verification.md) for all modules and the [review](../docs/release-review.md) for the assembled proof.
+**Start with [Theorem 1.1](KSZ/Work/END04.lean).** Import `KSZ.Work.END04` and inspect `KSZ.Work.END04.theorem_1_1` and `KSZ.Work.END04.Joint`. The [assumption guide](../docs/assumptions.md) describes the three directed landscape inputs and the model. Follow the [full build instructions](../docs/verification.md) for all modules and the [review](../docs/three-sources.md) for the assembled proof.
 
 The rest of this guide describes earlier reductions used by the proof. Their intermediate hypotheses are visible in [Conclusion](KSZ/Conclusion.lean) and [ExternalLandscape](KSZ/ExternalLandscape.lean). [END-02](KSZ/Work/END02.lean) supplies the bounds and the comparison for subsequential limits. [END-03](KSZ/Work/END03.lean) handles every fixed interior tilt. [FIN-04](KSZ/Work/FIN04.lean) gives joint convergence of the kernel and a fixed finite family of profiles.
 
@@ -170,4 +170,4 @@ The files in [KSZ](KSZ) are organized by argument.
 | Transition, Wedges | Continuity of each observable expectation by a pathwise stability bound and dominated convergence, and locally uniform finite-wedge approximation. |
 | Limit, Characterization, Conclusion | Laws on continuous kernels, profiled tests, order and shift rules, recovery of each finite-wedge law jointly at all rational targets, and convergence of the full sequence from tightness and uniqueness. |
 
-The auxiliary results do not cover the entire paper. The bounded obstruction, the three nonlinear families and the final joint weak convergence of finite-source outputs do not have end-to-end Lean proofs in this project.
+The earlier reduction stopped short of joint convergence for finite-source outputs. [FIN-04](KSZ/Work/FIN04.lean) now proves that step. The bounded counterexample in Section 2 and the convergence results for the three nonlinear families in Section 7 still await complete Lean verification.

@@ -116,9 +116,10 @@
     ],
     "needs": [
       "END-03",
-      "FIN-04"
+      "FIN-04",
+      "LAT-16"
     ],
-    "deliver": "Give one public theorem (or documented equivalent family) for the kernel, fixed tilt and finite-source clauses, with the four external sources explicitly delimited.",
+    "deliver": "Prove the kernel, fixed tilt and finite-source clauses with LAT-16 supplying Proposition 3.2. Expose only the three directed landscape sources as external mathematical inputs.",
     "check": "Cross-read the original statement, including simultaneous finite families, product topology and deterministic scaling. List every residual input with source and specialization."
   },
   {
@@ -133,7 +134,7 @@
     "needs": [
       "END-04"
     ],
-    "deliver": "Independently compare the elaborated public statement and assumptions with the manuscript and four papers. Record the clean pinned build, live axiom audit, source hashes and archive reproduction in a release review.",
+    "deliver": "Independently compare the elaborated public statement and assumptions with the manuscript and three directed landscape papers. Record the clean pinned build, live axiom audit, source hashes and archive reproduction in a release review.",
     "check": "Verify there are no internal probability estimates as parameters. Review all imports including files outside the historical report. Publish a new archive only after separate maintainer approval."
   }
 ]

@@ -1,0 +1,7 @@
+{
+  "module": "KSZ.Work.LAT16",
+  "exports": [
+    "KSZ.Work.LAT16.rains_ejs"
+  ],
+  "review": "The theorem proves IN01.Source. The normalized densities on both axes telescope to the outgoing edge density times the specified exponential. LAT01.route_law gives its integral at all four finite moment arguments, including zero-length sides. See docs/proof-routes/LAT-16.md."
+}

@@ -1,6 +1,6 @@
 # Proof audit for the KSZ paper
 
-> **Historical audit.** This review covers an earlier draft. Its source links point to that revision. See the [current paper](../output/pdf/ksz.pdf) and [current statement review](../docs/release-review.md) for the integrated proof.
+> **Historical audit.** This review covers an earlier draft. Its source links point to that revision. See the [current paper](../output/pdf/ksz.pdf) and [current statement review](../docs/three-sources.md) for the integrated proof.
 
 The standalone paper is **The directed landscape for conditional-quantile growth**. This is an internal mathematical review and rewrite. The paper presents proofs under the stated hypotheses. It has not undergone independent peer review. The accompanying Lean project proves a conditional convergence theorem and individual lemmas. It does not yet certify the entire paper.
 

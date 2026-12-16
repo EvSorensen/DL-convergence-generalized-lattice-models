@@ -4,9 +4,9 @@
 
 Questions and partial arguments are welcome in [the discussion](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/discussions/142). A useful starting point is a page or equation and the step you would like to understand. For a specific mismatch, [open an issue](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/issues/new?template=mismatch.md) and include the revision you read. You can contribute without writing Lean.
 
-- **Check a proof.** Point out a missing hypothesis or a simplification. For a result from one of the [four input papers](docs/assumptions.md), compare the original statement with the Lean parameters, including normalization and quantifiers.
+- **Check a proof.** Point out a missing hypothesis or a simplification. For a result from one of the [three directed landscape papers](docs/assumptions.md), compare the original statement with the Lean parameters, including normalization and quantifiers.
 - **Test the scope.** Suggest a model satisfying polymer convexity or a way to extend the one-sided identification argument. Say which hypotheses the example meets and which are open.
-- **Extend the formalization.** Describe the proposed Lean statement and its mathematical inputs. The [statement review](docs/release-review.md) records what Theorem 1.1 already covers.
+- **Extend the formalization.** Describe the proposed Lean statement and its mathematical inputs. The [statement review](docs/three-sources.md) records what Theorem 1.1 already covers.
 
 ## Work on a proof package
 
