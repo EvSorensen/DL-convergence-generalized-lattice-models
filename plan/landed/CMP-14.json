@@ -1,0 +1,33 @@
+{
+  "module": "KSZ.Work.CMP14",
+  "exports": [
+    "KSZ.Work.CMP14.evolve",
+    "KSZ.Work.CMP14.normalized_lip",
+    "KSZ.Work.CMP14.physical_tail",
+    "KSZ.Work.CMP14.ray_bound",
+    "KSZ.Work.CMP14.brownian_tail",
+    "KSZ.Work.CMP14.dev",
+    "KSZ.Work.CMP14.dev_meas",
+    "KSZ.Work.CMP14.initial_bound",
+    "KSZ.Work.CMP14.orbit_bound",
+    "KSZ.Work.CMP14.GoodAt",
+    "KSZ.Work.CMP14.window_bad",
+    "KSZ.Work.CMP14.exterior",
+    "KSZ.Work.CMP14.GoodAt.holds",
+    "KSZ.Work.CMP14.GoodAt.envelope",
+    "KSZ.Work.CMP14.envelope_bound",
+    "KSZ.Work.CMP14.tail_small",
+    "KSZ.Work.CMP14.clock_le",
+    "KSZ.Work.CMP14.eventually_cut",
+    "KSZ.Work.CMP14.Lines",
+    "KSZ.Work.CMP14.lines",
+    "KSZ.Work.CMP14.Lines.orbit",
+    "KSZ.Work.CMP14.Lines.trial",
+    "KSZ.Work.CMP14.window_lines",
+    "KSZ.Work.CMP14.Exterior",
+    "KSZ.Work.CMP14.Exterior.regularity",
+    "KSZ.Work.CMP14.exterior_of_lines",
+    "KSZ.Work.CMP14.comparison"
+  ],
+  "review": "Checked §6.5 for the rational subdivision. Both exterior ray sums are uniform near zero duration. The reference and negated candidate terms use their respective orientations and clocks, with the initial law at zero. Each trial has ten tail estimates of order m^(−180) and an envelope with second moment at most m^80 including 2/δ. These are the bounds consumed by CMP17."
+}
