@@ -1,0 +1,18 @@
+{
+  "module": "KSZ.Work.CMP02",
+  "exports": [
+    "KSZ.Work.CMP02.X",
+    "KSZ.Work.CMP02.Good",
+    "KSZ.Work.CMP02.translated",
+    "KSZ.Work.CMP02.penalty",
+    "KSZ.Work.CMP02.Super",
+    "KSZ.Work.CMP02.exterior_at",
+    "KSZ.Work.CMP02.CompactSharp",
+    "KSZ.Work.CMP02.index",
+    "KSZ.Work.CMP02.index_eq",
+    "KSZ.Work.CMP02.index_tendsto",
+    "KSZ.Work.CMP02.Exterior",
+    "KSZ.Work.CMP02.exterior"
+  ],
+  "review": "Checked §5.1. exterior gives the simultaneous R²/20 deficit with a per-center failure budget and H = floor(Nh) layers. The padded slab is used for marginal estimates. CompactSharp is an intermediate premise. END02.compactSharp supplies it from the LAT-80 export compact_sharp_origin at the PC scales, with no additional source input."
+}
