@@ -1,6 +1,6 @@
 # LAT-03 · Reflected slope monotonicity at ties and finite-rectangle exit translation
 
-[Manuscript §3.4, Lemma `lem:exit`](../../ksz.tex#L597-L651) · [Lean proof](../../Lean/KSZ/Work/LAT03.lean)
+[Manuscript §3.4, Lemma `lem:exit`](../../ksz.tex#L843-L897) · [Lean proof](../../Lean/KSZ/Work/LAT03.lean)
 
 `KSZ.Work.LAT03` proves all three claims of Lemma `lem:exit` (`eq:hit`, `eq:axis`, `eq:landing`) uniformly for tilts `s` in any compact interval `[lo, hi]` inside the open opposite-tilt domain `{t | b.TiltDomain t}`, taking only `b.PC r` and `IN01.Source`.
 
@@ -8,7 +8,7 @@
 
 ### Manuscript argument
 
-For the left tail of the whole-layer landing `I_*` in [`eq:landing`](../../ksz.tex#L643-L651), the paper invokes coordinate exchange directly ("Exchanging the coordinates proves the left tail").
+For the left tail of the whole-layer landing `I_*` in [`eq:landing`](../../ksz.tex#L889-L897), the paper invokes coordinate exchange directly ("Exchanging the coordinates proves the left tail").
 
 ### Lean argument
 
@@ -23,7 +23,7 @@ Since larger south probabilities increase horizontal exit probabilities (`LAT02.
 
 ## Finite-rectangle staircase translation
 
-For [`eq:axis`](../../ksz.tex#L634-L641), the paper translates the quadrant apex to `(b, 0)` using stationarity of the staircase construction. Lean proves the exact annealed translation identity [`horizontal_exit_shift_eq`](../../Lean/KSZ/Work/LAT03.lean) directly on `IN01.law b s (-s) (k + m) n` without introducing an ambient infinite environment: the deterministic left-block staircase `u(a) = n` for `a < k` and `0` for `a ≥ k` (`LAT01.staircase_route` + `LAT01.route_law`) maps `IN01.Input (k + m) n` measure-preservingly to the shifted quadrant `IN01.Input m n`, while pathwise `drawPath_exit_fst_sub` gives `(drawPath q (k + m) n u).exit.1 - k = (drawPath (shiftTransitionField q k 0) m n u).exit.1`.
+For [`eq:axis`](../../ksz.tex#L880-L887), the paper translates the quadrant apex to `(b, 0)` using stationarity of the staircase construction. Lean proves the exact annealed translation identity [`horizontal_exit_shift_eq`](../../Lean/KSZ/Work/LAT03.lean) directly on `IN01.law b s (-s) (k + m) n` without introducing an ambient infinite environment: the deterministic left-block staircase `u(a) = n` for `a < k` and `0` for `a ≥ k` (`LAT01.staircase_route` + `LAT01.route_law`) maps `IN01.Input (k + m) n` measure-preservingly to the shifted quadrant `IN01.Input m n`, while pathwise `drawPath_exit_fst_sub` gives `(drawPath q (k + m) n u).exit.1 - k = (drawPath (shiftTransitionField q k 0) m n u).exit.1`.
 
 ## Consequences
 

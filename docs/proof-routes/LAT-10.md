@@ -1,6 +1,6 @@
 # Proof route note: LAT-10
 
-1. **Result and status.** Covers §4.2 (`ksz.tex:818-872`), the simultaneous lower half of equation `(box)` in Lemma `lem:boxes`. Implemented and verified in `Lean/KSZ/Work/LAT10.lean` (`KSZ.Work.LAT10.box_lower` and its tilt-zero specialization `KSZ.Work.LAT10.box_lower_around_zero`), together with reusable box geometry and superadditivity lemmas (`Feasible`, `movingPos`, `InBox`, `centeredHeight`, `centeredHeight_super`, `centeredHeight_zero_eq_grid_mul`, `exists_tiltWindow_with_K₀`, `boxFinset`).
+1. **Result and status.** Covers §4.2 (`ksz.tex:1064-1118`), the simultaneous lower half of equation `(box)` in Lemma `lem:boxes`. Implemented and verified in `Lean/KSZ/Work/LAT10.lean` (`KSZ.Work.LAT10.box_lower` and its tilt-zero specialization `KSZ.Work.LAT10.box_lower_around_zero`), together with reusable box geometry and superadditivity lemmas (`Feasible`, `movingPos`, `InBox`, `centeredHeight`, `centeredHeight_super`, `centeredHeight_zero_eq_grid_mul`, `exists_tiltWindow_with_K₀`, `boxFinset`).
 
 2. **Manuscript argument.** For large $m$, the manuscript sets $b_j = 2^{-j} c_0 m / 32$ down to a fixed cutoff $b_*$, rounds layers to spacing $\lfloor b_j \rfloor$ in $[k + 2 b_j, k + 3 b_j]$ (and symmetrically backwards for ends), rounds moving space $w$ to multiples of $b_j^{2/3}$, counts $O(2^{5j/3})$ approximants and $O(2^{4j})$ links per generation, and applies the single-pair bound with linear thresholds $C_1(a + j + 1) b_j^{1/3}$.
 

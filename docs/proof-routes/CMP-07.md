@@ -1,6 +1,6 @@
 # CMP-07 · One bound for the change and all remote maximizers
 
-[§6.2, `eq:change` and `eq:far`](../../ksz.tex#L1334-L1357) · [§4.3, fixed cuts](../../ksz.tex#L902-L913) · [Lean proof](../../Lean/KSZ/Work/CMP07.lean)
+[§6.2, `eq:change` and `eq:far`](../../ksz.tex#L1580-L1603) · [§4.3, fixed cuts](../../ksz.tex#L1148-L1159) · [Lean proof](../../Lean/KSZ/Work/CMP07.lean)
 
 `KSZ.Work.CMP07.Bound.estimates` gives both inequalities for a unit interval, including ties between maximizers. The constants are uniform in the positive duration, spatial orientation, interval location and deterministic drift with Lipschitz bound $K$. The reference case follows from `REF02.normalized_boxes`. For a convergent subsequence of lattice laws, the remaining input is `GridBoxes`, the fixed-cut part of LAT-80.
 

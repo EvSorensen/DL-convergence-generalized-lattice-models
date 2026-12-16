@@ -1,37 +1,42 @@
-# What remains conditional
+# What Theorem 1.1 assumes
 
-The target is [Theorem 1.1](../ksz.tex#L171-L185) relative to the four sources in [Lean/GOAL.md](../Lean/GOAL.md). The [written audit](../audit.md) covers more of the manuscript and reflects an earlier state of the proofs. For planning, use the goal and the current theorem types.
+Compare [the statement](../ksz.tex#L222-L237) and [finite-source argument](../ksz.tex#L1475-L1483) with [`KSZ.Work.END04.theorem_1_1`](../Lean/KSZ/Work/END04.lean). Its parameters separate the growth model from the results used from four papers. The [review](release-review.md) records the checked revision and the correspondence with each source. The [original goal](../Lean/GOAL.md) describes the broader set of results permitted during development.
 
-A source result can remain a **named theorem parameter** with its hypotheses visible. Each application in this project needs a proof that the parameter applies to the actual model, coordinates, law and range. Replace parameters by checked proofs where a suitable result is available. Review every field of a bundled hypothesis.
+## Model and conclusion
 
-## External inputs for the first release
+* `Boundary`, `Rule`, `b.PC r` and `Environment` specify the two nondegenerate boundary laws, the exponential moments, the conditional-quantile update with polymer convexity and the independent uniform marks. [IN-05](../Lean/KSZ/Work/IN05.lean) gives the conversion from quantiles, checks the edge convention and matches centering and scale.
+* At the base law and separately at every fixed interior opposite tilt, the conclusion includes positive curvature, the normalization and `Joint`. [END-03](../Lean/KSZ/Work/END03.lean) keeps the update and recomputes the constants at that tilt.
+* `Joint` includes kernel convergence in law on compact sets of strictly ordered pairs. It also gives an admissible extension rate and the simultaneous finite-source conclusion at every such rate. [FIN-01](../Lean/KSZ/Work/FIN01.lean) specifies convergence of the deterministic initial data. [FIN-04](../Lean/KSZ/Work/FIN04.lean) identifies the limit of each profile as a maximum involving the same landscape as the kernel. Each member of the finite family has finitely many labels, at least one, on a common starting layer of its own.
 
-| Input | Leave conditional for now | Prove here |
-| --- | --- | --- |
-| [IN-01 · Original KSZ](#ksz) | Stationarity, mixed transform, supporting representations and the cited fluctuation bounds in their original ranges | Match rules, boundary conventions and tilt ranges. Derive higher moments, simultaneous box bounds, `VertexSharp` and the midpoint modulus. |
-| [IN-02 · Dauvergne–Ortmann–Virág](https://arxiv.org/pdf/1812.00309) | Definition 10.1, Lemma 10.2, Corollary 10.7 and Theorem 10.9 for the reference landscape, including its composition, independent increments, symmetries and parabolic control | Realize a single reference law on the KSZ domain. Restrict to the required cuts, move both spatial coordinates and obtain uniform translated box bounds. |
-| [IN-03 · Dauvergne–Virág](https://arxiv.org/pdf/2104.08210v4) | Corollary 16.1, rotated exponential last-passage convergence | Verify the symmetric exponential model, grid and endpoint convention. Pass from graph convergence to the required kernel law, then derive balance and local copies. |
-| [IN-04 · Dauvergne–Zhang](https://arxiv.org/pdf/2412.13032v3) | Theorem 1.3 and (6), the uniqueness result and transition formula in the cited setting | Translate finite rational seeds and continuous outputs into the required state space. Check all hypotheses and recover one joint field law. |
+## Four external results
 
 ### KSZ
 
-Compare the [first manuscript, v6](https://github.com/kolodziejek/lattice-growth-lean/blob/2c1e4ccb9109887d45d4531d14856012c2d60193/manuscript/v6-arxiv1/manuscript.tex) and its [Lean development](https://github.com/kolodziejek/lattice-growth-lean/tree/2c1e4ccb9109887d45d4531d14856012c2d60193) with the edition cited by the standalone paper. The original source link in the goal pointed outside this repository. IN-01 should match by statement and record any renumbering before freezing the interface.
+[IN01.Source](../Lean/KSZ/Work/IN01.lean) uses only the **mixed boundary transform** in [Kołodziejek–Sorensen–Zeng, Proposition 3.2](https://arxiv.org/pdf/2612.24334v1#page=19). The exponent is $-(a+b)H$. The moment conditions include $a,-b$ for the first law and $b,-a$ for the second. Dimensions may be zero. The input is stated for the supported lower quantile. The transfer to the specified version and the estimates needed here are proved locally.
 
-The goal points to §§2–7 and 9–11, especially Propositions 2.8–2.9, 3.2, 5.5–5.6, 6.3 and 7.2, Lemma 9.2, Theorems 9.1 and 10.1 and the applicable §11 results. A mean-square bound for a single fixed endpoint in Theorem 11.5 cannot supply the simultaneous two-endpoint bound of Lemma 4.3.
+The [posted version](https://arxiv.org/abs/2612.24334v1) matches the [v6 source](https://github.com/kolodziejek/lattice-growth-lean/blob/2c1e4ccb9109887d45d4531d14856012c2d60193/manuscript/v6-arxiv1/manuscript.tex). Earlier references to Propositions 2.8–2.9 and Corollary 2.10 correspond to Propositions 2.10–2.11 and Corollary 2.12. Proposition 3.2 retains its number. See the [upstream Lean project](https://github.com/kolodziejek/lattice-growth-lean/tree/2c1e4ccb9109887d45d4531d14856012c2d60193) for related proofs.
 
-## How to read the current proof
+### Reference landscape
 
-Start with [`KSZ.Model.kszConvergence_of_landscape`](../Lean/KSZ/ExternalLandscape.lean#L51). It exposes the remaining proof obligations in one place.
+[IN02.Source S](../Lean/KSZ/Work/IN02.lean) uses [Dauvergne–Ortmann–Virág, Definition 10.1 and Lemma 10.2](https://arxiv.org/pdf/1812.00309v7#page=53), [Corollary 10.7 and Theorem 10.9](https://arxiv.org/pdf/1812.00309v7#page=59). For the directed landscape take $S$ to be the unit Airy sheet law. The parameter provides existence and uniqueness of the law for that sheet, symmetries and a parabolic bound. Composition and independent increments are part of the definition. [REF-01](../Lean/KSZ/Work/REF01.lean) converts the coordinates. Both remaining inputs refer to this same law, `REF01.DL dov`.
 
-| Current interface | Existing work to reuse | Remaining work |
-| --- | --- | --- |
-| `b.PC r` and the model | [Scales](../Lean/KSZ/Scales.lean), [Model](../Lean/KSZ/Model.lean) and [Tilts](../Lean/KSZ/Tilts.lean) | [IN-05](work-packages.md#in-05) compares the paper's assumptions, supported version, edge moments, interpolation and indexing to the actual Lean model. |
-| `Midpoints` and `VertexSharp` | [Tightness](../Lean/KSZ/Tightness.lean) and [VertexSharp](../Lean/KSZ/VertexSharp.lean) use quantitative hypotheses | [LAT-80](work-packages.md#lat-80) supplies two-endpoint control. [LAT-90](work-packages.md#lat-90) and [LAT-91](work-packages.md#lat-91) discharge the two hypotheses. Keep the lattice limit before the depth limit. |
-| `LandscapeInputs DL` | [SymmetricLimit](../Lean/KSZ/SymmetricLimit.lean) already derives the adjoint from a symmetric limit and a square tail. [ReferencePin](../Lean/KSZ/ReferencePin.lean) recovers pinned balance. | [REF](work-packages.md#reference) must instantiate all six fields for the same law, including `rotated` and `characterization`. Prove the exponential limit independently of the final identification. |
-| `BarrierInputs μ DL` for every subsequential limit | The [comparison reductions](../Lean/README.md) already propagate estimates to identification. | [CMP](work-packages.md#comparison) constructs coupled copies, the moving-drift limit, the absolute mean, finite observations and regularity estimates. Keep the two transposes separate. Only the reference uses the adjoint. |
-| Kernel, tilt and finite-source clauses | [Conclusion](../Lean/KSZ/Conclusion.lean) contains the conditional kernel and tilt theorems. [FiniteSources](../Lean/KSZ/FiniteSources.lean) supplies the deterministic sandwich and height error. | [FIN and END](work-packages.md#assembly) pass to a common limit with the kernel and any fixed finite family, recompute scales at each fixed tilt, and audit the assembled statement. |
+### Rotated exponential convergence
 
-Credit Bou-Rabee–Yang–Zhang for the comparison strategy. Their identification theorem, the reference coupling, candidate reversibility and the internal estimates above are all outside the permitted external inputs. The [reuse guide](reuse.md) distinguishes checked upstream lemmas from possible sources of proof ideas.
+[IN03.Source](../Lean/KSZ/Work/IN03.lean) uses [Dauvergne–Virág, Corollary 16.1](https://arxiv.org/pdf/2104.08210v4#page=122) in the graph topology. It states that closed graph events are measurable in the completed probability spaces (`NullMeasurableSet`) and supplies the closed-set Portmanteau bound. [REF-03](../Lean/KSZ/Work/REF03.lean), [REF-04](../Lean/KSZ/Work/REF04.lean) and [REF-05](../Lean/KSZ/Work/REF05.lean) handle the exponential model, grid, endpoint convention and compact-open convergence away from zero duration. Balance and local copies for the reference are derived in this project.
+
+### Characterization
+
+[IN04.Source](../Lean/KSZ/Work/IN04.lean) uses [Dauvergne–Zhang, Theorem 1.3 and (6)–(7)](https://arxiv.org/pdf/2412.13032v3#page=5) for rational times and finite rational seeds, with the identity at zero duration and a simultaneous realization. [REF-10](../Lean/KSZ/Work/REF10.lean) and [REF-11](../Lean/KSZ/Work/REF11.lean) match the operator space and recover the whole continuous field law from rational observations.
+
+## Where the intermediate hypotheses are proved
+
+| Hypothesis in earlier reductions | Proof used here |
+| --- | --- |
+| Two-endpoint estimates and tightness | [LAT-80](../Lean/KSZ/Work/LAT80.lean), [LAT-90](../Lean/KSZ/Work/LAT90.lean) and [LAT-91](../Lean/KSZ/Work/LAT91.lean) give the box bounds, `VertexSharp` and `Midpoints`. |
+| Copies and forward Brownian equilibrium | [CMP-03](../Lean/KSZ/Work/CMP03.lean) and [CMP-06](../Lean/KSZ/Work/CMP06.lean) give local copies and evolution including the absolute mean. |
+| `BarrierInputs` for every subsequential limit in this proof | [CMP-90](../Lean/KSZ/Work/CMP90.lean) uses the lattice bounds and subsequence convergence. [END-02](../Lean/KSZ/Work/END02.lean) supplies these hypotheses and assembles kernel convergence. |
+
+The comparison draws on Bou-Rabee–Yang–Zhang. Only the reference uses reversal. The proof assumes neither the identification theorem of Bou-Rabee–Yang–Zhang nor candidate reversibility. For a general kernel satisfying (T1)–(T4), the earlier [identification reduction](../Lean/KSZ/Conclusion.lean) still requires comparison estimates. This distinction explains the scope of the result.
 
 ## Deferred work
 

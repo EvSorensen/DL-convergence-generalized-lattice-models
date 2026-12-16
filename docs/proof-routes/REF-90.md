@@ -1,6 +1,6 @@
 # REF-90 · Keep the change of height until after the weak limit
 
-[Manuscript §6.1, `lem:reference` and `eq:adjoint`](../../ksz.tex#L1271-L1329) · [Lean proof](../../Lean/KSZ/Work/REF90.lean#L28-L107) · [Claim #54](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/issues/54)
+[Manuscript §6.1, `lem:reference` and `eq:adjoint`](../../ksz.tex#L1517-L1575) · [Lean proof](../../Lean/KSZ/Work/REF90.lean#L28-L107) · [Claim #54](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/issues/54)
 
 For the single reference law `REF01.DL dov`, `KSZ.Work.REF90.adjoint` and `balance` give the free and pinned pair identities at **every positive rational duration**. The inputs are the DOV witness and the DV graph limit for this same law. The [comparison](../../Lean/KSZ/HybridBridge.lean#L20-L39) uses a rational total time and steps of length $t/m^{36}$, $m\ge1$. This package does not assert the adjoint at an arbitrary irrational time.
 

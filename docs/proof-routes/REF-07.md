@@ -1,6 +1,6 @@
 # REF-07 · Reversing the field and transposing a section
 
-[Manuscript §6.1, `lem:reference`](../../ksz.tex#L1271-L1298) · [Lean proof](../../Lean/KSZ/Work/REF07.lean) · [Forward equilibrium](REF-06.md)
+[Manuscript §6.1, `lem:reference`](../../ksz.tex#L1517-L1544) · [Lean proof](../../Lean/KSZ/Work/REF07.lean) · [Forward equilibrium](REF-06.md)
 
 `KSZ.Work.REF07.reversal` proves equality in law of the whole kernel under $(s,x;t,y)\mapsto(-t,-y;-s,-x)$. The theorem `reference` also gives the transposed version of (T3) for every positive duration and every real drift. The manuscript needs only the zero-drift increments. The theorem `transpose` exports that comparison interface.
 

@@ -1,6 +1,6 @@
 # CMP-09 · Two radii on the same input
 
-[Two slopes, §6.2](../../ksz.tex#L1381-L1393) · [Lean proof](../../Lean/KSZ/Work/CMP09.lean) · [One-site identification in CMP-08](CMP-08.md)
+[Two slopes, §6.2](../../ksz.tex#L1627-L1639) · [Lean proof](../../Lean/KSZ/Work/CMP09.lean) · [One-site identification in CMP-08](CMP-08.md)
 
 The manuscript couples two section copies through conditional laws to compare $J_R$ and $J_T$. At one center, both slope laws can instead be realized directly on the original kernel and Brownian input. `coupling_spec` verifies this for all $1\le R\le T$. `doubling` supplies the exact dyadic sequence and constants used by the finite-family construction.
 

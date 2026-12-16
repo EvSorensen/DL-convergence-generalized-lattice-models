@@ -1,6 +1,6 @@
 # REF-05 · From DV graphs directly to exponential kernel convergence
 
-[Manuscript §6.1, proof of `lem:reference`](../../ksz.tex#L1284-L1297) · [Lean proof](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/blob/d55b96b663a16b7a4b852e6cba41c64975e66bba/Lean/KSZ/Work/REF05.lean#L317-L347) · [Proof PR #47](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/pull/47)
+[Manuscript §6.1, proof of `lem:reference`](../../ksz.tex#L1530-L1543) · [Lean proof](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/blob/d55b96b663a16b7a4b852e6cba41c64975e66bba/Lean/KSZ/Work/REF05.lean#L317-L347) · [Proof PR #47](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/pull/47)
 
 Lean checks weak convergence of the entire sequence of interpolated exponential kernels in the compact-open topology on $s<t$. The theorem `KSZ.Work.REF05.convergence` takes the graph limit `IN03.Source DL` from [Dauvergne–Virág, Corollary 16.1](https://arxiv.org/pdf/2104.08210v4#page=123). The proof of that external result remains outside this formalization.
 

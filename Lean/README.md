@@ -1,8 +1,12 @@
 # KSZ convergence in Lean
 
-**The result is conditional.** [Conclusion.lean](KSZ/Conclusion.lean) proves `KSZ.Model.kszConvergence` for the actual rescaled conditional-quantile lattice recursion. The conclusion is weak convergence of probability measures on continuous kernels, with uniform convergence on compact subsets of the open four-dimensional domain of time-ordered pairs. `KSZ.Model.kszConvergence_tilt` covers each interior exponential tilt with its own centering and scaling. The law `DL` is supplied to the theorem. This project does not yet verify Theorem 1.1 of the paper from (PC) and the moment conditions alone.
+**Start with [Theorem 1.1](KSZ/Work/END04.lean).** Import `KSZ.Work.END04` and inspect `KSZ.Work.END04.theorem_1_1` and `KSZ.Work.END04.Joint`. The [assumption guide](../docs/assumptions.md) describes the four input papers and the model. Follow the [full build instructions](../docs/verification.md) for all modules and the [review](../docs/release-review.md) for the assembled proof.
 
-## Reproduce the build
+The rest of this guide describes earlier reductions used by the proof. Their intermediate hypotheses are visible in [Conclusion](KSZ/Conclusion.lean) and [ExternalLandscape](KSZ/ExternalLandscape.lean). [END-02](KSZ/Work/END02.lean) supplies the bounds and the comparison for subsequential limits. [END-03](KSZ/Work/END03.lean) handles every fixed interior tilt. [FIN-04](KSZ/Work/FIN04.lean) gives joint convergence of the kernel and a fixed finite family of profiles.
+
+## Reproduce the earlier root report
+
+Use this section to inspect the historical `KSZ.lean` import. Its named report predates the public theorem.
 
 Run these commands from the directory containing `lakefile.toml` with Elan installed. Lean and Mathlib are pinned at v4.36.0. The first build requires access to the dependencies in `lake-manifest.json`.
 
@@ -52,7 +56,7 @@ For a quick inspection of the exact statements, import `KSZ.Conclusion` and run
 #print KSZ.Characterization
 ```
 
-## What must still be supplied
+## Hypotheses of the earlier reduction
 
 | Input | Meaning |
 |---|---|
@@ -69,7 +73,7 @@ For a quick inspection of the exact statements, import `KSZ.Conclusion` and run
 
 **Forward equilibrium for the lattice limit.** `Model.Stationary.donsker` proves convergence of the un-tilted stationary walk to the two-sided Brownian profile of variance rate two. It uses the scalar central limit theorem on disjoint blocks and a fourth-moment bound for the linearly interpolated walk. Joint convergence along a further subsequence preserves independence of the input and kernel and the marginal law of the output, pinned at its rounded origin.
 
-For an output at $y$, compare with outputs at $y+1$ and $y-1$. The two-sided tail bound supplies distant input stations on both sides, and the lattice quadrangle inequality traps a maximizing station between them. Comparing this witness with arbitrary competitors for other terminal points cancels the unknown absolute height. In the limit the pinned output agrees with the centered variational profile. Thus `Model.forwardEquilibrium` supplies `Trial.Forward` for every rational positive duration. The abstract `oneSidedIdentification` theorem takes `ForwardEquilibrium` explicitly. The KSZ convergence theorem derives it. The tilted triangular array and the drift-dependent **mean** in (T3) require additional work.
+For an output at $y$, compare with outputs at $y+1$ and $y-1$. The two-sided tail bound supplies distant input stations on both sides, and the lattice quadrangle inequality traps a maximizing station between them. Comparing this witness with arbitrary competitors for other terminal points cancels the unknown absolute height. In the limit the pinned output agrees with the centered variational profile. Thus `Model.forwardEquilibrium` supplies `Trial.Forward` for every rational positive duration. The abstract `oneSidedIdentification` theorem takes `ForwardEquilibrium` explicitly. The KSZ convergence theorem derives it. For these lattice limits, [CMP-04](KSZ/Work/CMP04.lean), [CMP-05](KSZ/Work/CMP05.lean) and [CMP-06](KSZ/Work/CMP06.lean) treat the tilted triangular array and establish the drift-dependent **mean** in (T3).
 
 **Reference and candidate.** For $B$ with the two-sided Brownian law and $Y$ the reference output, detailed balance requires equality in law of $(B,Y)$ and $(Y(0)-Y,Y(0)-B)$. Lean uses this equality to exchange the roles of the two barriers. The absolute height is integrated against Lebesgue measure. For either kernel the upper test can be moved across a step by pointwise max-plus duality. The candidate needs neither reversal symmetry nor Brownian invariance of its transpose.
 
@@ -79,7 +83,7 @@ For an output at $y$, compare with outputs at $y+1$ and $y-1$. The two-sided tai
 
 Lean constructs both meshes at the literal scales $\delta=t/m^{36}$, $\rho=\delta^{1/3}$, $r=\log^2(1/\delta)$, $\eta=\rho r$. It proves the inequalities in `Window.Design`, including the bound on the number of cells and the fine-mesh error. The finite sites are the leftmost minima of the upper barrier in the fine cells, together with zero. Their use permits an arbitrary continuous upper profile.
 
-The remaining probability estimates fall into three groups.
+The comparison uses three groups of probability estimates. See [CMP-13](KSZ/Work/CMP13.lean), [CMP-17](KSZ/Work/CMP17.lean) and [CMP-90](KSZ/Work/CMP90.lean) for the construction and uniformity for lattice subsequential limits.
 
 * `Window.Regularity` asks for a second moment at most $m^{80}$ for the envelope, including the cutoff, and at most $m^{-180}$ failure probability for each of sixteen explicit conditions on the paths, heights and shift. These give an expected discarded cost at most $m^{-40}$ per evolution. There is no upper-barrier oscillation hypothesis.
 * `Window.LowerControl` asks for two localizations of lower-barrier increments with error at most $m^{-24}$ and a change of law with sixth norm at most $\sqrt m$. With Brownian reflection, Harris correlation and a pinned Gaussian bump, this yields `Window.near_contact`. The proof uses a bound $3m^{-38}+m^{-40}$ on the expected length of nonseparated samples. This rate suffices for convergence. A separate argument retains the sharper exponent described below.
@@ -105,7 +109,7 @@ The original mixed vector has a residual part plus two independent Gaussian incr
 
 **Switching.** For each possible end of a stretch, the observed vector determines selection, survival and the retained height. The suffix is reconstructed from increments based at the retained position. Its independence follows by splitting the localized copies and Brownian increments at that deterministic position. Summing the resulting unnormalized identities proves the restart rule, including a skip at the last decision. There are at most $N=m^{26}$ decisions. Two exceptional masses of at most $m^{-140}$ each and the branch discrepancy times $N(N+1)$ total at most $m^{-80}$ in `Window.eventually_switches`. The construction does not condition on avoiding the exceptions or on selection.
 
-**Open implication.** It remains to construct the finite observations in `Window.FiniteData` from the hypotheses (T1)–(T4). This includes coupling the nested radii, realizing the changes of law and the true and clipped changes in the two- and three-site experiments, and obtaining their uniform moment and agreement bounds. The localized change of drift for the lower barrier and the uniform path estimates also require proofs. The project verifies the implications above without assuming comparison between the two evolutions, a law at an adaptive endpoint or any regularity of the upper barrier beyond the stated hypotheses.
+**Scope of the comparison.** [CMP-06](KSZ/Work/CMP06.lean) proves the Brownian evolution used in the comparison. [CMP-90](KSZ/Work/CMP90.lean) combines the finite observations, localization and uniform path estimates for subsequential limits of the lattice laws. An arbitrary kernel satisfying just (T1)–(T4) need not come with the lattice estimates used here. The standalone general identification theorem remains outside this Lean result.
 
 ## Map of the proofs
 
@@ -167,4 +171,3 @@ The files in [KSZ](KSZ) are organized by argument.
 | Limit, Characterization, Conclusion | Laws on continuous kernels, profiled tests, order and shift rules, recovery of each finite-wedge law jointly at all rational targets, and convergence of the full sequence from tightness and uniqueness. |
 
 The auxiliary results do not cover the entire paper. The bounded obstruction, the three nonlinear families and the final joint weak convergence of finite-source outputs do not have end-to-end Lean proofs in this project.
-

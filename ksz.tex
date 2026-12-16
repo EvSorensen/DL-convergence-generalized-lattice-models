@@ -8,7 +8,7 @@
 \definecolor{ink}{RGB}{26,60,87}
 \definecolor{sea}{RGB}{0,91,88}
 \hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
-  pdftitle={The directed landscape for conditional-quantile growth},
+  pdftitle={Strong KPZ universality for a generalized class of lattice growth models.},
   pdfsubject={Lattice growth and identification from forward Brownian equilibrium},
   bookmarksnumbered=true}
 \newtheorem{theorem}{Theorem}[section]
@@ -23,19 +23,22 @@
 \setlength{\emergencystretch}{2em}
 \allowdisplaybreaks[2]
 \pagestyle{myheadings}
-\markright{\small\scshape Conditional-quantile growth and the directed landscape}
+\markright{\small\scshape Strong KPZ universality for lattice growth models}
 \raggedbottom
-\title{\bfseries The directed landscape for\\ conditional-quantile growth}
-\author{}
+\title{\bfseries Strong KPZ universality for a generalized\\ class of lattice growth models.}
+\author{\normalsize AI-generated proof prompted by\\[2pt]
+\normalsize Bartosz Ko{\l}odziejek, Evan Sorensen and Xiaolin Zeng}
 \date{}
 \begin{document}
 \maketitle
-\vspace{-3.7em}
+\vspace{-2.5em}
 \begin{abstract}
 We prove convergence of the joint point-source field of the
 Ko{\l}odziejek--Sorensen--Zeng conditional-quantile recursion to the
 directed landscape under polymer convexity and exponential moment
-assumptions. We also treat the Matsumoto--Yor and Kummer--gamma
+assumptions. A single argument covers the four classical solvable
+lattice polymers and a family of nonlinear updates parametrized
+by a function satisfying a curvature bound. We also treat the Matsumoto--Yor and Kummer--gamma
 recursions and the critical perturbed beta model. The proof uses
 comparison with a stationary solution started on a late time layer
 and a characterization of the landscape from forward Brownian
@@ -72,6 +75,54 @@ point-source field simultaneously in both endpoints? Can one identify
 a continuous limit when the recursion gives no reversed evolution with
 a known equilibrium law? Our first result addresses the former question.
 Our second gives a forward criterion for the latter.
+
+\paragraph{From one point to a random kernel.}
+Johansson's 1999 preprint, published in 2000 \cite{J}, identified the
+GUE Tracy--Widom limit for the centered passage time to a single
+endpoint in geometric and exponential last-passage percolation.
+Allowing the endpoint to vary on the transversal scale reveals the
+Airy process. Pr\"ahofer and Spohn \cite{PS} obtained it from the
+polynuclear growth droplet, and Johansson \cite{JPNG} proved a
+functional limit for discrete polynuclear growth. The multilayer
+description in \cite{PS} also records the curves below the top one.
+Corwin and Hammond \cite{CH} constructed a continuous, nonintersecting
+version of the Airy line ensemble and proved the Brownian Gibbs
+property after the parabolic shift.
+
+There are two ways to vary the starting data. Matetski, Quastel and
+Remenik \cite{MQR} constructed the KPZ fixed point as the scaling limit
+of the height evolution of TASEP. The directed landscape \cite{DOV}
+records the random map acting on all initial profiles at once. In its
+construction the Airy line ensemble is used to couple different
+starting sites in an Airy sheet. Independent sheets on successive
+time intervals are then joined by variational composition.
+Dauvergne and Vir\'ag \cite{DV} developed a route from line ensembles
+to landscape convergence for last-passage models. Other routes have
+given landscape limits for the KPZ equation \cite{Wu}, coupled ASEP
+and the stochastic six-vertex model \cite{ACH}, and the log-gamma
+polymer \cite{XZ}. For the last of these, our argument recovers the
+limit from the same stationary calculation as for the other lattice
+polymers below.
+
+\paragraph{Identification.}
+A limiting transition law for each initial profile does not, by
+itself, specify how different initial profiles evolve together.
+Dauvergne and Zhang \cite{DZ} identify this coupling using order,
+height shifts and independent increments. A different reconstruction
+problem is addressed by Rahman \cite{Rah}, who recovers the landscape
+on the upper half-plane from the narrow-wedge fixed point observed
+as a space-time field.
+
+The preliminary manuscripts of Bou-Rabee, Yang and Zhang
+\cite{BYZ,BYZother} study general passage weights and Poisson-forced
+Burgers evolution. We use their comparison of short time intervals
+as the starting point for Theorem~\ref{thm:identify}. A related
+one-sided criterion in the planar first-passage project directed by
+Armstrong \cite[Theorem B]{Arm} uses a backward infimum operator,
+spatial regularity and monotone local approximations. Here we know
+how to evolve Brownian profiles forward at every drift. The issue is
+how to compare two such evolutions near a contact of the test barriers
+when equilibrium for the transposed kernel is unavailable.
 
 \subsection{Conditional quantiles and a source at one vertex}
 
@@ -185,6 +236,196 @@ $\max_i\{a_i+\mathcal L(s,x_i;t,y)\}$. This holds jointly with the
 kernel for any fixed finite family of such initial data.
 \end{theorem}
 
+\subsubsection*{Examples covered by Theorem~\ref{thm:main}}
+
+Theorem~\ref{thm:main} gives a unified proof of convergence for the
+four classical exactly solvable lattice polymers studied in \cite{CN}
+and for a larger class of growth models that are not expected to be
+exactly solvable in general. The examples use the boundary laws in
+\cite[Appendix~A]{KSZ}. The beta polymer requires a comparison of
+two point-source conventions.
+
+\paragraph{Four polymers.}
+Let $G_{a,c}$ have the gamma law of shape $a$ and rate $c$, let
+$B_{a,b}$ have the beta law, and write $B'_{a,b}$ for the beta-prime
+law with density proportional to $x^{a-1}(1+x)^{-a-b}$ on $x>0$.
+All parameters in the table are positive. Take $X,Y$ independent and
+use the $U$-quantile of the indicated law for $W$. At a vertex with
+finite incoming heights $h,g$ and $g-h\in I$, the new exponentiated height is
+$W_1e^h+W_2e^g$. The last column gives the interval of opposite tilts.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llllll@{}}
+\hline
+Model & $e^X$ & $e^Y$ & $W$ & $(W_1,W_2)$ & Tilts\\
+\hline
+Log-gamma & $1/G_{a,c}$ & $1/G_{b,c}$ & $1/G_{a+b,c}$ &
+$(W,W)$ & $(-b,a)$\\
+Strict-weak & $G_{a+b,c}$ & $1/B_{a,b}$ & $G_{b,c}$ &
+$(W,1)$ & $(-a,\infty)$\\
+Beta & $B_{a+b,c}$ & $1/B_{a,b}$ & $B_{b,c}$ &
+$(W,1-W)$ & $(-a,\infty)$\\
+Inverse-beta & $1/B_{b,c}$ & $B'_{b+c,a}$ & $1/B_{a+b,c}$ &
+$(W,W-1)$ & $(-a,b)$\\
+\hline
+\end{tabular}
+\end{center}
+
+Indeed, if $p_1,p_2$ are the densities of $e^X,e^Y$, the conditional
+density of $r=e^X$ given $e^{X-Y}=z$ is proportional to
+$r p_1(r)p_2(r/z)$. Substituting the densities gives the displayed
+law of $W$ for
+\[
+ \frac{r}{1+z},\qquad r-z,\qquad \frac{r-z}{1-z},\qquad
+ \frac{r+z}{1+z},
+\]
+respectively. These are increasing functions of $r$ on the conditional
+support. In the beta row $I=(-\infty,0]$ and the update extends to
+$z=1$ by continuity. In the other rows $I=\mathbb R$.
+The affine function $W_1+W_2z$ and the bound
+$0\le W_2z/(W_1+W_2z)\le1$ give (PC) at $\gamma=1$.
+The densities give the tilt intervals in the table and finite small
+positive and negative moments of both weights. In particular, in the
+last row $W-1$ has law $B'_{c,a+b}$. Cauchy--Schwarz now gives the
+joint exponential edge bound.
+
+\paragraph{The beta boundary.}
+In the other three models \eqref{eq:edges} uses the two linear
+multipliers on the axes. For beta the infimum of
+$(W+(1-W)z)/z$ over $0<z\le1$ is $1$. Thus the vertical multiplier
+is $1$ for $Z(p,q)=e^{G(p,q)}$ and $1-W$ for the usual point
+partition function $P(p,q)$. To compare them, run a walk backwards
+from $q$ in the given environment, choosing west and south with
+probabilities $W$ and $1-W$ at its current site. For $p\le q$,
+$P(p,q)$ is the probability of landing at $p$ on layer $k_p$.
+The probability of landing at station at most $i_p$ on that layer
+has the same interior recursion and the two axis values of $Z(p,q)$,
+so it equals $Z(p,q)$. In particular $P\le Z$.
+
+Fix a compact subset of $\mathcal D$ and $\varepsilon>0$. Put
+$m=\lceil\varepsilon N^{1/3}\rceil$ and $p_j=p+me_j$.
+For all grid pairs in this compact set, with probability tending to one,
+\[
+ P(p,q)\ge e^{-Cm}\big[Z(p_1,q)-Z(p_2,q)\big].
+\]
+Indeed the difference is the probability of reaching a station in
+$(i_p,i_p+m]$ on layer $k_p+m$. From each such site choose a
+deterministic path of length $m$ to $p$. The negative log of its
+walk probability is a sum of independent variables with a common
+exponential moment bound. A Chernoff bound and a union bound over
+polynomially many paths give the claim with $C$ independent of
+$\varepsilon$. The tight modulus of continuity in
+Theorem~\ref{thm:main} on a slightly larger compact gives, uniformly,
+\[
+ \log Z(p_j,q)-\log Z(p,q)
+ =-m\ell_0(e_j)+o_{\mathbb P}(N^{1/3}).
+\]
+Since $\mathbb E X<0<\mathbb E Y$, the ratio $Z(p_2,q)/Z(p_1,q)$
+tends uniformly to zero in probability. Taking logarithms in the
+lower bound and then letting $\varepsilon\downarrow0$ proves that
+the two scaled log kernels differ by $o_{\mathbb P}(1)$ locally
+uniformly. Interpolation preserves the bound. For any fixed number
+of linear sources, the log of the sum differs from the largest log
+contribution by at most the log of their number. Here one
+uses linear superposition for the usual polymer. The extension in
+Theorem~\ref{thm:main} need not be linear outside $I$.
+
+This comparison works at each fixed interior tilt with its own
+centering. In the beta row a tilt replaces $a$ by $a+s$ while
+leaving $b,c$ fixed. Writing $\psi_1=(\log\Gamma)''$ and
+differentiating the beta moments gives
+\[
+ A=\psi_1(a+b)-\psi_1(a+b+c),\qquad B=\psi_1(a)-\psi_1(a+b).
+\]
+Thus $v=B/(A+B)$ decreases from $1$ to $b/(b+c)$ as $a$ increases
+from zero to infinity. Indeed $dv/da=-D/(A+B)<0$ by
+Lemma~\ref{lem:curvature}, and the series
+$\psi_1(x)=\sum_{k\ge0}(x+k)^{-2}$ gives
+$\psi_1(x)\sim x^{-2}$ at zero and
+$\psi_1(x)-\psi_1(x+d)\sim d/x^2$ at infinity for fixed $d>0$
+by integral comparison. For the linear polymer, exchanging axes
+interchanges $b,c$ and covers the other open interval in the exchanged
+coordinates. This argument makes no assertion at $v=b/(b+c)$.
+
+\paragraph{Two last-passage models.}
+For exponential boundaries of rates $a,b>0$ the minimum is exponential
+of rate $a+b$ and independent of the difference. The update is
+$\max(h,g)+W$ with $W$ distributed as this minimum, and both edge
+scores equal $W$. For continuous strict-weak last passage, take
+$d\in\mathbb R$ and
+\[
+ X=d-E,\quad E\sim\operatorname{Exp}(a+b),\qquad
+ \nu=\frac{a}{a+b}\delta_0+\frac{b}{a+b}\operatorname{Exp}(a).
+\]
+Given $X-Y=w\le d$, the atom of $Y$ at zero has conditional mass
+$e^{-b(d-w)}$ and the remaining density is $be^{b(y-d+w)}$ for
+$0<y<d-w$. Thus $X$ conditionally has the law of $\max(w,W)$ with
+$W=d-E'$ and $E'\sim\operatorname{Exp}(b)$. The update is
+$\max(h+W,g)$ and the edge scores are $W,0$. Both models have
+exponential moments near zero. Their exponentiated updates are maxima
+of nonnegative linear forms for every $\gamma>0$.
+
+\paragraph{Nonlinear updates.}
+For Kummer--beta with $a,b,c>0$ take $e^Y$ of law $1/B_{a,b}$ and $X$ with density
+proportional to
+\[
+ e^{(a+b)x}(1-e^x)^{-b-1}
+ \exp\left(-\frac{ce^x}{1-e^x}\right),\qquad x<0.
+\]
+With $r,z$ as above, the conditional density of $r$ is proportional
+to $(r-z)^{b-1}(1-r)^{-b-1}e^{-cr/(1-r)}$ on $z<r<1$.
+Hence $W=(r-z)/((1-z)(1-r))$ has conditional law $G_{b,c}$.
+Inverting gives
+\[
+ F(z)=e^{\theta_U(\log z)}
+ =\frac{z+W(1-z)}{1+W(1-z)},\qquad
+ F''(z)=\frac{2W}{(1+W(1-z))^3}>0.
+\]
+Since $F'>0$ and $F-zF'\ge F(1)-F'(1)=0$, (PC) holds at $\gamma=1$.
+The edge scores are $\log(W/(1+W)),0$. Here $I=(-\infty,0]$ and $s>-a$.
+The exponential moment conditions follow from the densities.
+
+\paragraph{A family beyond the classical solvable models.}
+The update in \cite[Appendix~A.4, Proposition~A.2]{KSZ} depends on a
+freely chosen function subject to a differential inequality. Take $c,d>0$, $0<\lambda<1/d$ and a
+$C^1$ function $f:\mathbb R\to[1,2]$ with $f'\le(c-\gamma)f$
+for some $\gamma>0$. Define
+\[
+ \eta(x)=d+\int_x^\infty e^{-ct}f(t)\,dt,\qquad
+ \Lambda(x)=\int_{-\infty}^x\frac{dt}{\eta(t)}.
+\]
+Give $Y$ the exponential law of rate $\lambda$ and $X$ density
+proportional to $e^{\lambda x-\Lambda(x)}/\eta(x)$ on $\mathbb R$.
+Given $X-Y=w$, the excess $\Lambda(X)-\Lambda(w)$ is exponential
+of rate one. Thus $\theta=\theta_u(w)=\Lambda^{-1}(\Lambda(w)+q_u)$
+with $q_u=-\log(1-u)$. We have $0<\theta'=\eta(\theta)/\eta(w)\le1$
+and
+\[
+ \theta''+\gamma\theta'(\theta'-1)
+ =\frac{\theta'}{\eta(w)}
+ \big[(\eta'+\gamma\eta)(\theta)-(\eta'+\gamma\eta)(w)\big]\ge0
+\]
+since $(\eta'+\gamma\eta)'=e^{-cw}((c-\gamma)f-f')\ge0$.
+This is exactly convexity in (PC). The edge scores are
+$\Lambda^{-1}(q_U)$ and $dq_U$. Indeed
+$\eta(x)\asymp e^{-cx}$ at $-\infty$, while
+$\eta(x)=d+O(e^{-cx})$ and $\Lambda(x)=x/d+C+o(1)$ at $+\infty$.
+The first has density $e^{-\Lambda(x)}/\eta(x)$, of order $e^{cx}$
+at $-\infty$ and $e^{-x/d}$ at $+\infty$, which also verifies the
+moment conditions on $X$ and the edges. Here $I=\mathbb R$
+and $-\lambda<s<1/d-\lambda$. For example one can take
+$f(x)=3/2+\sin(x)/4$, $c=1$ and $\gamma=1/2$.
+As Ko{\l}odziejek, Sorensen and Zeng explain in
+\cite[\S1.4, p.~7]{KSZ}, the family contains examples outside the
+quadrirational Yang--Baxter framework they discuss. They do not
+expect exact formulas from RSK or Yang--Baxter structures in general.
+The argument here needs only the product equilibrium, curvature and
+moment conditions verified above.
+
+\paragraph{Normalization.}
 The normalization is forced by the variance and the mean of the
 stationary evolution. A spatial step has variance $S$ at equilibrium.
 A tilt $\theta N^{-1/3}$ changes the stationary slope in scaled
@@ -198,8 +439,10 @@ one time unit require
 which give \eqref{eq:constants}. Section~\ref{sec:forward} justifies
 the passage of the mean to the limit.
 
+The perturbed beta family in Section~\ref{sec:extensions} also
+satisfies Theorem~\ref{thm:main} for $0<\delta<2$.
 Theorem~\ref{thm:extensions} gives point-kernel convergence for
-perturbed beta with $0<\delta\le2$, Matsumoto--Yor and Kummer--gamma.
+the critical case $\delta=2$, Matsumoto--Yor and Kummer--gamma.
 The last two may have heavy-tailed point-source edges. At $\delta=2$
 the local curvature estimate degenerates at a different end of the
 gradient range. We treat these cases separately. In contrast,
@@ -275,6 +518,9 @@ and Zhang \cite{DZ} to identify the joint field. The two external
 landscape inputs are the exponential reference limit and this
 characterization. We do not invoke a universality theorem for general
 passage weights.
+
+\paragraph{Acknowledgment.}
+Evan Sorensen benefited from access to a GPT Pro 200 seat provided by Amol Aggarwal as part of OpenAI's support for researchers affiliated with the Simons Foundation, and in particular in relation to the Targeted Simons Research Group on Universality of Integrable Systems.
 
 \section{A point-source obstruction under monotonicity}
 \label{sec:obstruction}
@@ -545,7 +791,7 @@ to the initial staircase on both sides. The flips up to that staircase
 use no innovations strictly inside the quadrant.
 
 For later use, the mixed boundary transform of \cite[Proposition 3.2]{KSZ}
-is, for $z=(i,j)$,
+is, for $z=(i,j)$ and finite $K_\mu(a),K_\mu(-b),K_\nu(b),K_\nu(-a)$,
 \begin{equation}\label{eq:mixed}
  \log\mathbb E e^{-(a+b)H^{(a,b)}(z)}
  =i[K_\mu(-b)-K_\mu(a)]+j[K_\nu(-a)-K_\nu(b)] .
@@ -2513,13 +2759,45 @@ Theorem~\ref{thm:identify} now proves Theorem~\ref{thm:extensions}
 in case II as well. The argument concerns point kernels and uses
 no deterministic finite-source error estimate in these models.
 
-\begin{thebibliography}{BYZ}
+\begin{thebibliography}{JPNG}
+\raggedright
+\setlength{\itemsep}{1.5pt}
+\setlength{\parskip}{0pt}
+
+\bibitem[ACH]{ACH}
+A.~Aggarwal, I.~Corwin and M.~Hegde.
+\emph{Scaling limit of the colored ASEP and stochastic six-vertex models}.
+\href{https://arxiv.org/abs/2403.01341}{arXiv:2403.01341}.
+
+\bibitem[Arm]{Arm}
+S.~Armstrong (project director).
+\emph{From planar first-passage percolation to the directed landscape}.
+AI-generated manuscript, version 4, 14 December 2026.
+\href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/b2064d14d9cbde80b6406c311108ebe90cc466c4/research/archive/20261214T084954Z/landscape.tex}{Archived source}.
 
 \bibitem[BYZ]{BYZ}
 A.~Bou-Rabee, Z.~Yang and L.~Zhang.
-\emph{Strong KPZ universality for the last-passage percolation}.
-Preliminary manuscript, 173-page version, Sections 13--14.
-\href{https://github.com/nitromannitol/KPZ-universality/blob/main/lpp/paper.pdf}{Project repository}.
+\emph{Strong KPZ universality for last-passage percolation}.
+Preliminary manuscript, December 2026, Sections 13--14.
+\href{https://github.com/nitromannitol/KPZ-universality/blob/1f285bd17e3e0b7eabb7b68d29ee4d9f1e072472/lpp/paper.pdf}{Project manuscript}.
+
+\bibitem[BYZ$'$]{BYZother}
+A.~Bou-Rabee, Z.~Yang and L.~Zhang.
+\emph{Strong KPZ universality for planar first-passage percolation}
+and \emph{Convergence from the Burgers equation to the directed landscape}.
+Preliminary manuscripts, December 2026.
+\href{https://github.com/nitromannitol/KPZ-universality/tree/1f285bd17e3e0b7eabb7b68d29ee4d9f1e072472}{Project repository}.
+
+\bibitem[CH]{CH}
+I.~Corwin and A.~Hammond.
+\emph{Brownian Gibbs property for Airy line ensembles}.
+\href{https://arxiv.org/abs/1108.2291}{arXiv:1108.2291}.
+
+\bibitem[CN]{CN}
+H.~Chaumont and C.~Noack.
+\emph{Fluctuation exponents for stationary exactly solvable lattice
+polymer models via a Mellin transform framework}.
+\href{https://arxiv.org/abs/1711.08432}{arXiv:1711.08432}.
 
 \bibitem[DOV]{DOV}
 D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
@@ -2536,11 +2814,47 @@ D.~Dauvergne and L.~Zhang.
 \emph{Characterization of the directed landscape from the KPZ fixed point}.
 \href{https://arxiv.org/abs/2412.13032v3}{arXiv:2412.13032v3}.
 
+\bibitem[J]{J}
+K.~Johansson.
+\emph{Shape fluctuations and random matrices}.
+Comm. Math. Phys. \textbf{209} (2000), 437--476.
+\href{https://arxiv.org/abs/math/9903134}{arXiv:math/9903134}.
+
+\bibitem[JPNG]{JPNG}
+K.~Johansson.
+\emph{Discrete polynuclear growth and determinantal processes}.
+\href{https://arxiv.org/abs/math/0206208}{arXiv:math/0206208}.
+
 \bibitem[KSZ]{KSZ}
 B.~Ko{\l}odziejek, E.~Sorensen and X.~Zeng.
 \emph{KPZ and Edwards--Wilkinson scale fluctuation bounds for a
-generalized class of lattice growth models}. Manuscript, version with
-the point-source construction in Section 11 and examples in Appendix A.
+generalized class of lattice growth models}.
+\href{https://arxiv.org/abs/2612.24334v1}{arXiv:2612.24334v1} (2026).
+
+\bibitem[MQR]{MQR}
+K.~Matetski, J.~Quastel and D.~Remenik.
+\emph{The KPZ fixed point}.
+\href{https://arxiv.org/abs/1701.00018}{arXiv:1701.00018}.
+
+\bibitem[PS]{PS}
+M.~Pr\"ahofer and H.~Spohn.
+\emph{Scale invariance of the PNG droplet and the Airy process}.
+\href{https://arxiv.org/abs/math/0105240}{arXiv:math/0105240}.
+
+\bibitem[Rah]{Rah}
+M.~Rahman.
+\emph{The KPZ fixed point determines the directed landscape}.
+\href{https://arxiv.org/abs/2612.22005}{arXiv:2612.22005}.
+
+\bibitem[Wu]{Wu}
+X.~Wu.
+\emph{The KPZ equation and the directed landscape}.
+\href{https://arxiv.org/abs/2301.00547}{arXiv:2301.00547}.
+
+\bibitem[XZ]{XZ}
+X.~Zhang.
+\emph{Convergence from the log-gamma polymer to the directed landscape}.
+\href{https://arxiv.org/abs/2505.05685}{arXiv:2505.05685}.
 
 \end{thebibliography}
 \end{document}

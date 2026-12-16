@@ -1,6 +1,6 @@
 # CMP-08 · One-site laws from the original kernel
 
-[§6.2, `eq:local`](../../ksz.tex#L1358-L1369) · [Two slopes](../../ksz.tex#L1381-L1393) · [Lean proof](../../Lean/KSZ/Work/CMP08.lean)
+[§6.2, `eq:local`](../../ksz.tex#L1604-L1615) · [Two slopes](../../ksz.tex#L1627-L1639) · [Lean proof](../../Lean/KSZ/Work/CMP08.lean)
 
 `KSZ.Work.CMP08.Estimates.family` gives the two bounds in `eq:local` for every deterministic $K$-Lipschitz drift, with one coupling for the requested family. `Estimates.first` gives the first-radius clause in `Window.FiniteData`. The same draw supplies the true trial input, the localized outputs and the slope samples. `comparison` chooses common constants for both evolutions. On the candidate side it uses the fixed-cut grid estimate, convergence along the subsequence, translation invariance and (T4).
 
