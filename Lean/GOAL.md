@@ -1,6 +1,6 @@
 # KSZ formalization goal
 
-The Lean goal is the directed landscape convergence of Theorem 1.1 of the [standalone KSZ paper](../ksz.tex) relative to the three directed landscape inputs below. It includes convergence of the joint kernel, every fixed interior tilt and the finite-source conclusion. Verify the one-sided argument in the generality needed for these conclusions. A separate formalization of Theorem 1.2 for arbitrary kernels, the counterexample in §2 and the nonlinear extensions in §7 are outside the revised Lean goal. The [earlier written audit](../archive/audit.md) covers the earlier draft and predates the added examples. Keep all work in the KSZ project. The original manuscript, research log and directed polymer work are outside the edit scope.
+The Lean goal is the directed landscape convergence of Theorem 1.1 of the [standalone KSZ paper](../ksz.tex) relative to the three directed landscape inputs below. It includes convergence of the joint kernel, every fixed interior tilt and the finite-source conclusion. Verify the one-sided argument in the generality needed for these conclusions. A separate formalization of Theorem 1.3 for arbitrary kernels, the counterexample in §2 and the nonlinear extensions in §7 are outside the revised Lean goal. The [earlier written audit](../archive/audit.md) covers the earlier draft and predates the added examples. Keep all work in the KSZ project. The original manuscript, research log and directed polymer work are outside the edit scope.
 
 ## Inputs used by Theorem 1.1
 

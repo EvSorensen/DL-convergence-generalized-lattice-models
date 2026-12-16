@@ -49,5 +49,5 @@ Three other parts of the standalone manuscript have separate goals. They are out
 | Later project | First independent steps |
 | --- | --- |
 | §2 obstruction | Specify the bounded example, verify the support and moments, then prove the stopped-walk identity and its obstruction. |
-| Theorem 1.2 for arbitrary kernels | Isolate (T1)–(T4) as a standalone interface. Generalize the parts of the comparison proof that currently use a lattice subsequential limit. |
+| Theorem 1.3 for arbitrary kernels | Isolate (T1)–(T4) as a standalone interface. Generalize the parts of the comparison proof that currently use a lattice subsequential limit. |
 | §7 nonlinear families | Split the three laws and update identities, isolate the cutoff estimates and then tackle the removal of the cutoff and the gradient counts. |

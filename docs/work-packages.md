@@ -487,7 +487,7 @@ Translate SameWedges to one-time KPZ fixed point transition marginals using the 
 <a id="ref-80"></a>
 ### REF-80 · Assemble the reference evolution satisfying (T1)–(T4)
 
-§6.1, first assertion of the reference lemma and hypotheses of Theorem 1.2 · **Requires** [REF-01](#ref-01), [REF-02](#ref-02), [REF-06](#ref-06), [REF-08](#ref-08)
+§6.1, first assertion of the reference lemma and hypotheses of Theorem 1.3 · **Requires** [REF-01](#ref-01), [REF-02](#ref-02), [REF-06](#ref-06), [REF-08](#ref-08)
 
 Package the four properties for the same DOV reference law. Include field invariance, independent slabs and composition, normalized parabolic box estimates, the stationary input for all drifts and its mean, and the coupled localized copies.
 
