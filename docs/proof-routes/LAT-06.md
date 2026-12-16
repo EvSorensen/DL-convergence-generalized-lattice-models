@@ -1,6 +1,6 @@
 # LAT-06 · Closed velocity range for upper domination and apex-inclusive crude lower bound
 
-[Manuscript §4.1, Proposition `prop:point`](../../ksz.tex#L723-L746) · [Lean proof](../../Lean/KSZ/Work/LAT06.lean)
+[Manuscript §4.1, Proposition `prop:point`](../../ksz.tex#L969-L992) · [Lean proof](../../Lean/KSZ/Work/LAT06.lean)
 
 `KSZ.Work.LAT06` formalizes the first two estimates in the proof of Proposition `prop:point`: the upper characteristic moment `‖(G - f)_+‖_p ≤ C p n^(1/3)` via stationary domination and the crude lower moment `‖(f - G)_+‖_p ≤ C (n + p)` in every direction.
 
@@ -8,7 +8,7 @@
 
 ### Manuscript argument
 
-In [`ksz.tex:724-746`](../../ksz.tex#L724-L746), Proposition `prop:point` restricts `i / n` to a closed interval `K` strictly inside the open velocity range `(v_{J.hi}, v_{J.lo})` (which is needed later for the late-cut recursion in `LAT-07`/`LAT-08`), and derives the crude lower bound `r_p(z) ≤ C (n + p)` for `z = (i, j)` via a single deterministic path using pure-coordinate edge bounds and a common exponential moment.
+In [`ksz.tex:970-992`](../../ksz.tex#L970-L992), Proposition `prop:point` restricts `i / n` to a closed interval `K` strictly inside the open velocity range `(v_{J.hi}, v_{J.lo})` (which is needed later for the late-cut recursion in `LAT-07`/`LAT-08`), and derives the crude lower bound `r_p(z) ≤ C (n + p)` for `z = (i, j)` via a single deterministic path using pure-coordinate edge bounds and a common exponential moment.
 
 ### Lean argument
 

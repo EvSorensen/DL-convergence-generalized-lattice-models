@@ -1,0 +1,15 @@
+{
+  "module": "KSZ.Work.CMP06",
+  "exports": [
+    "KSZ.Work.CMP06.center",
+    "KSZ.Work.CMP06.center_limit",
+    "KSZ.Work.CMP06.pinAt",
+    "KSZ.Work.CMP06.pin_moments_uniform",
+    "KSZ.Work.CMP06.pin_moments",
+    "KSZ.Work.CMP06.pin_tails",
+    "KSZ.Work.CMP06.mean_of_weak",
+    "KSZ.Work.CMP06.rational_mean",
+    "KSZ.Work.CMP06.evolution"
+  ],
+  "review": "Checked §5.2. For s = θN^(−1/3) and m = 2αθ, the centered second-moment constants precede the environment, θ and h. The correction need not be independent. The mean uses D = 2α³ with an absolute pin. Reindexing at drift h^(1/3)m gives all h > 0 and all real m with mean hm²/4. END02 supplies LAT90.vertexSharp and BrownianGrid.profileLaw_twoSided."
+}

@@ -1,0 +1,11 @@
+{
+  "module": "KSZ.Work.CMP90",
+  "exports": [
+    "KSZ.Work.CMP90.twoSided_unique",
+    "KSZ.Work.CMP90.estimates",
+    "KSZ.Work.CMP90.uniform",
+    "KSZ.Work.CMP90.barrierInputs",
+    "KSZ.Work.CMP90.subsequential"
+  ],
+  "review": "Checked §§6.2–6.5. Uniqueness of the pinned Brownian profile law gives common r and K before choosing tests. CMP13.Both and CMP17.Uniform supply ProbabilityEstimates and hence BarrierInputs. END02 supplies GridBoxes, copies from CMP03 and all-duration evolution from CMP06 for each candidate. END01 uses these estimates without any candidate reversibility hypothesis."
+}

@@ -1,6 +1,6 @@
 # REF-06 · Centering the reference height by comparing two time scales
 
-[Condition (T3)](../../ksz.tex#L236-L240) · [§5, `prop:forward`](../../ksz.tex#L1151-L1222) · [§6.1, `lem:reference`](../../ksz.tex#L1284-L1326) · [Lean proof](../../Lean/KSZ/Work/REF06.lean)
+[Condition (T3)](../../ksz.tex#L479-L483) · [§5, `prop:forward`](../../ksz.tex#L1397-L1468) · [§6.1, `lem:reference`](../../ksz.tex#L1530-L1572) · [Lean proof](../../Lean/KSZ/Work/REF06.lean)
 
 `KSZ.Work.REF06.stationary` gives the law of the whole repinned profile for every $h>0$ and $m\in\mathbb R$. Its input is a two-sided Brownian motion of variance rate two, independent of the reference landscape. `BrownianEvolution.height` gives integrability and the mean of the variational supremum at zero. The proof takes the DOV and DV inputs for the same reference law and uses the box estimate `ReferenceBoxes` supplied by REF-02.
 

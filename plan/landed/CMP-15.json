@@ -1,0 +1,17 @@
+{
+  "module": "KSZ.Work.CMP15",
+  "exports": [
+    "KSZ.Work.CMP15.transpose_agree",
+    "KSZ.Work.CMP15.localization",
+    "KSZ.Work.CMP15.width",
+    "KSZ.Work.CMP15.width_tendsto",
+    "KSZ.Work.CMP15.width_estimates",
+    "KSZ.Work.CMP15.initial",
+    "KSZ.Work.CMP15.transfer",
+    "KSZ.Work.CMP15.Local",
+    "KSZ.Work.CMP15.Local.lower",
+    "KSZ.Work.CMP15.at_clock",
+    "KSZ.Work.CMP15.comparison"
+  ],
+  "review": "Checked the transfer in §6.5 for the rational mesh. A common pair of far events localizes the two reference suprema. Absolute continuity handles the modified input and increments agree at zero time. REF90.balance, REF07.reversal and REF02 supply the reference inputs. The weight cost is at most √m eventually and the error is at most m^(−N) for each fixed N. No candidate reversal is required."
+}

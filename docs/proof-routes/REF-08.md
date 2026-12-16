@@ -1,6 +1,6 @@
 # REF-08 · Local copies by extending the time interval
 
-[Condition (T4)](../../ksz.tex#L242-L247) · [§5.1, `prop:copies`](../../ksz.tex#L1071-L1149) · [§6.1, `lem:reference`](../../ksz.tex#L1271-L1298) · [Lean proof](../../Lean/KSZ/Work/REF08.lean)
+[Condition (T4)](../../ksz.tex#L485-L490) · [§5.1, `prop:copies`](../../ksz.tex#L1317-L1395) · [§6.1, `lem:reference`](../../ksz.tex#L1517-L1544) · [Lean proof](../../Lean/KSZ/Work/REF08.lean)
 
 `KSZ.Work.REF08.reference` proves (T4) for the directed landscape. `KSZ.Work.REF08.copies` displays the coupling and its quantifiers. For any $h>0$, $R\ge1$ and finite set of centers, the coupling carries the whole landscape and one copy of each normalized section. Each copy agrees with its section **on all of** $[-R/2,R/2]$ except with probability at most $Ce^{-cR}$. The constants are uniform in the duration, radius, centers and their number. Groups of copies are mutually independent whenever their closed $R$-enlargements are pairwise disjoint.
 

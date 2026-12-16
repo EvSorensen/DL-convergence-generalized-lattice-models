@@ -1,0 +1,21 @@
+{
+  "module": "KSZ.Work.CMP09",
+  "exports": [
+    "KSZ.Work.CMP09.extra_eq",
+    "KSZ.Work.CMP09.extra_indep",
+    "KSZ.Work.CMP09.extra_law",
+    "KSZ.Work.CMP09.jointLaw",
+    "KSZ.Work.CMP09.jointLaw_spec",
+    "KSZ.Work.CMP09.coupling",
+    "KSZ.Work.CMP09.coupling_spec",
+    "KSZ.Work.CMP09.nested_of_error",
+    "KSZ.Work.CMP09.nested",
+    "KSZ.Work.CMP09.doubling",
+    "KSZ.Work.CMP09.doubling_of_bound",
+    "KSZ.Work.CMP09.comparison",
+    "KSZ.Work.CMP09.extend_tilt",
+    "KSZ.Work.CMP09.larger_tilt",
+    "KSZ.Work.CMP09.decay"
+  ],
+  "review": "Checked the nested-radius comparison in §6.2. Both laws use one original kernel and an independent Brownian input. The two exterior increments have the correct signs and product Gaussian law with variance 2(T−R) each, independent of the smaller reading. doubling uses the precise dyadic laws of CMP08 and supplies CMP13.radius_data."
+}

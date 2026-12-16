@@ -1,6 +1,6 @@
 # LAT-08 · Minkowski excess-allowance reduction and finite-sum stopped chain
 
-[Manuscript §4.1, Proposition `prop:point` (`eq:point`)](../../ksz.tex#L783-L803) · [Lean proof](../../Lean/KSZ/Work/LAT08.lean)
+[Manuscript §4.1, Proposition `prop:point` (`eq:point`)](../../ksz.tex#L1029-L1049) · [Lean proof](../../Lean/KSZ/Work/LAT08.lean)
 
 `KSZ.Work.LAT08` closes the late-cut restart recursion (`LAT07.restart`) throughout any closed set `K` contained in the open velocity range `(b.velocity J.hi, b.velocity J.lo)` and combines the lower and upper halves to prove `‖G(0, z) - f(z)‖_p ≤ C p n^(1/3)` (`point_moment`, and `point_moment_from` for arbitrary sources `src : Site`).
 
@@ -8,7 +8,7 @@
 
 ### Manuscript argument
 
-In [`ksz.tex:783-803`](../../ksz.tex#L783-L803), the paper iterates the nonlinear restart inequality
+In [`ksz.tex:1029-1049`](../../ksz.tex#L1029-L1049), the paper iterates the nonlinear restart inequality
 $$
 r_p(z) \le C p n^{1/3} + \left(\mathbb E[r_p(W)^p]\right)^{1/p}
 $$

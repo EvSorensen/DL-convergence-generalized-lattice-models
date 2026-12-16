@@ -1,59 +1,40 @@
-# The directed landscape for conditional-quantile growth
+# Strong KPZ universality for a generalized class of lattice growth models
 
-[Paper](output/pdf/ksz.pdf) · [TeX](ksz.tex) · [Proof audit](audit.md) · [Lean guide](Lean/README.md) · [Work packages](docs/work-packages.md) · [CI](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/actions/workflows/verify.yml)
+[Read the paper](output/pdf/ksz.pdf) · [LaTeX source](ksz.tex) · [Theorem 1.1 in Lean](Lean/KSZ/Work/END04.lean) · [Statement review](docs/release-review.md) · [Build history](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/actions/workflows/verify.yml)
 
-**Theorem 1.1 is in progress.** The aim is joint convergence of the rescaled lattice kernel, convergence at every fixed interior tilt and joint convergence for finite families of finite-source profiles. The limit is the directed landscape, with uniform convergence on compact subsets of the time-ordered domain.
+Bartosz Kołodziejek, Evan Sorensen and Xiaolin Zeng prompted the AI agents that generated this proof. This private repository is for mathematical review.
 
-Lean already proves [conditional kernel and tilt theorems](Lean/KSZ/Conclusion.lean). The [current entry point](Lean/KSZ/ExternalLandscape.lean) makes the remaining estimates and reference-law hypotheses explicit. The [four-paper goal](Lean/GOAL.md) sets the mathematical scope. See [what remains conditional](docs/assumptions.md) for the distinction between allowed inputs and results we still need to prove.
+**Verification.** Two independent local builds of the [integrated proof](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/commit/73ae566047a3f64a6a56260f091f4de9e61ee9f8) passed. The [review record](docs/release-review.md) gives the precise scope, source checks and reproduction instructions. The maintainer authorized local verification for the last merges when GitHub Actions could not start.
 
-## Pick up one task
+## What Lean verifies
 
-Use Python 3.9+ from the repository root. The optional GitHub CLI checks both open issues and pull requests in Evan's repository.
+**Theorem 1.1, conditional on results from four papers.** Under the model, polymer convexity and moment hypotheses, the rescaled point-source field converges in law to the directed landscape. Both endpoints vary, with uniform convergence on compact sets of strictly ordered times. Each fixed interior tilt has its own centering and scaling. The joint law includes the kernel and the profiles from any fixed finite family of deterministic, convergent initial data. Each profile starts from a nonempty finite set on its own starting layer. Coincident labels combine by maximum. One limiting landscape drives all these profiles.
 
-```sh
-python3 scripts/plan.py ready --github
-python3 scripts/plan.py show LAT-05
-```
+Start with [`theorem_1_1` and `Joint`](Lean/KSZ/Work/END04.lean). The source assumptions are arguments visible in the statement. [The source guide](docs/assumptions.md) identifies the papers, the corresponding Lean types and the work done here to apply them.
 
-Without GitHub access, omit `--github` and ask the coordinator to check claims. The [contribution guide](CONTRIBUTING.md) explains how to reserve one package, work on a separate branch and hand it off. [AGENTS.md](AGENTS.md) is the short brief for automated contributors.
+| Paper | Input used by the proof |
+| --- | --- |
+| [Kołodziejek–Sorensen–Zeng](Lean/KSZ/Work/IN01.lean) | Mixed boundary transform with finite exponential moments at the four specified tilt arguments |
+| [Dauvergne–Ortmann–Virág](Lean/KSZ/Work/IN02.lean) | Reference landscape with the specified unit sheet law, its symmetries and parabolic bound |
+| [Dauvergne–Virág](Lean/KSZ/Work/IN03.lean) | Rotated exponential last-passage limit |
+| [Dauvergne–Zhang](Lean/KSZ/Work/IN04.lean) | Characterization via the KPZ fixed point |
 
-## How the proof fits together
+The comparison argument is verified for the subsequential limits arising here. The general one-sided criterion for arbitrary kernels in Theorem 1.2, the counterexample and the extensions in Section 7 are outside the Lean endpoint. Lean checks the [symmetric exponential reference](Lean/KSZ/Work/REF03.lean). The other model examples and the comparison with the usual linear beta boundary are manuscript arguments.
 
-The [proof route notes](docs/proof-routes/) record where the Lean argument differs from the manuscript and what the authors might simplify.
+## Follow the proof
 
-```mermaid
-flowchart TD
-  KSZ["First KSZ paper"] --> LAT["Lattice bounds and tightness"]
-  LAT --> COPY["Localized copies and drift"]
-  LAT --> REF["Exponential limit and reference law"]
-  DV["DOV and DV"] --> REF
-  COPY --> REF
-  COPY --> CMP["One-sided comparison"]
-  REF --> CMP
-  REF --> ID["Reference characterization"]
-  DZ["DZ"] --> ID
-  LAT --> K["Kernel and fixed tilts"]
-  CMP --> K
-  ID --> K
-  K --> END["Theorem 1.1 and statement review"]
-  FIN["Finite-source convergence"] --> END
-```
+| Question | Where to start |
+| --- | --- |
+| How do the hypotheses and coordinates match the manuscript? | [Model correspondence](Lean/KSZ/Work/IN05.lean) and [original scaling definitions](Lean/KSZ/Scales.lean) |
+| What controls the field at both endpoints? | [Vertex estimates](Lean/KSZ/Work/LAT90.lean) and [midpoint control](Lean/KSZ/Work/LAT91.lean) |
+| How is the limiting law identified? | [Local copies](Lean/KSZ/Work/CMP03.lean), [forward evolution](Lean/KSZ/Work/CMP06.lean), [comparison](Lean/KSZ/Work/CMP90.lean) and [recovery of the joint law](Lean/KSZ/Work/REF11.lean) |
+| Where are the conditional reductions discharged? | [Base model](Lean/KSZ/Work/END02.lean), [tilted model](Lean/KSZ/Work/END03.lean) and [finite-source profiles](Lean/KSZ/Work/FIN04.lean) |
 
-The [65 work packages](docs/work-packages.md) give precise dependencies, reading lists, owned files and acceptance criteria. The initial twelve starting points can run in parallel.
+The [proof notes](docs/proof-routes/) explain differences between the paper and Lean. The [work plan](docs/work-packages.md) and [completion records](plan/landed/) give the dependency graph and the fully qualified names for each package. Line numbers in the original plans and records refer to the [earlier manuscript](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/blob/4887f05346c05f152a15c876e19c9bf74bf663c1/ksz.tex). The [current statement](ksz.tex#L222-L237) and [finite-source proof](ksz.tex#L1475-L1483) have the same mathematical content.
 
-| Track | Initial packages | Goal |
-| --- | --- | --- |
-| [Inputs](docs/work-packages.md#inputs) | IN-01 through IN-05 | Match each external statement and the manuscript model |
-| [Lattice](docs/work-packages.md#lattice) | LAT-05 | Prove two-endpoint bounds, `VertexSharp` and `Midpoints` |
-| [Reference](docs/work-packages.md#reference) | REF-03 | Derive the reference law's properties and the DZ specialization |
-| [Comparison](docs/work-packages.md#comparison) | CMP-01, CMP-04, CMP-80 | Construct localized copies, moving drifts and `BarrierInputs` |
-| [Finite sources and assembly](docs/work-packages.md#assembly) | FIN-01, FIN-02 | Combine all three conclusions and review the public statement |
+## Reproduce the checks
 
-Consult the [upstream reuse guide](docs/reuse.md) before introducing a lemma or dependency. Work already checked in `Lean/KSZ/` is the starting point. The package count tracks remaining work from the [baseline](plan/source.json), so it gives no percentage of the proof completed.
-
-## Verify the checkout
-
-Install [Elan](https://github.com/leanprover/elan). Lean and Mathlib are pinned to 4.36.0. The first run downloads dependencies and the relevant Mathlib cache.
+Install [Elan](https://github.com/leanprover/elan) and Python 3.9 or later. Run these commands from the repository root on Linux. The first run downloads the pinned dependencies.
 
 ```sh
 python3 scripts/plan.py check
@@ -61,7 +42,22 @@ python3 -m unittest discover -s scripts
 python3 scripts/verify.py --cache
 ```
 
-For subsequent builds omit `--cache`. Verification covers every library module, including files outside the main import tree. The [verification guide](docs/verification.md) explains the axiom audit and the separate mathematical review. The [archive](KSZ-Lean.zip) and [axiom report](Lean/axioms.txt) remain snapshots of the earlier build.
+For a warm build omit `--cache`. The [verification guide](docs/verification.md) describes the module and axiom checks. For a quick inspection after the build, save the following as a fresh Lean file and run `lake env lean /path/to/file.lean` from the `Lean` directory.
+
+```lean
+import KSZ.Work.END04
+#check @KSZ.Work.END04.theorem_1_1
+#print KSZ.Work.END04.Joint
+#print KSZ.Model.Paper.Matches
+#check KSZ.Work.FIN04.limit_apply
+#print axioms KSZ.Work.END04.theorem_1_1
+```
+
+The axiom report checks logical dependencies. The [statement review](docs/release-review.md) explains why the parameters and conclusions match the paper. The root [zip file](KSZ-Lean.zip), [named axiom report](Lean/axioms.txt) and [earlier written audit](audit.md) are historical snapshots. The statement review identifies the proof revision and the scope of the checks.
+
+## Contributing
+
+See the [contribution guide](CONTRIBUTING.md), [agent instructions](AGENTS.md), [reuse guide](docs/reuse.md) and [Lean overview](Lean/README.md).
 
 ## License and citation
 

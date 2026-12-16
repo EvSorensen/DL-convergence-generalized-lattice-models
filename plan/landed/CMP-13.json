@@ -1,0 +1,16 @@
+{
+  "module": "KSZ.Work.CMP13",
+  "exports": [
+    "KSZ.Work.CMP13.radius_data",
+    "KSZ.Work.CMP13.first",
+    "KSZ.Work.CMP13.Finite",
+    "KSZ.Work.CMP13.finite",
+    "KSZ.Work.CMP13.eventually_radius",
+    "KSZ.Work.CMP13.Both",
+    "KSZ.Work.CMP13.both",
+    "KSZ.Work.CMP13.comparison",
+    "KSZ.Work.CMP13.forward",
+    "KSZ.Work.CMP13.Both.switching"
+  ],
+  "review": "Checked the finite-data estimates in §6.2. One sequence per law and duration works for all finite center sets. Common r > 0 and K ≥ 1 precede the test and eventual scale uniformly over windows, shift laws and trial versions. CMP90 combines Both with CMP17.Uniform and uses Brownian uniqueness. END02 discharges the candidate boxes, copies and evolution."
+}

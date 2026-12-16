@@ -1,0 +1,8 @@
+{
+  "module": "KSZ.Work.LAT90",
+  "exports": [
+    "KSZ.Work.LAT90.vertexSharp",
+    "KSZ.Work.LAT90.gridSharp"
+  ],
+  "review": "Checked §4.3 and the VertexSharp predicate. A single enlarged window includes every neighboring layer pair. The bound uses each station’s own layer and the actual positive duration. The constants precede a and R. vertexSharp supplies the exact predicate for PC and IN01.Source, and gridSharp applies VertexSharp.interpolate."
+}

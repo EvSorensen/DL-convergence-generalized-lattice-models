@@ -1,6 +1,6 @@
 # LAT-04 · Deterministic cutoff and elementary layer-cake for all-order stationary moments
 
-[Manuscript §3.4, Lemma `lem:stationary`](../../ksz.tex#L653-L700) · [Lean proof](../../Lean/KSZ/Work/LAT04.lean)
+[Manuscript §3.4, Lemma `lem:stationary`](../../ksz.tex#L899-L946) · [Lean proof](../../Lean/KSZ/Work/LAT04.lean)
 
 `KSZ.Work.LAT04` proves the full all-order characteristic moment bound `‖H^s(i, j) - ℓ_s(i, j)‖_p ≤ C p n^(1/3)` (`eq:stationary`) for every finite real `p ≥ 1`, uniformly over any compact interval `[lo, hi]` inside `{t | b.TiltDomain t}` and all `i + j ≥ 1` with `|i - v_s (i + j)| ≤ 2`, on both `IN01.law` ([`stationary_moment_input`](../../Lean/KSZ/Work/LAT04.lean)) and translated pinned stationary quadrants ([`stationary_moment_quadrant`](../../Lean/KSZ/Work/LAT04.lean)), taking only `b.PC r` and `IN01.Source`.
 
@@ -8,7 +8,7 @@
 
 ### Manuscript argument
 
-In [`ksz.tex:676-698`](../../ksz.tex#L676-L698), the paper bounds the coupled difference `D_1 + ... + D_τ` along the horizontal exit `τ = τ_X ∈ {0, ..., i}` by truncating the exit at `k = ⌊c₁ u n^(2/3)⌋` and applying a union bound with the exit tail `Pr(τ > k)` from Lemma `lem:exit` (`LAT-03`) and the exponential Markov inequality on the deterministic prefix sum `D_1 + ... + D_k`.
+In [`ksz.tex:922-944`](../../ksz.tex#L922-L944), the paper bounds the coupled difference `D_1 + ... + D_τ` along the horizontal exit `τ = τ_X ∈ {0, ..., i}` by truncating the exit at `k = ⌊c₁ u n^(2/3)⌋` and applying a union bound with the exit tail `Pr(τ > k)` from Lemma `lem:exit` (`LAT-03`) and the exponential Markov inequality on the deterministic prefix sum `D_1 + ... + D_k`.
 
 ### Lean argument
 
