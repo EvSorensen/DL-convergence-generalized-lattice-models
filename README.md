@@ -2,17 +2,13 @@
 
 [Read the paper](output/pdf/ksz.pdf) · [LaTeX source](ksz.tex) · [Theorem 1.1 in Lean](Lean/KSZ/Work/END04.lean) · [Join the discussion](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/discussions/142)
 
-What happens when we vary both endpoints of a growth process in the same random environment? For the conditional-quantile lattice models of Kołodziejek, Sorensen and Zeng, the paper proves that the entire point-source field converges in law to the **directed landscape** after centering and KPZ rescaling. The hypotheses include polymer convexity and exponential moment bounds on the boundary laws and edge scores.
-
-The main difficulty is to identify a limit when the growth rule supplies no equilibrium law for the reversed evolution. We adapt the comparison argument of Bou-Rabee, Yang and Zhang. We use Brownian equilibrium in the forward direction for the candidate limit and time reversal only for the reference landscape.
+[Kołodziejek, Sorensen and Zeng (KSZ)](https://arxiv.org/abs/2612.24334) introduced a class of conditional-quantile lattice recursions. In the spirit of recent results on KPZ universality, we prove convergence in law of the rescaled point-source field to the directed landscape for a broad class of these recursions under polymer convexity and exponential moment assumptions. This gives a unified proof for the four classical solvable lattice polymers (log-gamma, strict-weak, beta and inverse-beta).
 
 **Community review.** Bartosz Kołodziejek, Evan Sorensen and Xiaolin Zeng prompted the AI agents that generated this proof. We invite the community to help us better understand KPZ universality. [Ask a question, suggest a simpler argument or flag a gap](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/discussions/142). No Lean experience is needed.
 
 ## What Lean verifies
 
-**Lean verifies Theorem 1.1 conditional on three directed landscape papers.** The proof no longer assumes any result from the original Kołodziejek–Sorensen–Zeng (KSZ) paper. The project now [proves KSZ Proposition 3.2](Lean/KSZ/Work/LAT16.lean), the mixed boundary transform, directly in Lean. The [proof note](docs/proof-routes/LAT-16.md) explains the argument and its adaptation from Bartosz Kołodziejek’s formalization.
-
-The field converges in distribution in the topology of uniform convergence on compact sets of pairs of space-time points with strictly ordered times. The result holds separately at each fixed interior tilt, with centering and scaling recomputed there.
+**Lean verifies Theorem 1.1 conditional on results from three directed landscape papers.** The field converges in distribution in the topology of uniform convergence on compact sets of pairs of space-time points with strictly ordered times. The result holds separately at each fixed interior tilt, with centering and scaling recomputed there.
 
 The kernel converges jointly with the profiles from any fixed finite family of convergent deterministic initial data. Each profile starts from a nonempty finite set on its own starting layer. For example, two sources at time $s$ with limiting locations $x_1,x_2$ and limiting centered heights $a_1,a_2$ give the limiting profile
 
@@ -60,6 +56,7 @@ flowchart TD
 | Question | Where to start |
 | --- | --- |
 | How do the hypotheses and coordinates match the manuscript? | [Model correspondence](Lean/KSZ/Work/IN05.lean) and [original scaling definitions](Lean/KSZ/Scales.lean) |
+| How is the mixed boundary transform proved? | [KSZ Proposition 3.2 in Lean](Lean/KSZ/Work/LAT16.lean) and [proof note](docs/proof-routes/LAT-16.md) |
 | What controls the field at both endpoints? | [Vertex estimates](Lean/KSZ/Work/LAT90.lean) and [midpoint control](Lean/KSZ/Work/LAT91.lean) |
 | How is the limiting law identified? | [Local copies](Lean/KSZ/Work/CMP03.lean), [forward evolution](Lean/KSZ/Work/CMP06.lean), [comparison](Lean/KSZ/Work/CMP90.lean) and [recovery of the joint law](Lean/KSZ/Work/REF11.lean) |
 | Where are the conditional reductions discharged? | [Base model](Lean/KSZ/Work/END02.lean), [tilted model](Lean/KSZ/Work/END03.lean) and [finite-source profiles](Lean/KSZ/Work/FIN04.lean) |
@@ -70,7 +67,7 @@ The [proof notes](docs/proof-routes/) explain differences between the paper and 
 
 [![Verify main](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/actions/workflows/verify.yml?query=branch%3Amain) · [Independent statement review](docs/three-sources.md) · [Build history](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/actions/workflows/verify.yml)
 
-The [three-input review](docs/three-sources.md) explains how Lean discharges the KSZ hypothesis and records the checks of the theorem at the base law and at each fixed interior tilt. The GitHub workflow checks the work plan, pinned files, compilation of all KSZ modules and their axiom dependencies.
+The [verification report](docs/three-sources.md) records the checks of Theorem 1.1 at the base law and at each fixed interior tilt. The GitHub workflow checks the work plan, pinned files, compilation of all KSZ modules and their axiom dependencies.
 
 Install [Elan](https://github.com/leanprover/elan) and Python 3.9 or later. Run these commands from the repository root on Linux. The first run downloads the pinned dependencies.
 
