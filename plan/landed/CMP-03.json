@@ -1,0 +1,13 @@
+{
+  "module": "KSZ.Work.CMP03",
+  "exports": [
+    "KSZ.Work.CMP03.compare_heights",
+    "KSZ.Work.CMP03.via_le",
+    "KSZ.Work.CMP03.eventually_small",
+    "KSZ.Work.CMP03.grid_error",
+    "KSZ.Work.CMP03.strip_height",
+    "KSZ.Work.CMP03.grid_estimate",
+    "KSZ.Work.CMP03.copies"
+  ],
+  "review": "Checked the local-copy proof in §5.1. A common deleted field and the exterior deficit on both arrays bound the error by log(2)/(γαH^(1/3)) with H = floor(Nh). CMP01 then gives all of (T4) uniformly per center. END02.compactSharp supplies the compact hypothesis through LAT-80. No independence of the candidate from its transposed kernel is used."
+}
