@@ -1,6 +1,6 @@
 # REF-80 · Four properties of the reference law
 
-[Theorem 1.2](../../ksz.tex#L463-L491) · [Reference lemma in §6.1](../../ksz.tex#L1517-L1544) · [Lean proof](../../Lean/KSZ/Work/REF80.lean)
+[Theorem 1.3](../../ksz.tex#L463-L491) · [Reference lemma in §6.1](../../ksz.tex#L1517-L1544) · [Lean proof](../../Lean/KSZ/Work/REF80.lean)
 
 `KSZ.Work.REF80.reference` proves the first assertion of `lem:reference` for one directed landscape law. Its two inputs are the DOV source and the DV source with that law as its limit. The transpose and adjoint assertions are separate results in [REF-07](REF-07.md) and [REF-90](REF-90.md).
 

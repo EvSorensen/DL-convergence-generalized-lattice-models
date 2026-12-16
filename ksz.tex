@@ -73,8 +73,8 @@ conditionally at each vertex. Their stationary fluctuation estimates
 and point-source comparisons motivate two questions. Can one control the
 point-source field simultaneously in both endpoints? Can one identify
 a continuous limit when the recursion gives no reversed evolution with
-a known equilibrium law? Our first result addresses the former question.
-Our second gives a forward criterion for the latter.
+a known equilibrium law? Theorems~\ref{thm:main} and~\ref{thm:extensions} address
+the first question. Theorem~\ref{thm:identify} gives a forward criterion for the second.
 
 \paragraph{From one point to a random kernel.}
 Johansson's 1999 preprint, published in 2000 \cite{J}, identified the
@@ -236,23 +236,33 @@ $\max_i\{a_i+\mathcal L(s,x_i;t,y)\}$. This holds jointly with the
 kernel for any fixed finite family of such initial data.
 \end{theorem}
 
+\begin{theorem}\label{thm:extensions}
+For the Matsumoto--Yor and Kummer--gamma models, and for perturbed
+beta with $0<\delta\le2$, at every interior stationary tilt the point
+kernels satisfy the convergence conclusion of Theorem~\ref{thm:main}
+with the same normalization. No moment condition on $a_U$ is needed
+for the first two models.
+\end{theorem}
+
+Section~\ref{sec:extensions} defines these three models and proves Theorem~\ref{thm:extensions}.
+For perturbed beta with $0<\delta<2$, Theorem~\ref{thm:main} applies directly.
+At $\delta=2$ the curvature degenerates near zero. For Matsumoto--Yor and
+Kummer--gamma it degenerates at large negative gradients, and the point-source
+edges may have heavy tails.
+
 \subsubsection*{Examples covered by Theorem~\ref{thm:main}}
 
-Theorem~\ref{thm:main} gives a unified proof of convergence for the
-four classical exactly solvable lattice polymers studied in \cite{CN}
-and for a larger class of growth models that are not expected to be
-exactly solvable in general. The examples use the boundary laws in
-\cite[Appendix~A]{KSZ}. The beta polymer requires a comparison of
-two point-source conventions.
+Theorem~\ref{thm:main} gives a unified proof of convergence for the four classical exactly
+solvable lattice polymers studied in \cite{CN} and for a larger class of growth models that are
+not expected to be exactly solvable in general. The examples use the boundary laws in
+\cite[Appendix~A]{KSZ}. The beta polymer requires a comparison of two point-source conventions.
 
 \paragraph{Four polymers.}
-Let $G_{a,c}$ have the gamma law of shape $a$ and rate $c$, let
-$B_{a,b}$ have the beta law, and write $B'_{a,b}$ for the beta-prime
-law with density proportional to $x^{a-1}(1+x)^{-a-b}$ on $x>0$.
-All parameters in the table are positive. Take $X,Y$ independent and
-use the $U$-quantile of the indicated law for $W$. At a vertex with
-finite incoming heights $h,g$ and $g-h\in I$, the new exponentiated height is
-$W_1e^h+W_2e^g$. The last column gives the interval of opposite tilts.
+Let $G_{a,c}$ have the gamma law of shape $a$ and rate $c$, let $B_{a,b}$ have the beta law, and
+write $B'_{a,b}$ for the beta-prime law with density proportional to $x^{a-1}(1+x)^{-a-b}$ on $x>0$.
+All parameters in the table are positive. Take $X,Y$ independent and use the $U$-quantile of the
+indicated law for $W$. At a vertex with finite incoming heights $h,g$ and $g-h\in I$, the new
+exponentiated height is $W_1e^h+W_2e^g$. The last column gives the interval of opposite tilts.
 
 \begin{center}
 \small
@@ -426,26 +436,16 @@ The argument here needs only the product equilibrium, curvature and
 moment conditions verified above.
 
 \paragraph{Normalization.}
-The normalization is forced by the variance and the mean of the
-stationary evolution. A spatial step has variance $S$ at equilibrium.
-A tilt $\theta N^{-1/3}$ changes the stationary slope in scaled
-coordinates by $m=S\beta\theta/\alpha$ in the limit. The first
-derivative of the plane at zero is $S(i-vk)$, and its second derivative
-on $i=vk$ is $Dk$. Thus the variance rate and the mean height change in
-one time unit require
+The normalization is forced by the variance and the mean of the stationary evolution. A spatial
+step has variance $S$ at equilibrium. A tilt $\theta N^{-1/3}$ changes the stationary slope in
+scaled coordinates by $m=S\beta\theta/\alpha$ in the limit. The first derivative of the plane at
+zero is $S(i-vk)$, and its second derivative on $i=vk$ is $Dk$. Thus the variance rate and the
+mean height change in one time unit require
 \[
  S\beta/\alpha^2=2,\qquad D\theta^2/(2\alpha)=m^2/4,
 \]
-which give \eqref{eq:constants}. Section~\ref{sec:forward} justifies
-the passage of the mean to the limit.
+which give \eqref{eq:constants}. Section~\ref{sec:forward} justifies the passage of the mean to the limit.
 
-The perturbed beta family in Section~\ref{sec:extensions} also
-satisfies Theorem~\ref{thm:main} for $0<\delta<2$.
-Theorem~\ref{thm:extensions} gives point-kernel convergence for
-the critical case $\delta=2$, Matsumoto--Yor and Kummer--gamma.
-The last two may have heavy-tailed point-source edges. At $\delta=2$
-the local curvature estimate degenerates at a different end of the
-gradient range. We treat these cases separately. In contrast,
 Theorem~\ref{thm:obstruction} shows that even bounded log-concave laws
 satisfying (M) and $C_3>0$ can select a different shape from a point.
 
@@ -2236,15 +2236,8 @@ and $r=e^{-x}$ gives conditional density
 up to a factor independent of $r$. The variable
 $\delta(r-s)/((1-s)(1+(\delta-1)r))$ then has the asserted beta law.
 
-\begin{theorem}\label{thm:extensions}
-For the Matsumoto--Yor and Kummer--gamma models, and for perturbed
-beta with $0<\delta\le2$, at every interior stationary tilt the point
-kernels satisfy the convergence conclusion of Theorem~\ref{thm:main}
-with the same normalization. No moment condition on $a_U$ is needed
-for the first two models.
-\end{theorem}
-
-For the proof we take the chosen tilt as base. All nearby stationary
+\paragraph{Proof of Theorem~\ref{thm:extensions}.}
+We take the chosen tilt as base. All nearby stationary
 boundary laws have uniformly bounded exponential moments in a
 neighborhood of zero. For a fixed uniform suppress its index and write
 $p(w)=\theta'(w)$ and $R(w)=p'(w)/(p(w)(1-p(w)))$ for $w<0$.

@@ -1,6 +1,6 @@
 # REF-10 · Recovering a measurable hypograph from rational values
 
-[Conclusion of Theorem 1.2](../../ksz.tex#L2150-L2174) · [Lean proof](../../Lean/KSZ/Work/REF10.lean) · [State space](../../Lean/KSZ/Work/IN04.lean#L33-L46)
+[Conclusion of Theorem 1.3](../../ksz.tex#L2150-L2174) · [Lean proof](../../Lean/KSZ/Work/REF10.lean) · [State space](../../Lean/KSZ/Work/IN04.lean#L33-L46)
 
 `KSZ.Work.REF10.measurable_profileToState` reconstructs a measurable state from a rational profile. The manuscript tests open sets using rational points. Lean instead approximates the entire hypograph in the distance used by the Dauvergne–Zhang state space.
 
