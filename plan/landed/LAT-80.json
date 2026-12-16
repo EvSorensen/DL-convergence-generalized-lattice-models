@@ -1,0 +1,13 @@
+{
+  "module": "KSZ.Work.LAT80",
+  "exports": [
+    "KSZ.Work.LAT80.Moving",
+    "KSZ.Work.LAT80.moving",
+    "KSZ.Work.LAT80.Moving.envelope",
+    "KSZ.Work.LAT80.Sharp",
+    "KSZ.Work.LAT80.compact",
+    "KSZ.Work.LAT80.slab",
+    "KSZ.Work.LAT80.cuts"
+  ],
+  "review": "Checked §§4.2–4.3. The moving bounds use a common tilt interval and arbitrary translated centers. At zero tilt Moving.envelope gives the global bound. The compact event includes simultaneous feasibility with unit parabolic coefficient and a remainder tending to zero. Slabs retain the slope restriction and cubic error. Fixed cuts allow one layer of rounding, use the limiting width and the actual rounded duration in the parabola. The only external input is IN01.Source with PC and the given environment. The four aliases come from LAT-13."
+}
