@@ -1,0 +1,10 @@
+{
+  "module": "KSZ.Work.CMP12",
+  "exports": [
+    "KSZ.Work.CMP12.triple",
+    "KSZ.Work.CMP12.dyadic_triple",
+    "KSZ.Work.CMP12.radius_data",
+    "KSZ.Work.CMP12.comparison"
+  ],
+  "review": "Checked §6.2. Centers are 0, 4R, 8R with exterior slope p and interior slopes q,u. The increment tilt gives coefficients (p−q,q−u,u−p)/2 on the three changes. Grouped copies and Brownian increments give the required independence. Marginal tails suffice for the true product. CMP13 supplies CMP09.doubling for exactly the same dyadic laws."
+}
