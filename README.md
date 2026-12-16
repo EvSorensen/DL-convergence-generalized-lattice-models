@@ -1,12 +1,12 @@
-# Strong KPZ universality for a generalized class of lattice growth models
+# Directed landscape convergence for a generalized class of lattice growth models
 
-[Read the paper](output/pdf/ksz.pdf) · [LaTeX source](ksz.tex) · [Theorem 1.1 in Lean](Lean/KSZ/Work/END04.lean) · [Join the discussion](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/discussions/142)
+[Read the paper](output/pdf/ksz.pdf) · [LaTeX source](ksz.tex) · [Theorem 1.1 in Lean](Lean/KSZ/Work/END04.lean) · [Join the discussion](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/discussions/142)
 
 What happens when we vary both endpoints of a growth process in the same random environment? For the conditional-quantile lattice models of Kołodziejek, Sorensen and Zeng, the paper proves that the entire point-source field converges in law to the **directed landscape** after centering and KPZ rescaling. The hypotheses include polymer convexity and exponential moment bounds on the boundary laws and edge scores.
 
 The main difficulty is to identify a limit when the growth rule supplies no equilibrium law for the reversed evolution. We adapt the comparison argument of Bou-Rabee, Yang and Zhang. We use Brownian equilibrium in the forward direction for the candidate limit and time reversal only for the reference landscape.
 
-**Community review.** Bartosz Kołodziejek, Evan Sorensen and Xiaolin Zeng prompted the AI agents that generated this proof. We invite the community to help us better understand KPZ universality. [Ask a question, suggest a simpler argument or flag a gap](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/discussions/142). No Lean experience is needed.
+**Community review.** Bartosz Kołodziejek, Evan Sorensen and Xiaolin Zeng prompted the AI agents that generated this proof. We invite the community to help us better understand KPZ universality. [Ask a question, suggest a simpler argument or flag a gap](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/discussions/142). No Lean experience is needed.
 
 ## What Lean verifies
 
@@ -29,7 +29,9 @@ Start with [`theorem_1_1` and `Joint`](Lean/KSZ/Work/END04.lean). The source ass
 | [Dauvergne–Virág](Lean/KSZ/Work/IN03.lean) | Rotated exponential last-passage limit |
 | [Dauvergne–Zhang](Lean/KSZ/Work/IN04.lean) | Characterization via the KPZ fixed point |
 
-The comparison argument is verified for the subsequential limits arising here. The general one-sided criterion for arbitrary kernels in Theorem 1.2, the counterexample and the extensions in Section 7 are outside the Lean endpoint. Lean checks the [symmetric exponential reference](Lean/KSZ/Work/REF03.lean). The other model examples and the comparison with the usual linear beta boundary are manuscript arguments.
+**Which examples are verified?** Lean checks the [symmetric exponential model](Lean/KSZ/Work/REF03.lean) used in the comparison. The paper also proves convergence for other examples, including the [Matsumoto–Yor, Kummer–gamma and critical perturbed beta models](ksz.tex#L2179-L2254). Lean verification of these additional examples is still incomplete.
+
+The comparison argument is verified for the subsequential limits arising here. The general one-sided criterion for arbitrary kernels in Theorem 1.2, the counterexample and the comparison with the usual linear beta boundary remain manuscript results.
 
 ## Follow the proof
 
@@ -60,11 +62,11 @@ flowchart TD
 | How is the limiting law identified? | [Local copies](Lean/KSZ/Work/CMP03.lean), [forward evolution](Lean/KSZ/Work/CMP06.lean), [comparison](Lean/KSZ/Work/CMP90.lean) and [recovery of the joint law](Lean/KSZ/Work/REF11.lean) |
 | Where are the conditional reductions discharged? | [Base model](Lean/KSZ/Work/END02.lean), [tilted model](Lean/KSZ/Work/END03.lean) and [finite-source profiles](Lean/KSZ/Work/FIN04.lean) |
 
-The [proof notes](docs/proof-routes/) explain differences between the paper and Lean. The [work plan](docs/work-packages.md) and [completion records](plan/landed/) give the dependency graph and the fully qualified names for each package. Line numbers in the original plans and records refer to the [earlier manuscript](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/blob/4887f05346c05f152a15c876e19c9bf74bf663c1/ksz.tex). The [current statement](ksz.tex#L222-L237) and [finite-source proof](ksz.tex#L1475-L1483) have the same mathematical content.
+The [proof notes](docs/proof-routes/) explain differences between the paper and Lean. The [work plan](docs/work-packages.md) and [completion records](plan/landed/) give the dependency graph and the fully qualified names for each package. Line numbers in the original plans and records refer to the [earlier manuscript](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/blob/4887f05346c05f152a15c876e19c9bf74bf663c1/ksz.tex). The [current statement](ksz.tex#L222-L237) and [finite-source proof](ksz.tex#L1475-L1483) have the same mathematical content.
 
 ## Reproduce the checks
 
-[![Verify main](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/actions/workflows/verify.yml?query=branch%3Amain) · [Independent statement review](docs/release-review.md) · [Build history](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/actions/workflows/verify.yml)
+[![Verify main](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/actions/workflows/verify.yml?query=branch%3Amain) · [Independent statement review](docs/release-review.md) · [Build history](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/actions/workflows/verify.yml)
 
 The [review record](docs/release-review.md) documents two independent local builds of the integrated proof and explains how the Lean statement matches the paper. The GitHub workflow checks the work plan, pinned files, compilation of all KSZ modules and their axiom dependencies.
 
@@ -91,7 +93,7 @@ For the current proof, build from this checkout. The [historical archive](archiv
 
 ## Contributing
 
-[Join the mathematical discussion](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/discussions/142) or [report a specific discrepancy](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/issues/new?template=mismatch.md). We especially welcome independent checks of the four inputs, extensions of the one-sided criterion and examples of models satisfying polymer convexity.
+[Join the mathematical discussion](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/discussions/142) or [report a specific discrepancy](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/issues/new?template=mismatch.md). We especially welcome independent checks of the four inputs, extensions of the one-sided criterion and examples of models satisfying polymer convexity.
 
 [Contribution guide](CONTRIBUTING.md) · [Lean overview](Lean/README.md) · [Reuse guide](docs/reuse.md) · [Agent instructions](AGENTS.md)
 

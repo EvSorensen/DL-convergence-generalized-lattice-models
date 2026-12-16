@@ -1,6 +1,6 @@
 # REF-02 · Reference tails directly from DOV
 
-[Manuscript (T2)](../../ksz.tex#L475-L479) · [§6.1, `eq:logbound` and `lem:reference`](../../ksz.tex#L1502-L1544) · [Lean proof](../../Lean/KSZ/Work/REF02.lean#L120-L176) · [PR #44](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/pull/44)
+[Manuscript (T2)](../../ksz.tex#L475-L479) · [§6.1, `eq:logbound` and `lem:reference`](../../ksz.tex#L1502-L1544) · [Lean proof](../../Lean/KSZ/Work/REF02.lean#L120-L176) · [PR #44](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/pull/44)
 
 `KSZ.Work.REF02.normalized_boxes` proves (T2) for the law `REF01.DL h` using `h : IN02.Source A`. The manuscript obtains (T1)–(T4) together by passing from exponential last passage to the landscape. For (T2) alone the DOV input suffices.
 
