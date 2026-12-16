@@ -1,0 +1,9 @@
+{
+  "module": "KSZ.Work.CMP17",
+  "exports": [
+    "KSZ.Work.CMP17.Uniform",
+    "KSZ.Work.CMP17.comparison",
+    "KSZ.Work.CMP17.Uniform.errors"
+  ],
+  "review": "Checked the rational mesh in §6.5. The eventual estimates from CMP14 and CMP16 are intersected before choosing the orbits, j < m^36, admissible windows or trial versions. LowerControl and both regularity bounds cover all sixteen tests and the m^80 second moment. The fixed m^(−180) tolerance suffices for CMP90 and does not assert every decay order."
+}
