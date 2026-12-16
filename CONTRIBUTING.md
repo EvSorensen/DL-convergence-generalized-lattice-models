@@ -1,8 +1,18 @@
 # Contributing to the directed landscape formalization
 
+## Discuss the mathematics
+
+Questions and partial arguments are welcome in [the discussion](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/discussions/142). A useful starting point is a page or equation and the step you would like to understand. For a specific mismatch, [open an issue](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/issues/new?template=mismatch.md) and include the revision you read. You can contribute without writing Lean.
+
+- **Check a proof.** Point out a missing hypothesis or a simplification. For a result from one of the [four input papers](docs/assumptions.md), compare the original statement with the Lean parameters, including normalization and quantifiers.
+- **Test the scope.** Suggest a model satisfying polymer convexity or a way to extend the one-sided identification argument. Say which hypotheses the example meets and which are open.
+- **Extend the formalization.** Describe the proposed Lean statement and its mathematical inputs. The [statement review](docs/release-review.md) records what Theorem 1.1 already covers.
+
+## Work on a proof package
+
 The [scope](Lean/GOAL.md) and [input boundary](docs/assumptions.md) govern mathematical changes. [AGENTS.md](AGENTS.md) is the short handoff for a worker. Infrastructure PRs can explain their scope directly.
 
-## Coordinate one package
+### Coordinate one package
 
 1. Start from an up-to-date checkout of main. Run `python3 scripts/plan.py ready --github`. It filters by merged dependency records in your checkout and then removes IDs in open issue and PR titles upstream. The GitHub CLI needs read access. An API error invalidates the search. Offline, run `python3 scripts/plan.py ready` and have someone with access check the queue.
 2. Choose a package and run `python3 scripts/plan.py show LAT-05`, substituting its ID. Copy the brief into a [proof package issue](.github/ISSUE_TEMPLATE/package.md) titled, for example, `[LAT-05] Compact-tilt Taylor bounds`. Record the base commit, worker and proposed public signature. One coordinator can do this for several external workers. Share private sources only with authorized participants.
