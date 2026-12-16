@@ -1,0 +1,20 @@
+{
+  "module": "KSZ.Work.CMP05",
+  "exports": [
+    "KSZ.Work.CMP05.sampleLaw",
+    "KSZ.Work.CMP05.marked_graph",
+    "KSZ.Work.CMP05.graph",
+    "KSZ.Work.CMP05.joint",
+    "KSZ.Work.CMP05.tilted_trial",
+    "KSZ.Work.CMP05.dilate",
+    "KSZ.Work.CMP05.dilate_apply",
+    "KSZ.Work.CMP05.dilate_meas",
+    "KSZ.Work.CMP05.reindex",
+    "KSZ.Work.CMP05.Output",
+    "KSZ.Work.CMP05.scale_output",
+    "KSZ.Work.CMP05.rational_output",
+    "KSZ.Work.CMP05.slope",
+    "KSZ.Work.CMP05.forward"
+  ],
+  "review": "Checked §5.2. The moving stationary input has slope +2αθ. The output retains the absolute pin. Reindexing uses unit-time drift h^(1/3)m at duration h without assuming scaling invariance of a candidate. CMP-06 uses joint, rational_output, reindex and scale_output. LAT90.vertexSharp supplies the intermediate vertex estimate in END-02."
+}
