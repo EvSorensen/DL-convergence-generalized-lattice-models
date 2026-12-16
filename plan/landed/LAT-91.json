@@ -1,0 +1,8 @@
+{
+  "module": "KSZ.Work.LAT91",
+  "exports": [
+    "KSZ.Work.LAT91.interpolate",
+    "KSZ.Work.LAT91.midpoints"
+  ],
+  "review": "Checked §5 and Conclusion.Midpoints. Enlarging the window and using a quarter of the minimum duration covers all interpolation corners. Grid depth j controls interpolation depth j+1 after both mesh errors. Convexity preserves the common event. midpoints uses q = 2^(−1/3), prefactor C/q and zero remainder with the required order of limits. Only IN01.Source and the PC model remain."
+}
