@@ -1,0 +1,8 @@
+{
+  "module": "KSZ.Work.END04",
+  "exports": [
+    "KSZ.Work.END04.Joint",
+    "KSZ.Work.END04.theorem_1_1"
+  ],
+  "review": "Independent review of Theorem 1.1 and all four input statements confirmed the kernel, every fixed interior tilt and joint deterministic finite-source conclusions. No extra probability estimates are assumed. The integrated proof matches the clean checkout and archive builds. See docs/release-review.md for the exact revisions and local verification."
+}
