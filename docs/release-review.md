@@ -1,14 +1,14 @@
 # Theorem 1.1 under four external results
 
-**END-99 review.** [The integrated proof](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/commit/73ae566047a3f64a6a56260f091f4de9e61ee9f8) establishes Theorem 1.1 under the four source results. [The paper revision](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/commit/8b70f1fe75d69968f330c591d6d24ac9d8c4ff1a) preserves all 299 Lean files and all 20 formal statement blocks. The independent checks covered the actual theorem arguments and the joint conclusions. This is a private mathematical review. Publication requires separate maintainer approval.
+**END-99 review.** [The integrated proof](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/commit/73ae566047a3f64a6a56260f091f4de9e61ee9f8) establishes Theorem 1.1 under the four source results. [The paper revision](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/commit/8b70f1fe75d69968f330c591d6d24ac9d8c4ff1a) preserves all 299 Lean files and all 20 formal statement blocks. The independent checks covered the actual theorem arguments and the joint conclusions. This is a private mathematical review. Publication requires separate maintainer approval.
 
 [Theorem 1.1](../ksz.tex#L222-L237) · [Finite-source proof](../ksz.tex#L1475-L1483) · [Lean theorem](../Lean/KSZ/Work/END04.lean) · [Assumptions](assumptions.md) · [Build instructions](verification.md)
 
-The integrated proof has Git tree `cdc8499f1892fc883fc9035d7721eaf2263dfe2f`. It combines [END-03](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/pull/131) with the approved [END-04 source](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/blob/c8466f5fc9dd7f93d3ed713de6592ee8542cfe37/Lean/KSZ/Work/END04.lean) and its completion record. The only change under `Lean/` relative to that original END-04 commit is the import and two additional results in LAT12. Astra's [earlier reproduction](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/blob/b43e8864d239ebb138638d7acba60c1451139bf3/docs/release-review.md) covers the original commit. Its counts and hashes apply to that revision alone.
+The integrated proof has Git tree `cdc8499f1892fc883fc9035d7721eaf2263dfe2f`. It combines [END-03](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/pull/131) with the approved [END-04 source](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/blob/c8466f5fc9dd7f93d3ed713de6592ee8542cfe37/Lean/KSZ/Work/END04.lean) and its completion record. The only change under `Lean/` relative to that original END-04 commit is the import and two additional results in LAT12. Astra's [earlier reproduction](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/blob/b43e8864d239ebb138638d7acba60c1451139bf3/docs/release-review.md) covers the original commit. Its counts and hashes apply to that revision alone.
 
 ## Independent statement review
 
-The integration review compared these Lean sources with the manuscript in [PR #140](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/pull/140). Its TeX and PDF match revision `5250855746458f376b90d2c9d995240b7dd6063c` byte for byte. Three independent Codex readers examined the source boundary, the one-sided comparison and the public theorem separately. This is an AI review. It does not represent human peer review or authorization to publish.
+The integration review compared these Lean sources with the manuscript in [PR #140](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/pull/140). Its TeX and PDF match revision `5250855746458f376b90d2c9d995240b7dd6063c` byte for byte. Three independent Codex readers examined the source boundary, the one-sided comparison and the public theorem separately. This is an AI review. It does not represent human peer review or authorization to publish.
 
 ### Theorem and applications
 
@@ -30,7 +30,7 @@ The axiom scan checks the dependency closure of the Lean proofs. It cannot verif
 
 ## Local proof reproduction, 16 December 2026
 
-Two builds started with empty KSZ build directories, first in a detached checkout and then in a separate extraction of its Git archive. They shared the pinned dependency cache. The builds used Lean 4.36.0 (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`), Lake 5.0.0-src+611c117, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, Python 3.12.14 and Git 2.56.1.windows.2 on Windows x86-64. All nine dependency repositories matched the pinned revisions and had clean working trees before and after each run. The original clean builds used local commit `f9c669f65e8b945e12f70dae775687165f209ed4`. The entire Git tree, including all 436 file hashes, matches the merge of [PR #133](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/pull/133).
+Two builds started with empty KSZ build directories, first in a detached checkout and then in a separate extraction of its Git archive. They shared the pinned dependency cache. The builds used Lean 4.36.0 (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`), Lake 5.0.0-src+611c117, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, Python 3.12.14 and Git 2.56.1.windows.2 on Windows x86-64. All nine dependency repositories matched the pinned revisions and had clean working trees before and after each run. The original clean builds used local commit `f9c669f65e8b945e12f70dae775687165f209ed4`. The entire Git tree, including all 436 file hashes, matches the merge of [PR #133](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/pull/133).
 
 | Check | Result in each build |
 | --- | --- |
@@ -48,7 +48,7 @@ The traversal started at `KSZ.Work.END04.theorem_1_1` and followed the constants
 
 ### Check the integrated revision
 
-The public entry point is the unchanged source approved in [PR #133](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/pull/133). The audit of the proof sources and the private archive used 64 proof records. END-99 adds this document and one review record. The record repeats the two END-04 declarations in the original order. Thus a checkout with END-99 has 65 records and 1,302 export entries for the same 1,300 distinct names.
+The public entry point is the unchanged source approved in [PR #133](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/pull/133). The audit of the proof sources and the private archive used 64 proof records. END-99 adds this document and one review record. The record repeats the two END-04 declarations in the original order. Thus a checkout with END-99 has 65 records and 1,302 export entries for the same 1,300 distinct names.
 
 The revised manuscript and guides were checked from an extracted archive using the completed proof build cache. All Lean inputs were identical. The plan, five script tests, build, full audit, named reports and client applications passed. The Git manifests of the tested PR heads matched the corresponding merge commits. Each Git archive is identified separately because commit metadata affects the tar bytes.
 
@@ -156,7 +156,7 @@ The proof snapshot contains the earlier manuscript. The paper revision adds the 
 
 | Integrated revision | Git tree | SHA-256 of file manifest | SHA-256 of private Git tar |
 | --- | --- | --- | --- |
-| [END-04](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/commit/73ae566047a3f64a6a56260f091f4de9e61ee9f8) | `cdc8499f1892fc883fc9035d7721eaf2263dfe2f` | `d4d6166153545ae56d37ba5086128577ac8bddeb6ca8c66ccacb95d260003f14` | `8e9a58aef2e899c2c0da0dacb77ecdd9fe71e062d7beb5420c766dbd48f49a8c` |
-| [Paper and guides](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/commit/8b70f1fe75d69968f330c591d6d24ac9d8c4ff1a) | `fb27e3aa4a9f8ef8b757ed96f6123a04ad845862` | `a3dce5d7f29b408f5c0698aa268bbb6a99be90847368bd9688989bcc6115e8a5` | `8ce41415e9ce4d8e745ccd681f97b8d3a38cffd452dadc07b2d9987f69244909` |
+| [END-04](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/commit/73ae566047a3f64a6a56260f091f4de9e61ee9f8) | `cdc8499f1892fc883fc9035d7721eaf2263dfe2f` | `d4d6166153545ae56d37ba5086128577ac8bddeb6ca8c66ccacb95d260003f14` | `8e9a58aef2e899c2c0da0dacb77ecdd9fe71e062d7beb5420c766dbd48f49a8c` |
+| [Paper and guides](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/commit/8b70f1fe75d69968f330c591d6d24ac9d8c4ff1a) | `fb27e3aa4a9f8ef8b757ed96f6123a04ad845862` | `a3dce5d7f29b408f5c0698aa268bbb6a99be90847368bd9688989bcc6115e8a5` | `8ce41415e9ce4d8e745ccd681f97b8d3a38cffd452dadc07b2d9987f69244909` |
 
 The file manifest has one line per tracked file sorted by path, with the lowercase SHA-256 digest, two spaces, the repository-relative path and LF. Git tar metadata and line endings in Lean output can vary across platforms.

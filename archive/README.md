@@ -2,7 +2,7 @@
 
 For the current result, read the [paper](../output/pdf/ksz.pdf), inspect [Theorem 1.1 in Lean](../Lean/KSZ/Work/END04.lean) or [build from the repository](../docs/verification.md).
 
-The following files document the [initial revision](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/tree/be6240c81e967d4c897e7afad81a3a05963300c0). They predate the integrated proof of Theorem 1.1.
+The following files document the [initial revision](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/tree/be6240c81e967d4c897e7afad81a3a05963300c0). They predate the integrated proof of Theorem 1.1.
 
 | File | Historical scope |
 | --- | --- |

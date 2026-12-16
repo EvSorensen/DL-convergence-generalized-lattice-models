@@ -1,6 +1,6 @@
 # REF-05 · From DV graphs directly to exponential kernel convergence
 
-[Manuscript §6.1, proof of `lem:reference`](../../ksz.tex#L1530-L1543) · [Lean proof](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/blob/d55b96b663a16b7a4b852e6cba41c64975e66bba/Lean/KSZ/Work/REF05.lean#L317-L347) · [Proof PR #47](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/pull/47)
+[Manuscript §6.1, proof of `lem:reference`](../../ksz.tex#L1530-L1543) · [Lean proof](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/blob/d55b96b663a16b7a4b852e6cba41c64975e66bba/Lean/KSZ/Work/REF05.lean#L317-L347) · [Proof PR #47](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/pull/47)
 
 Lean checks weak convergence of the entire sequence of interpolated exponential kernels in the compact-open topology on $s<t$. The theorem `KSZ.Work.REF05.convergence` takes the graph limit `IN03.Source DL` from [Dauvergne–Virág, Corollary 16.1](https://arxiv.org/pdf/2104.08210v4#page=123). The proof of that external result remains outside this formalization.
 
@@ -16,7 +16,7 @@ The paper first uses the lattice estimates to obtain continuous subsequential li
 
 ## Consequences
 
-The exponential convergence step needs neither an independent tightness argument nor a joint coupling as input. The [plan change](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/pull/46) removes LAT-91 only from REF-05. General kernels still require their own midpoint control. The argument uses full graph convergence, the exact exponential mesh correspondence and a strictly positive limiting time gap. It says nothing about convergence on the diagonal.
+The exponential convergence step needs neither an independent tightness argument nor a joint coupling as input. The [plan change](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/pull/46) removes LAT-91 only from REF-05. General kernels still require their own midpoint control. The argument uses full graph convergence, the exact exponential mesh correspondence and a strictly positive limiting time gap. It says nothing about convergence on the diagonal.
 
 ## Suggestion for the authors
 

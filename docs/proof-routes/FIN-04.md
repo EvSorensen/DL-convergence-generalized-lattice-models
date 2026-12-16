@@ -1,6 +1,6 @@
 # FIN-04 · Passing from the vertex bound to joint convergence
 
-[Theorem 1.1, `thm:main`](../../ksz.tex#L222-L236) · [End of its proof](../../ksz.tex#L1470-L1483) · [Lean proof](../../Lean/KSZ/Work/FIN04.lean#L191-L216) · [PR #37](https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape/pull/37)
+[Theorem 1.1, `thm:main`](../../ksz.tex#L222-L236) · [End of its proof](../../ksz.tex#L1470-L1483) · [Lean proof](../../Lean/KSZ/Work/FIN04.lean#L191-L216) · [PR #37](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/pull/37)
 
 `KSZ.Work.FIN04.joint_tendsto` works for any limiting kernel law. Under (PC), for each admissible rate, it assumes convergence of the deterministic data and weak convergence of the point kernels at the chosen scales. The identification of the limit as the directed landscape is separate.
 

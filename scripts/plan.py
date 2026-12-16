@@ -132,7 +132,7 @@ def claims():
     # A GitHub read failure must never masquerade as an empty queue.
     held = {}
     for kind in ("issue", "pr"):
-        cmd = ["gh", kind, "list", "--repo", "EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape",
+        cmd = ["gh", kind, "list", "--repo", "EvSorensen/DL-convergence-generalized-lattice-models",
                "--state", "open", "--limit", "1000", "--json", "title,url"]
         items = json.loads(subprocess.check_output(cmd, cwd=ROOT, text=True))
         require(len(items) < 1000, f"Too many open {kind}s for a complete query")

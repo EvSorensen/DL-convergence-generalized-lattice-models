@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "For the Lean development, cite this repository and the commit you used. Cite the mathematical papers separately."
-title: "Strong KPZ universality for a generalized class of lattice growth models — Lean formalization"
+title: "Directed landscape convergence for a generalized class of lattice growth models — Lean formalization"
 type: software
 authors:
   - name: "KSZ formalization contributors"
-repository-code: "https://github.com/EvSorensen/Bartek-Evan-Xiaolin-Directed-Landscape"
+repository-code: "https://github.com/EvSorensen/DL-convergence-generalized-lattice-models"
 license: Apache-2.0
 keywords:
   - Lean 4
