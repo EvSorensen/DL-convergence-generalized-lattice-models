@@ -1,0 +1,9 @@
+{
+  "module": "KSZ.Work.END02",
+  "exports": [
+    "KSZ.Work.END02.compactSharp",
+    "KSZ.Work.END02.gridBoxes",
+    "KSZ.Work.END02.convergence"
+  ],
+  "review": "Checked Theorem 1.1 at the base law. Both box specializations keep the actual slab length. LAT-90 and LAT-91, the proved copies, Brownian evolution and comparison estimates discharge the internal hypotheses. The compact-open limit concerns one continuous four-coordinate field. Only the model and four named sources remain, with DV and DZ using the same DOV law."
+}
