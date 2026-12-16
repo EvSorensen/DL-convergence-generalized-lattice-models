@@ -170,4 +170,4 @@ The files in [KSZ](KSZ) are organized by argument.
 | Transition, Wedges | Continuity of each observable expectation by a pathwise stability bound and dominated convergence, and locally uniform finite-wedge approximation. |
 | Limit, Characterization, Conclusion | Laws on continuous kernels, profiled tests, order and shift rules, recovery of each finite-wedge law jointly at all rational targets, and convergence of the full sequence from tightness and uniqueness. |
 
-The auxiliary results do not cover the entire paper. The bounded obstruction, the three nonlinear families and the final joint weak convergence of finite-source outputs do not have end-to-end Lean proofs in this project.
+The earlier reduction stopped short of joint convergence for finite-source outputs. [FIN-04](KSZ/Work/FIN04.lean) now proves that step. The bounded counterexample in Section 2 and the convergence results for the three nonlinear families in Section 7 still await complete Lean verification.
