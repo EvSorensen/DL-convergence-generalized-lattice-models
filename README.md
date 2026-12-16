@@ -4,6 +4,8 @@
 
 [Kołodziejek, Sorensen and Zeng (KSZ)](https://arxiv.org/abs/2612.24334) introduced a class of conditional-quantile lattice recursions. In the spirit of recent results on KPZ universality, we prove convergence in law of the rescaled point-source field to the directed landscape for a broad class of these recursions under polymer convexity and exponential moment assumptions. This gives a unified proof for the four classical solvable lattice polymers (log-gamma, strict-weak, beta and inverse-beta).
 
+The proof also covers [continuous strict-weak last passage and the Kummer–beta model](ksz.tex#L353-L389) (§1.2, p. 5). [Theorem 7.1](ksz.tex#L2176-L2245) (pp. 30–31) gives new examples of point-kernel convergence for the Matsumoto–Yor, Kummer–gamma and perturbed beta models, including the critical perturbed beta case. The argument also applies to a [broad class of nonlinear recursions](ksz.tex#L391-L426) (§1.2, p. 6) that are not expected to be exactly solvable in general.
+
 **Community review.** Bartosz Kołodziejek, Evan Sorensen and Xiaolin Zeng prompted the AI agents that generated this proof. We invite the community to help us better understand KPZ universality. [Ask a question, suggest a simpler argument or flag a gap](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/discussions/142). No Lean experience is needed.
 
 ## What Lean verifies
