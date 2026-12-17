@@ -221,6 +221,22 @@
       }
     ]
   },
+  "PathLaws/Convergence/StrictTimeRectangleCover.lean": {
+    "sha256": "f71a7d6defbdd928b18e5df7578c7ef263cc654f4bd57696a515f0a37669dd58",
+    "result": "cf7487325e101fc8045ef282c10992169c76a9666128dcb1cd6657c5aa870a25",
+    "edits": [
+      {
+        "line": 46,
+        "before": "def strictTimeRectangle (i : StrictTimeRectangleIndex) : Set (Fin 4 → ℝ) :=\n",
+        "after": "noncomputable def strictTimeRectangle (i : StrictTimeRectangleIndex) : Set (Fin 4 → ℝ) :=\n"
+      },
+      {
+        "line": 72,
+        "before": "def strictTimeLiftedRectangle (i : StrictTimeRectangleIndex) :\n",
+        "after": "noncomputable def strictTimeLiftedRectangle (i : StrictTimeRectangleIndex) :\n"
+      }
+    ]
+  },
   "PathLaws/Frozen/KH/BrownianTools/BrownianGrowthExponent.lean": {
     "sha256": "ff21c23cfc77ddfa1fe6c8e71738afebc9c29335dd9050212ed6d2ab812236a7",
     "result": "3f258c6c00a68cab418d6d5ccc4770f42c9696b9bb55988ab1c36547ffb0610b",
@@ -240,6 +256,17 @@
         "line": 84,
         "before": "      let J : Finset Θ := F.map (Function.Embedding.subtype D)\n",
         "after": "      let J : Finset Θ := F.map (⟨Subtype.val, Subtype.val_injective⟩ : (↥D) ↪ Θ)\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/AiryActualPassageError.lean": {
+    "sha256": "3b03d715258a7e2e81e3242bdcb1db82e0cd1a4b4d80fa595b62119396614802",
+    "result": "361601607f544e51a9ad57bf7c096868a5f3c6a9ad946016f6ab139d8f69a138",
+    "edits": [
+      {
+        "line": 211,
+        "before": "    change (1 < |lastPassage (wienerProfiles x hx n (W n b)) (interval x hx) - center x n|) = _\n",
+        "after": "    change (1 < |lastPassage (wienerProfiles x hx n (W n b)) (interval x hx) - center x n|) ↔ _\n"
       }
     ]
   },
@@ -287,6 +314,33 @@
       }
     ]
   },
+  "PathLaws/LastPassage/AirySeamExcessTail.lean": {
+    "sha256": "cdcafb59e5e2a24255a99a801497743f7d81d1d333cef8b444fedc1ccf38b5ea",
+    "result": "2c8d687d887e6f2de8971940fd31e211819e720f4c3b35612740f9af7cbe5525",
+    "edits": [
+      {
+        "line": 122,
+        "before": "private abbrev remoteCellFailure (a b : ℝ) (l : ℤ) : Set SeamPaths :=\n",
+        "after": "private noncomputable abbrev remoteCellFailure (a b : ℝ) (l : ℤ) : Set SeamPaths :=\n"
+      },
+      {
+        "line": 187,
+        "before": "private abbrev remoteFailure (a b : ℝ) (N : ℕ) : Set SeamPaths :=\n",
+        "after": "private noncomputable abbrev remoteFailure (a b : ℝ) (N : ℕ) : Set SeamPaths :=\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/AirySheetMelonObservations.lean": {
+    "sha256": "622c6f3802be17a6a5d1ba61159cb221d5da873e37226b3eed049da8be11b8a6",
+    "result": "c15a88fc569180f530968c2bfb79ccbaba3fc784bb4fcabf341218c5baf76b24",
+    "edits": [
+      {
+        "line": 75,
+        "before": "def sheetMelonMeetingAt {n : ℕ} (a b : TimeInterval) (_ha : 0 ≤ a.val.1)\n",
+        "after": "noncomputable def sheetMelonMeetingAt {n : ℕ} (a b : TimeInterval) (_ha : 0 ≤ a.val.1)\n"
+      }
+    ]
+  },
   "PathLaws/LastPassage/AvoidingWalkConnectivity.lean": {
     "sha256": "4b1da017879d163d94eefcaad50ce3d680af00bacd6e5c6285aecd876fa7d1fc",
     "result": "932f39b1b20584a206463469dacb38f3e9dae7bd4180539e44a6abba8645e3d9",
@@ -295,6 +349,22 @@
         "line": 451,
         "before": "    | h k ih =>\n",
         "after": "    | ind k ih =>\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/BrownianAiryCountMoments.lean": {
+    "sha256": "a16dae920580bad3a37564821f1ca897eee23b12e41af31f65ac640d222f44fb",
+    "result": "1efa5d96ab79ab5179568e73f20b353ca25ab03daecb2598ff7b4d8f7aeef7e6",
+    "edits": [
+      {
+        "line": 296,
+        "before": "        (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B} :=\n      (((measurable_pi_apply i).comp (measurable_subtype_coe.comp\n        (measurable_pi_apply (0 : Fin 1)))).div_const _ ) hB\n",
+        "after": "        (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B} := by\n      have hcoord : Measurable (fun Y : Fin 1 → BrownianChamber N => (Y 0).1 i) :=\n        (measurable_pi_apply i).comp (measurable_subtype_coe.comp (measurable_pi_apply (0 : Fin 1)))\n      exact (hcoord.div_const (Real.sqrt (t 0 : ℝ))) hB\n"
+      },
+      {
+        "line": 462,
+        "before": "        v 0 i / Real.sqrt (t 0 : ℝ) ∈ B} :=\n      (((measurable_pi_apply i).comp (measurable_pi_apply (0 : Fin 1))).div_const _)\n        measurableSet_Ioc\n",
+        "after": "        v 0 i / Real.sqrt (t 0 : ℝ) ∈ B} := by\n      have hcoord : Measurable (fun v : Fin 1 → Fin N → ℝ => v 0 i) :=\n        (measurable_pi_apply i).comp (measurable_pi_apply (0 : Fin 1))\n      exact (hcoord.div_const (Real.sqrt (t 0 : ℝ))) (show MeasurableSet B from measurableSet_Ioc)\n"
       }
     ]
   },
@@ -309,6 +379,22 @@
       }
     ]
   },
+  "PathLaws/LastPassage/BrownianAiryOrderedFDD.lean": {
+    "sha256": "42a555cc9cc62d120fb5324ba3bfd86395fbe232b424b4b5f92fdea20ef88995",
+    "result": "720a63b8695a444390c0d6394716ca1fb3f0ce7d3c55ba50ce7796496d699ea1",
+    "edits": [
+      {
+        "line": 113,
+        "before": "",
+        "after": "  -- Form the interval mask before introducing the decision procedure for membership in B.\n  let L (m : ℕ) (z : Fin m → X) := (Matrix.of fun i j =>\n    (scale / Real.sqrt (t 0 : ℝ)) * hermiteExtendedFiniteKernel N 0 (φ (z i).2) (φ (z j).2) *\n      (if (z j).2 ∈ Set.Ioc a b then 1 else 0)).det\n"
+      },
+      {
+        "line": 122,
+        "before": "  let L (m : ℕ) (z : Fin m → X) := (Matrix.of fun i j =>\n    (scale / Real.sqrt (t 0 : ℝ)) * hermiteExtendedFiniteKernel N 0 (φ (z i).2) (φ (z j).2) *\n      (if (z j).2 ∈ Set.Ioc a b then 1 else 0)).det\n",
+        "after": ""
+      }
+    ]
+  },
   "PathLaws/LastPassage/BrownianBridgeTimeChange.lean": {
     "sha256": "54272a590cd92a1008564a35ea944ca305beeb79fb5e385ed50e9acb590e1160",
     "result": "cc8ae76bf7d13476785759c113a48c75468b9252cdf94a7bd488aad2b68f6934",
@@ -317,6 +403,17 @@
         "line": 22,
         "before": "      (continuous_const.add continuous_subtype_val) (by intro r; have := r.property; positivity)⟩\n",
         "after": "      (continuous_const.add continuous_subtype_val) (fun r =>\n        ne_of_gt (add_pos_of_pos_of_nonneg zero_lt_one r.property))⟩\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/BrownianChamberBlockGibbs.lean": {
+    "sha256": "01d481ba490404bbaa445eb9e303c1ce4d94fa4979deedbb7b9c7c4002c188b0",
+    "result": "e2f899ad6a7fcb1661603f3477a9d421e090a1a27681fb612c2ade52ca52548f",
+    "edits": [
+      {
+        "line": 35,
+        "before": "",
+        "after": "set_option maxHeartbeats 450000 in\n"
       }
     ]
   },
@@ -353,6 +450,39 @@
       }
     ]
   },
+  "PathLaws/LastPassage/BrownianConcreteLongExit.lean": {
+    "sha256": "19e6bc4d16675635f41b7b790d0e36b69a5812db2058503d26dca60c7ac60914",
+    "result": "0e9fa4dec33046d35c256e92f1f9642cda6a6672e8a6d0a297d01dffa481cadf",
+    "edits": [
+      {
+        "line": 404,
+        "before": "    (continuousOn_id.inv₀ (fun u hu => ne_of_gt\n",
+        "after": "    ((continuousOn_id (s := Set.uIcc a b)).inv₀ (fun u hu => ne_of_gt\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/BrownianConcreteLowerTailInputs.lean": {
+    "sha256": "4827c0e7dc7073f15b96f8070653cfcb65dd5f25fdc72f1d9b05ec98fca65a38",
+    "result": "d11d4e2f694a5a9d833fa447991b60b2e8b60865a73bc9576b9d877c23db12bb",
+    "edits": [
+      {
+        "line": 29,
+        "before": "    (continuousOn_id.inv₀ (fun u hu => ne_of_gt\n",
+        "after": "    ((continuousOn_id (s := Set.uIcc a b)).inv₀ (fun u hu => ne_of_gt\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/BrownianConcreteWrongExit.lean": {
+    "sha256": "e6d7ce81c0e90092c0fef8346b005280d069f37a673a338bd11fa69ebeff7f7d",
+    "result": "7fdcd9656499f7d2dbda6731a673325d977772f29bec45bdde774fe84760dd30",
+    "edits": [
+      {
+        "line": 274,
+        "before": "    (continuousOn_id.inv₀ (fun u hu => ne_of_gt\n",
+        "after": "    ((continuousOn_id (s := Set.uIcc a b)).inv₀ (fun u hu => ne_of_gt\n"
+      }
+    ]
+  },
   "PathLaws/LastPassage/BrownianFutureWordConditioning.lean": {
     "sha256": "219b302e303a811ce02a4bd439e2f174872447f3842df984823f889c01b8a0c2",
     "result": "d40735264a7edb0965fbe9593c724fb7fcfa2cfe2764f50ed8a3a10791c7aa61",
@@ -377,7 +507,7 @@
   },
   "PathLaws/LastPassage/BrownianMelonEntranceLaw.lean": {
     "sha256": "efe9adc61120e8f1615d8dbc6f5b132a2da31817e1407b5aef7315ddf32ad582",
-    "result": "de80494a240985bfb003167c75b147a654abf44324496516d285d6ee6ee05ee0",
+    "result": "f9aa05a0bf6f81756f7872e08d4cbd49632efdde60cbc1cafeae237bc9a4cc42",
     "edits": [
       {
         "line": 127,
@@ -388,6 +518,22 @@
         "line": 281,
         "before": "    apply propext\n",
         "after": ""
+      },
+      {
+        "line": 310,
+        "before": "    exact he.symm ▸ hw\n",
+        "after": "    exact he.mpr hw\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/BrownianMelonJumpPointwise.lean": {
+    "sha256": "28c2e1167ddc5531ab5e902e04529a608c98b3e726f4860f473d4c8f2e3ce08a",
+    "result": "99c92cd7fbd3862b9c4ae15d8b4b03259ef7f9e854b3ad856b4f169174676be4",
+    "edits": [
+      {
+        "line": 258,
+        "before": "private def farSet (a j n : ℕ) (hn : a + 1 + j = n) (x y ε c : ℝ)\n",
+        "after": "private noncomputable def farSet (a j n : ℕ) (hn : a + 1 + j = n) (x y ε c : ℝ)\n"
       }
     ]
   },
@@ -399,6 +545,17 @@
         "line": 109,
         "before": "    exact propext (lt_iff_le_and_ne.trans (by simp [Ne.symm hw]))\n",
         "after": "    exact lt_iff_le_and_ne.trans (by simp [Ne.symm hw])\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/BrownianTemporalGridLimitOverlaps.lean": {
+    "sha256": "a11a80487644697d112a4ce58cc8fa544314c8e88398a02a0de1c97276724b7f",
+    "result": "aee44e0b707d1a470af098df38d7f35e12969ecbba96f678aa9eaad0239e4d63",
+    "edits": [
+      {
+        "line": 33,
+        "before": "    exact closure_minimal hf (isClosed_eq\n",
+        "after": "    have hsub : D ⊆ {v : ↥(S i ∩ S j) | f i ⟨v.1, v.2.1⟩ = f j ⟨v.1, v.2.2⟩} :=\n      fun v hv => hf v hv\n    exact closure_minimal hsub (isClosed_eq\n"
       }
     ]
   },
@@ -439,6 +596,17 @@
       }
     ]
   },
+  "PathLaws/LastPassage/CHCentralGoodExteriorEvent.lean": {
+    "sha256": "dac0cf41ca12b6618994f9f91cbe16e546da91957951b115ec68425466b64c8b",
+    "result": "48af9c7f9aae0e7ae634d8081d031f2161d3a481406d7c87e3d6d3d62fa725f8",
+    "edits": [
+      {
+        "line": 258,
+        "before": "    refine (measure_mono (fun p hp => hthreshold.trans_lt hp)).trans_lt ?_\n",
+        "after": "    have hsub : {p : L | H < p (Fin.last n) v} ⊆\n        {p : L | M + (K : ℝ) * T + (((n + 1 : ℕ) : ℝ) + R) * Real.sqrt T <\n          p (Fin.last n) v} := fun p hp => hthreshold.trans_lt hp\n    refine (measure_mono hsub).trans_lt ?_\n"
+      }
+    ]
+  },
   "PathLaws/LastPassage/CHCentralGoodFiberIntegration.lean": {
     "sha256": "3c037acb1cefdae762aeefbcf9d698e3970e6aa1a680a0031c336344c1d13186",
     "result": "0b12f88335f662012514628341e99da4020c7bf42b3b280fa19ba1dbbf6babd2",
@@ -447,6 +615,17 @@
         "line": 90,
         "before": "    rw [← measure_union (disjoint_left.mpr fun z hz hz' => hz'.2 hz.2)\n",
         "after": "    rw [← measure_union (show Disjoint (E ∩ C) (E ∩ Cᶜ) from\n      disjoint_left.mpr fun z hz hz' => hz'.2 hz.2)\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/CHCentralMinimumGapFiber.lean": {
+    "sha256": "e9f68f4bfaf99c77a2b9c65edf68284939be380d13fa78e13b47248ad9164d74",
+    "result": "68993600c670182aa7d74906bd46ae26332618afd7841ba08fcff11a5c4df1a4",
+    "edits": [
+      {
+        "line": 397,
+        "before": "def chCentralReconstructedSmallGap {s t T : ℝ} (hs : 0 < s) (hst : s < t)\n",
+        "after": "noncomputable def chCentralReconstructedSmallGap {s t T : ℝ} (hs : 0 < s) (hst : s < t)\n"
       }
     ]
   },
@@ -529,6 +708,22 @@
       }
     ]
   },
+  "PathLaws/LastPassage/CHScalarCappedBridgeComparison.lean": {
+    "sha256": "1154a374897abc72be5290ecf3bcf669236f180ef7af8cf89838d2c982bea669",
+    "result": "db00522288f8036faed5ff4d7ed16c49dcdaad66b7b5aed0b9b044ed18a5843d",
+    "edits": [
+      {
+        "line": 143,
+        "before": "    have ha : A.Nonempty := hp.mono fun z hz =>\n",
+        "after": "    have ha : A.Nonempty := hp.mono fun z (hz : z ∈ B) =>\n"
+      },
+      {
+        "line": 299,
+        "before": "  have hA : A.Finite :=\n    (finite_coe_iff.mp (finite_admissible univ d (fun _ => a) (fun _ => b)\n      (fun t => (t.val : ℤ)))).subset fun _ hz => hz.1\n",
+        "after": "  have hfinite : {z : Heights 1 m | Admissible univ d (fun _ => a) (fun _ => b)\n      (fun t => (t.val : ℤ)) z}.Finite :=\n    finite_coe_iff.mp (finite_admissible univ d (fun _ => a) (fun _ => b)\n      (fun t => (t.val : ℤ)))\n  have hA : A.Finite := hfinite.subset fun _ hz => hz.1\n"
+      }
+    ]
+  },
   "PathLaws/LastPassage/CHStoppedMelonCentralEstimates.lean": {
     "sha256": "3167a67822c5a0e2e05da9ca18c5f08b00192668b4209f3571c3eee33ca9fb86",
     "result": "af55a95c53f36c4c5ee3a1165997144305d26f1aee50287bb0c42616fd1f856a",
@@ -537,6 +732,49 @@
         "line": 500,
         "before": "        hae.mono fun X hX => propext (iff_of_true hX.ne' (mem_univ X))\n",
         "after": "        hae.mono fun X hX => iff_of_true hX.ne' (mem_univ X)\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/CHStoppedRankOneUnequalPins.lean": {
+    "sha256": "02c4b603eed40770fabb12cbaf9a4f39623d5c0c4138f68a751478c874910896",
+    "result": "ed041c66dd328b0ba66f20f4bf9de78beeeccc97ba531995759b5f5a8b89e532",
+    "edits": [
+      {
+        "line": 168,
+        "before": "    apply (measure_eq_zero_iff_ae_notMem).1\n",
+        "after": "    apply (measure_eq_zero_iff_ae_notMem (s := {b : C(J, ℝ) | b (L o) = b (R o)})).1\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/CHStripFeasibleDisplacement.lean": {
+    "sha256": "f17d5bdbd3258791b59a818520e99a8b878cbee258ec93ab37266aa00de130a7",
+    "result": "9e33e4c260d0905c02dd26128c0c5d5d60b1180085e60a3483f957eaab1e47a5",
+    "edits": [
+      {
+        "line": 247,
+        "before": "    refine (MeasurableEmbedding.subtype_coe (MeasurableSet.univ_pi' fun _ => ?_)).comp\n",
+        "after": "    refine (MeasurableEmbedding.subtype_coe (MeasurableSet.univ_pi'\n      (t := fun _ : Fin (n+1) => {p : C(LeftInterval, ℝ) × C(RightInterval T, ℝ) |\n        p.1 ⟨1, ⟨by norm_num, le_rfl⟩⟩ = 0 ∧ p.2 ⟨1, ⟨le_rfl, h₁.le⟩⟩ = 0})\n      (fun _ => ?_))).comp\n"
+      },
+      {
+        "line": 321,
+        "before": "  have hagree : ∀ᵐ q ∂ν, (R' q ∈ A) = (R' q ∈ B₀) := by\n    apply ae_of_ae_map (μ := ν) (p := fun p => (p ∈ A) = (p ∈ B₀)) hRm.aemeasurable\n",
+        "after": "  have hagree : ∀ᵐ q ∂ν, (R' q ∈ A) ↔ (R' q ∈ B₀) := by\n    apply ae_of_ae_map (μ := ν) (p := fun p => (p ∈ A) ↔ (p ∈ B₀)) hRm.aemeasurable\n"
+      },
+      {
+        "line": 327,
+        "before": "  change (raw q₀ ∈ G₀) = (R' (raw q₀) ∈ B₀)\n",
+        "after": "  change (raw q₀ ∈ G₀) ↔ (R' (raw q₀) ∈ B₀)\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/ContinuumDyadicMeasurableExtension.lean": {
+    "sha256": "ad64b3e9018ed836bd04aeae86f9a3956876b9155145096187e5bb434a780098",
+    "result": "b9d594ca29ffff9eb095f5ff8100d39b6039f3de2ecd2329b84b956a1f7a60e4",
+    "edits": [
+      {
+        "line": 97,
+        "before": "def strictTimeDurationBox (m : ℕ) : Set Y :=\n",
+        "after": "noncomputable def strictTimeDurationBox (m : ℕ) : Set Y :=\n"
       }
     ]
   },
@@ -562,6 +800,97 @@
       }
     ]
   },
+  "PathLaws/LastPassage/DVAiryActualGridGibbs.lean": {
+    "sha256": "8fa94fdebb08f3d9fe89ba3563b5ef4bfa3ffb5198aee39a48706a8a7d9bf0f0",
+    "result": "fd40fa3b3f52b9c3410e4efc42321385926be6f7c1b817cf0e41d9441155d73c",
+    "edits": [
+      {
+        "line": 101,
+        "before": "",
+        "after": "    change IsClosed ({q : (A × B) × U | ∃ i j, i < j ∧ q.1.2 i q.2 ≤ q.1.2 j q.2} ∪\n      {q : (A × B) × U | ∃ i,\n        q.1.2 i q.2 ≤ q.1.1.2 ((cellHomeomorph t ht ℓ hℓ r).symm q.2).val})\n"
+      },
+      {
+        "line": 102,
+        "before": "    · change IsClosed {q : (A × B) × U | ∃ i j, i < j ∧ q.1.2 i q.2 ≤ q.1.2 j q.2}\n      have hh : IsClosed (⋃ i : Fin (2 * k), ⋃ j : Fin (2 * k), ⋃ (_ : i < j),\n",
+        "after": "    · have hh : IsClosed (⋃ i : Fin (2 * k), ⋃ j : Fin (2 * k), ⋃ (_ : i < j),\n"
+      },
+      {
+        "line": 113,
+        "before": "    · change IsClosed {q : (A × B) × U | ∃ i,\n        q.1.2 i q.2 ≤ q.1.1.2 ((cellHomeomorph t ht ℓ hℓ r).symm q.2).val}\n      have hh : IsClosed (⋃ i : Fin (2 * k), {q : (A × B) × U |\n",
+        "after": "    · have hh : IsClosed (⋃ i : Fin (2 * k), {q : (A × B) × U |\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/DVAiryActualGridLaw.lean": {
+    "sha256": "a9a571e61c6fb9f64082530bc234e157f496599b876d1ad3c607c7705c93ccbb",
+    "result": "eb70464492fc4c793cdacea8ec7c4c4e7ec45345791544ac973aa0d55de774d6",
+    "edits": [
+      {
+        "line": 410,
+        "before": "",
+        "after": "  change MeasurableSet ((Prod.fst ⁻¹' legalGrids k ℓ) ∩\n    {h : (Fin (2 * k) → Fin (ℓ + 1) → ℝ) × C(Icc 0 t, ℝ) |\n      ∀ j, h.2 (meshNode t ht ℓ hℓ j) < h.1 ⟨2 * k - 1, by omega⟩ j})\n"
+      },
+      {
+        "line": 411,
+        "before": "  change MeasurableSet {h : (Fin (2 * k) → Fin (ℓ + 1) → ℝ) × C(Icc 0 t, ℝ) |\n    ∀ j, h.2 (meshNode t ht ℓ hℓ j) < h.1 ⟨2 * k - 1, by omega⟩ j}\n",
+        "after": ""
+      }
+    ]
+  },
+  "PathLaws/LastPassage/DVAiryAllOrderRayMoments.lean": {
+    "sha256": "d36495dc065a9a986397895784bdb6eedff750096a70b99dc20e0a4c7c8383da",
+    "result": "02b4a5dde35a477844518a02d6b87abcd6963922882427c3bdadecf01a3bfdb1",
+    "edits": [
+      {
+        "line": 36,
+        "before": "        (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B} :=\n      (((measurable_pi_apply i).comp (measurable_subtype_coe.comp\n        (measurable_pi_apply (0 : Fin 1)))).div_const _) hB\n",
+        "after": "        (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B} := by\n      have hY : Measurable (fun Y : Fin 1 → BrownianChamber N => (Y 0).1) :=\n        measurable_subtype_coe.comp (measurable_pi_apply (0 : Fin 1))\n      have hm : Measurable (fun Y : Fin 1 → BrownianChamber N =>\n          (Y 0).1 i / Real.sqrt (t 0 : ℝ)) :=\n        ((measurable_pi_apply i).comp hY).div_const (Real.sqrt (t 0 : ℝ))\n      exact hm hB\n"
+      },
+      {
+        "line": 125,
+        "before": "        v 0 i / Real.sqrt (t 0 : ℝ) ∈ B} :=\n      (((measurable_pi_apply i).comp (measurable_pi_apply (0 : Fin 1))).div_const _)\n        measurableSet_Ioi\n",
+        "after": "        v 0 i / Real.sqrt (t 0 : ℝ) ∈ B} := by\n      have hm : Measurable (fun v : Fin 1 → Fin N → ℝ => v 0 i / Real.sqrt (t 0 : ℝ)) := by\n        fun_prop\n      exact hm (show MeasurableSet B from measurableSet_Ioi)\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/DVAiryBridgeComparison.lean": {
+    "sha256": "5c15aacb1c90638f3fe0c2533e2f18f4abb57fe0c7e860174e7d591f62f82ba3",
+    "result": "22d187d95660df200b8fcbb57b85f138da8c9d3fcdc6a13b8efd97f56fb23f0e",
+    "edits": [
+      {
+        "line": 236,
+        "before": "    rw [lintegral_piecewise hGood, lintegral_const, lintegral_const,\n",
+        "after": "    rw [lintegral_piecewise hGood.nullMeasurableSet, lintegral_const, lintegral_const,\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/DVAiryCountRigidity.lean": {
+    "sha256": "a07cb9464e8fec1d12c29d10fd44c6933d0541c6b68824df55c32f1e107cb60e",
+    "result": "cd4a72a97314d629b1bb7dc61debb7e7ec41c45ec6bfa5ad3daecf0fb3ce2cf4",
+    "edits": [
+      {
+        "line": 534,
+        "before": "        ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae hdownsub)\n",
+        "after": "        ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae\n          (s := {v : ℕ → ℝ | v (i.val - 1) ≤ -x}) hdownsub)\n"
+      },
+      {
+        "line": 541,
+        "before": "        ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae (hupsub hmupper))\n",
+        "after": "        ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae\n          (s := {v : ℕ → ℝ | -y ≤ v (i.val - 1)}) (hupsub hmupper))\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/DVAiryHermiteRayBernoulli.lean": {
+    "sha256": "a6c0fd253530ddb086d1e7dc64a51aec38ecd5e8a2efc6ff40d7d1a153d4a5b7",
+    "result": "3eeb6760b6c801824d3c3fd248aa804ad7980705f4c0e894e2d63ee46c64f55f",
+    "edits": [
+      {
+        "line": 384,
+        "before": "      Finset.sum_ite_eq', hk, ite_true] at hc\n",
+        "after": "      Finsupp.single_apply, Finset.sum_ite_eq', hk, ite_true] at hc\n"
+      }
+    ]
+  },
   "PathLaws/LastPassage/DVAiryOffDiagonalSquare.lean": {
     "sha256": "632bfe958652e030c8376403ba72cfbb48e30c3169d5619f20f0b16b4c6aa59d",
     "result": "8137909e433277398804f6065342e911f6a80f9adc9025cf3c8ff817347ab2b1",
@@ -573,6 +902,39 @@
       }
     ]
   },
+  "PathLaws/LastPassage/DVAiryRankRigidity.lean": {
+    "sha256": "0f8c3cf0b9fe7b3b6613c0ae7ad775b8055131fc13775ef637083ee1ed239ec4",
+    "result": "781559d84b15c39efa63f8cb7158d1733f45fd3a8639ca76c23f06464e0e5ee6",
+    "edits": [
+      {
+        "line": 76,
+        "before": "          ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae hsub)\n",
+        "after": "          ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae\n            (s := {v : ℕ → ℝ | r ≤ v (i.val - 1)}) hsub)\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/DVAiryRayCoefficientLimit.lean": {
+    "sha256": "dca2159130d4d1462bb08c0cb592a1d56cc2fc38b2c2bf792f3bf034cb084a45",
+    "result": "486763b8ebe1acc6ccf66feac8911ecea1c902d6494080c2ba7e014885ea0e8c",
+    "edits": [
+      {
+        "line": 192,
+        "before": "        v 0 i / Real.sqrt (t 0 : ℝ) ∈ B} :=\n      (((measurable_pi_apply i).comp (measurable_pi_apply (0 : Fin 1))).div_const _)\n        measurableSet_Ioi\n",
+        "after": "        v 0 i / Real.sqrt (t 0 : ℝ) ∈ B} := by\n      have hm : Measurable (fun v : Fin 1 → Fin N → ℝ => v 0 i / Real.sqrt (t 0 : ℝ)) := by\n        fun_prop\n      exact hm (show MeasurableSet B from measurableSet_Ioi)\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/DVAiryTopCellModulusCore.lean": {
+    "sha256": "a5daa68b805124049673673d15f86515a3581d3dcdfd891227c5ca90b320937d",
+    "result": "2608786c5f1e2fecd4d9e547516f3af143c61c999981741515bc3bfa1513a822",
+    "edits": [
+      {
+        "line": 166,
+        "before": "      rw [lintegral_piecewise hG, lintegral_const, lintegral_const,\n",
+        "after": "      rw [lintegral_piecewise hG.nullMeasurableSet, lintegral_const, lintegral_const,\n"
+      }
+    ]
+  },
   "PathLaws/LastPassage/DVAiryTopClockTails.lean": {
     "sha256": "64666a2c64937c2568575d8233c56fbbbf9c021d7df87eece8a0d63dbb4bd374",
     "result": "dd4ec979cb8c67aecd946dda57f5b8e69923115b6e2413b8af6070bf9c0fe853",
@@ -581,6 +943,17 @@
         "line": 234,
         "before": "  apply propext\n",
         "after": ""
+      }
+    ]
+  },
+  "PathLaws/LastPassage/DVBridgeComparisonRejection.lean": {
+    "sha256": "124d69b614877cd580eb62a45bc133726d29e2d473d0bf78fd2ed97933389430",
+    "result": "f069d34cc5081f4ad2bca13e5172b6b0faac6759f3c937fe2f25a92425e4b149",
+    "edits": [
+      {
+        "line": 240,
+        "before": "    · exact (measure_mono (fun _ hz => hz.2)).trans\n        (hrow hk t ht hℓ γ hmesh h hg v.2 ⟨v.1, hv⟩)\n",
+        "after": "    · refine le_trans (measure_mono ?_) (hrow hk t ht hℓ γ hmesh h hg v.2 ⟨v.1, hv⟩)\n      exact fun _ hz => hz.2\n"
       }
     ]
   },
@@ -614,6 +987,17 @@
         "line": 267,
         "before": "  apply propext\n",
         "after": ""
+      }
+    ]
+  },
+  "PathLaws/LastPassage/HeadlineSheetTrajectoryLift.lean": {
+    "sha256": "50fbb1ad713e43ba8885d3d3f6017a9dfcad4d59a0fb23a11ff15660419fd16d",
+    "result": "7a6bb97d4fa14edd753e9e128fd211bba1b8769cb7f27d35bdc801d3898fa401",
+    "edits": [
+      {
+        "line": 58,
+        "before": "      | zero => fun_prop\n",
+        "after": "      | zero =>\n        change Measurable (fun w : AirySheetCouplingSpace => w.1)\n        exact measurable_fst\n"
       }
     ]
   },

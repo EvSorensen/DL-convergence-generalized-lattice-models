@@ -1,6 +1,8 @@
 # Directed landscape convergence with the DOV law constructed in Lean
 
-**Integration in progress.** The existing [three-input theorem](../Lean/KSZ/Work/END04.lean) and its build stay separate. The target here is [a corollary](KSZDOV/Theorem.lean) with two external results, Dauvergne–Virág and Dauvergne–Zhang. The model hypotheses, tilted models and joint finite-source conclusion are unchanged.
+[Theorem 1.1](KSZDOV/Theorem.lean) in this package takes two external results, [Dauvergne–Virág](../Lean/KSZ/Work/IN03.lean) and [Dauvergne–Zhang](../Lean/KSZ/Work/IN04.lean), for one landscape law constructed in Lean. It specializes the [original theorem](../Lean/KSZ/Work/END04.lean) without changing the model hypotheses, the result for each fixed interior tilt or the joint finite-source conclusion.
+
+The optional project has its own [verification command](#reproduction) and [statement and compatibility review](REVIEW.md). The repository’s existing Verify workflow checks the original project. Run the command below to check this integration.
 
 ## Proof route
 
