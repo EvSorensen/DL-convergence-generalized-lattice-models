@@ -1,0 +1,22 @@
+name = "kszDov"
+defaultTargets = ["KSZDOV"]
+
+# Lake resolves dependencies from the last entry first. Use KSZ's exact
+# Mathlib pin throughout, including the upstream library.
+[[require]]
+name = "DirectedLandscapeDOV"
+git = "https://github.com/scottnarmstrong/KPZ-directed-landscape.git"
+rev = "48c6307aa2e2bf69ff05e8c5f919656dcc924e3f"
+subDir = "contrib/DirectedLandscapeDOV"
+
+[[require]]
+name = "ksz"
+path = "../Lean"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "KSZDOV"
