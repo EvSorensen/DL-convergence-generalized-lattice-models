@@ -45,6 +45,26 @@ def run(*args, cwd=ROOT):
     subprocess.run(args, cwd=cwd, check=True)
 
 
+def check_checkouts():
+    """Compare the compiler and the shared dependencies with the locked inputs."""
+    version = (ROOT / "lean-toolchain").read_text("utf-8").strip().split(":v")[-1]
+    result = subprocess.check_output(["lake", "env", "lean", "--version"], cwd=ROOT, text=True)
+    if not result.strip().startswith(f"Lean (version {version},"):
+        raise SystemExit(f"Expected Lean {version}, got {result.strip()}")
+    print(result.strip(), flush=True)
+    for name, pkg in packages(KSZ).items():
+        path = ROOT / ".lake" / "packages" / name
+        rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=path, text=True).strip()
+        if rev != pkg["rev"]:
+            raise SystemExit(f"Unexpected Git revision for {name}")
+        changes = subprocess.check_output(
+            ["git", "status", "--porcelain", "--untracked-files=normal"], cwd=path,
+        )
+        if changes:
+            raise SystemExit(f"Local changes in {name} would invalidate the build")
+    print("Checked the compiler and all shared dependency checkouts", flush=True)
+
+
 def apply_port():
     """Apply only exact, reviewed changes to the disposable Lake dependency."""
     package = ROOT / ".lake" / "packages" / "DirectedLandscapeDOV"
@@ -106,7 +126,7 @@ def main():
         return
     if args.cache:
         run("lake", "exe", "cache", "get")
-    run("lake", "env", "lean", "--version")
+    check_checkouts()
     apply_port()
     run("lake", "build", "KSZDOV")
     check_pins()

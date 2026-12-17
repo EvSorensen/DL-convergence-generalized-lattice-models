@@ -21,7 +21,7 @@ private def expected : Array (Name × Name) := #[
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)
-  let env ← Lean.importModules #[{ module := `KSZDOV.Theorem }] {} (level := .private)
+  let env ← Lean.importModules #[{ module := `KSZDOV }] {} (level := .private)
   let modules := env.header.moduleNames
   for (owner, decl) in expected do
     let some idx := env.getModuleIdxFor? decl

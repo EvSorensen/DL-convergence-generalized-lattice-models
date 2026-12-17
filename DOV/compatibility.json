@@ -1,4 +1,26 @@
 {
+  "ErgodicTheory/GeneratingPiSystemMixing.lean": {
+    "sha256": "acdee134e4bdda95edc78eaec1bd964f9e294c0ed9c282c7f3df5f1299f3e8cf",
+    "result": "53cb907d9599ce8c702df9fc4ff94c7d5f77251e87c15ccfc9e5c95033ea2908",
+    "edits": [
+      {
+        "line": 89,
+        "before": "  refine ⟨hT, ⟨?_⟩⟩\n",
+        "after": "  refine Ergodic.of_preimage_eq hT ?_\n"
+      }
+    ]
+  },
+  "ErgodicTheory/MaximalWeak.lean": {
+    "sha256": "8b942dd4d1d0c97afc3b614bd097ba95ace69b47a42083107e1439bf9c340152",
+    "result": "75e5b7eb4e349ae9122c45a00f34a6df55071dd33d47faaf0d8b84db91012ec9",
+    "edits": [
+      {
+        "line": 29,
+        "before": "  | h K ih =>\n",
+        "after": "  | ind K ih =>\n"
+      }
+    ]
+  },
   "GaussianAnalysis/Analysis/L2Differentiation.lean": {
     "sha256": "7a40d1ad21c179438cf9a27eccc05dae462c98ca1a6225bfd029d1936f38be63",
     "result": "146cb62d9910c918b199c93136bdb40d07430bfbab811027025ff32d66cdaf28",
@@ -34,6 +56,17 @@
         "line": 26,
         "before": "    ((hasDerivAt_id τ).const_mul 2) (by positivity))).exp\n",
         "after": "    ((hasDerivAt_id τ).const_mul 2) (show (2 : ℝ) * τ ≠ 0 by positivity))).exp\n"
+      }
+    ]
+  },
+  "GaussianAnalysis/Isonormal/BrownianIntervals.lean": {
+    "sha256": "78b4328972953ba35c4651fdb9b4b05f456ebc1ac6ba542327837a6310a3dafc",
+    "result": "04c3221174ea8c02e37a483639c17e884a7577b31284a45f70b1be0a86b27db2",
+    "edits": [
+      {
+        "line": 305,
+        "before": "    heq.inter (Filter.EventuallyEq.refl _ _)\n",
+        "after": "    heq.inter (by rfl)\n"
       }
     ]
   },
@@ -107,6 +140,65 @@
       }
     ]
   },
+  "PathLaws/Brownian/FeynmanKacRegularity/BrownianAveraging.lean": {
+    "sha256": "e4d4548d2b838ff9a54449843772dd40949e8aad7f93e069d51881d087f28822",
+    "result": "d7bdfe9d64016cec84575e9ce625f6a3fa81978307b9fee604f8203c4a1f1808",
+    "edits": [
+      {
+        "line": 117,
+        "before": "    (C12Function.ofSpatial T (fun z : EuclideanSpace ℝ (Option ι) => Real.exp (z none)) (by fun_prop))\n",
+        "after": "    (C12Function.ofSpatial T (fun z : EuclideanSpace ℝ (Option ι) => Real.exp (z none))\n      (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Option ι => ℝ) none).contDiff.exp)\n"
+      },
+      {
+        "line": 172,
+        "before": "  change ((F.compLinear brownianPotentialProjection).mul (C12Function.ofSpatial T (fun y : EuclideanSpace ℝ (Option ι) => Real.exp (y none)) (by fun_prop))).gradient u z v = _\n",
+        "after": "  change ((F.compLinear brownianPotentialProjection).mul (C12Function.ofSpatial T (fun y : EuclideanSpace ℝ (Option ι) => Real.exp (y none))\n      (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Option ι => ℝ) none).contDiff.exp)).gradient u z v = _\n"
+      },
+      {
+        "line": 216,
+        "before": "  have hc : ContDiff ℝ 2 E := by dsimp only [E]; fun_prop\n",
+        "after": "  have hc : ContDiff ℝ 2 E :=\n    (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Option ι => ℝ) none).contDiff.exp\n"
+      }
+    ]
+  },
+  "PathLaws/Brownian/FeynmanKacRegularity/ContinuousPaths.lean": {
+    "sha256": "d2fb27b9c86f6d7f028e623df13c6b09034c6120920ac404ade64759b7a51963",
+    "result": "00e58a0a135e77b28183967447bf34d20a644752206ffb44757d54d6d3dc9452",
+    "edits": [
+      {
+        "line": 175,
+        "before": "    exact propext ⟨fun h => ⟨lt_of_le_of_ne h.1 (Ne.symm hu), h.2⟩,\n",
+        "after": "    exact ⟨fun h => ⟨lt_of_le_of_ne h.1 (Ne.symm hu), h.2⟩,\n"
+      }
+    ]
+  },
+  "PathLaws/Brownian/FeynmanKacRegularity/PathCalculus.lean": {
+    "sha256": "9dc66879d19f7f7af6ad918e2800b22d4f4e15507d044513728de938009a29a6",
+    "result": "bc424eb7a1e9ff3e03dee31fba0d1442be2c12fd248bfe4a1b5649a6691a2e0a",
+    "edits": [
+      {
+        "line": 215,
+        "before": "    (ContinuousLinearMap.apply ℝ (E →L[ℝ] ℝ) v).integrable_comp (hint x).2.2\n",
+        "after": "    (hint x).2.2.apply_continuousLinearMap v\n"
+      }
+    ]
+  },
+  "PathLaws/Brownian/FeynmanKacRegularity/SpatialIto.lean": {
+    "sha256": "071056e416690180869b8bbb82229537a6c7e7a3e8cb322c88e5c031a8ffbd94",
+    "result": "97ecdff50e9fa03a0fbf78ccbda593ac3fdf30ea13ddeca8206d8179370db90d",
+    "edits": [
+      {
+        "line": 100,
+        "before": "    exact propext ⟨fun _ => mem_univ _, fun _ =>\n",
+        "after": "    exact ⟨fun _ => mem_univ _, fun _ =>\n"
+      },
+      {
+        "line": 445,
+        "before": "    exact propext ⟨fun _ => mem_univ _, fun _ =>\n",
+        "after": "    exact ⟨fun _ => mem_univ _, fun _ =>\n"
+      }
+    ]
+  },
   "PathLaws/Brownian/OccupationExponential/FactorialMoment.lean": {
     "sha256": "83a2b390e8bec0dc7c48eca6593e83ad4ae8510405202d8c475c3b7f6bb508c1",
     "result": "a01e3852e71da3ee7553690ff3ac484f36c367aeac8b5e255ee4bef33aa32857",
@@ -151,6 +243,72 @@
       }
     ]
   },
+  "PathLaws/LastPassage/AiryCloseGapMatching.lean": {
+    "sha256": "dd345e75618970ac50cd0003b38faf70059e2f3686cb25067894f196d09ef67d",
+    "result": "54e2f1929de944e8b26e18b9d2086e3c3bca5fa402de900c39551bec4ba5153c",
+    "edits": [
+      {
+        "line": 54,
+        "before": "  | h L ih =>\n",
+        "after": "  | ind L ih =>\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/AiryClosePathCouplingSelection.lean": {
+    "sha256": "d8f7ccbebd25c5516ddc774a4922d7ee3a795cfca5b375148498d5ad2ad7f1bc",
+    "result": "43b2d03cc30d125293aac40cc395963d1dc895dff81a2f28ec681dec66c61944",
+    "edits": [
+      {
+        "line": 45,
+        "before": "      apply propext\n",
+        "after": ""
+      }
+    ]
+  },
+  "PathLaws/LastPassage/AiryLinePointObservables.lean": {
+    "sha256": "2b151d83df7cb17a00af50606cdffba4e86ddb9e85ac8c8e2252a3a617a3b396",
+    "result": "9b58042ff29ebd9675a6d6fd757c53069e2195326cc6fb8c62a50d15c6c6c99b",
+    "edits": [
+      {
+        "line": 95,
+        "before": "  · rw [ite_eq_right hz, Set.indicator_of_notMem (fun h => hz h.1)]\n",
+        "after": "  · rw [ite_eq_right hz, Set.indicator_of_notMem (fun h : z ∈ regionTuples T A L n => hz h.1)]\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/AiryNegativeEnergy.lean": {
+    "sha256": "6cebbc66ae5d068577e034022fe5ebf5875429b4da5b6581381adb0b24767f44",
+    "result": "3eef46617b817a96355e0a424e81fb2fdd1371a78abcded723bc480fe8b05bea",
+    "edits": [
+      {
+        "line": 10,
+        "before": "",
+        "after": "import Mathlib.Analysis.Calculus.Deriv.Pow\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/AvoidingWalkConnectivity.lean": {
+    "sha256": "4b1da017879d163d94eefcaad50ce3d680af00bacd6e5c6285aecd876fa7d1fc",
+    "result": "932f39b1b20584a206463469dacb38f3e9dae7bd4180539e44a6abba8645e3d9",
+    "edits": [
+      {
+        "line": 451,
+        "before": "    | h k ih =>\n",
+        "after": "    | ind k ih =>\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/BrownianAiryFiniteCDF.lean": {
+    "sha256": "13bf01e508895f8ec419efc0bf95f9abaa62955763fc580bbc69eb34dbed5706",
+    "result": "93a8466d5d818ffe51b12d4d3a756eb05df85a9025861bbd9c286bfecb3c11d9",
+    "edits": [
+      {
+        "line": 96,
+        "before": "  exact propext hw\n",
+        "after": "  exact hw\n"
+      }
+    ]
+  },
   "PathLaws/LastPassage/BrownianBridgeTimeChange.lean": {
     "sha256": "54272a590cd92a1008564a35ea944ca305beeb79fb5e385ed50e9acb590e1160",
     "result": "cc8ae76bf7d13476785759c113a48c75468b9252cdf94a7bd488aad2b68f6934",
@@ -162,6 +320,50 @@
       }
     ]
   },
+  "PathLaws/LastPassage/BrownianChamberDoobEntrance.lean": {
+    "sha256": "ebf26ea979cb70e688dfe058bf8721f968dadaa8da1250a5a85c69da071f7a71",
+    "result": "ba29227615eb8d953d2d0cf12e09e9eb24bf506f8f2b8210a64ef7e9d736fe7a",
+    "edits": [
+      {
+        "line": 219,
+        "before": "      (nhdsWithin 0 (Set.Ioi 0))) := Filter.comap_coe_neBot_of_le_principal inf_le_right\n",
+        "after": "      (nhdsWithin 0 (Set.Ioi 0))) :=\n    Filter.comap_coe_neBot_of_le_principal (s := Set.Ioi (0 : ℝ))\n      (l := nhdsWithin 0 (Set.Ioi 0)) inf_le_right\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/BrownianChamberSpacedLongSurvival.lean": {
+    "sha256": "30ef2abaf0061c9429b42ab3f19c655866dd41f91c6183b2700805d8ba2c9a1f",
+    "result": "0a4a7aba57c4f2bf2e376ef4843b1120adc5780e0f6867b3c540c27e28b23079",
+    "edits": [
+      {
+        "line": 312,
+        "before": "      (𝓝[>] (0 : ℝ))) := comap_coe_neBot_of_le_principal inf_le_right\n",
+        "after": "      (𝓝[>] (0 : ℝ))) :=\n    comap_coe_neBot_of_le_principal (s := Set.Ioi (0 : ℝ))\n      (l := nhdsWithin 0 (Set.Ioi 0)) inf_le_right\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/BrownianCoalescedBridgeInteriorFDD.lean": {
+    "sha256": "281676636b1ab2d193efcb68d605d83c7bd7cae2e8835444bcaf2922776ddcde",
+    "result": "7dde5421dc0cf18bf0acb397d60752e2d248bca381341f19e4e7b2fb4a69795d",
+    "edits": [
+      {
+        "line": 109,
+        "before": "  let : L.NeBot := Filter.comap_coe_neBot_of_le_principal inf_le_right\n",
+        "after": "  let : L.NeBot := Filter.comap_coe_neBot_of_le_principal (s := Set.Ioi (0 : ℝ))\n    (l := nhdsWithin 0 (Set.Ioi 0)) inf_le_right\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/BrownianFutureWordConditioning.lean": {
+    "sha256": "219b302e303a811ce02a4bd439e2f174872447f3842df984823f889c01b8a0c2",
+    "result": "d40735264a7edb0965fbe9593c724fb7fcfa2cfe2764f50ed8a3a10791c7aa61",
+    "edits": [
+      {
+        "line": 533,
+        "before": "    apply propext\n",
+        "after": ""
+      }
+    ]
+  },
   "PathLaws/LastPassage/BrownianHermiteFredholmApproximation.lean": {
     "sha256": "e7a332de0a7efce8f391fa05e4164fb5ebf2acdf8cc6d66ad42d77f321bacfbe",
     "result": "f537c06334c0a5bfbcb634712b7c4fd2f7e1b89ae38d9d1055afe7c02d95ffef",
@@ -170,6 +372,248 @@
         "line": 50,
         "before": "      exact Set.indicator_of_notMem (fun h => ha (funext fun i =>\n",
         "after": "      exact Set.indicator_of_notMem (fun h : x ∈ S a => ha (funext fun i =>\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/BrownianMelonEntranceLaw.lean": {
+    "sha256": "efe9adc61120e8f1615d8dbc6f5b132a2da31817e1407b5aef7315ddf32ad582",
+    "result": "de80494a240985bfb003167c75b147a654abf44324496516d285d6ee6ee05ee0",
+    "edits": [
+      {
+        "line": 127,
+        "before": "    apply propext\n",
+        "after": ""
+      },
+      {
+        "line": 281,
+        "before": "    apply propext\n",
+        "after": ""
+      }
+    ]
+  },
+  "PathLaws/LastPassage/BrownianOptimizerInteriorJumps.lean": {
+    "sha256": "6bf8cc6d078904647b4131212920d4f6d77d5f0f3e8d3f00e803be5671cfcc87",
+    "result": "51170af1c52f9681250bcca58bce0585adc7dd39cf2c6521ec324b85c34b20af",
+    "edits": [
+      {
+        "line": 109,
+        "before": "    exact propext (lt_iff_le_and_ne.trans (by simp [Ne.symm hw]))\n",
+        "after": "    exact lt_iff_le_and_ne.trans (by simp [Ne.symm hw])\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/CHBridgeCompactWallClearance.lean": {
+    "sha256": "22fb6702e5577a5d60d77c5cb4366c212a20ea2837ee4581be0bf1c20f0505d1",
+    "result": "e1e36b91bef6f6ca5fde8f5d54901131e65ada5a3b78a9db6afd3c20d454da42",
+    "edits": [
+      {
+        "line": 52,
+        "before": "    apply propext\n",
+        "after": ""
+      },
+      {
+        "line": 113,
+        "before": "    apply propext\n",
+        "after": ""
+      }
+    ]
+  },
+  "PathLaws/LastPassage/CHBridgeMaximumReflection.lean": {
+    "sha256": "2746038e1f1a02ffb9c4b151e1e590b72e9ee1a1dcaab54029a9cf8befee94ba",
+    "result": "6830b64259d3f6cc7bd381df5c466d2ad705c676c969a25249040a9093aff5cf",
+    "edits": [
+      {
+        "line": 206,
+        "before": "",
+        "after": "    change MeasurableSet {p : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) | ∀ t, -a < p t}ᶜ\n"
+      },
+      {
+        "line": 207,
+        "before": "    change MeasurableSet {p : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) | ∀ t, -a < p t}\n",
+        "after": ""
+      },
+      {
+        "line": 224,
+        "before": "  apply propext\n",
+        "after": ""
+      }
+    ]
+  },
+  "PathLaws/LastPassage/CHCentralGoodFiberIntegration.lean": {
+    "sha256": "3c037acb1cefdae762aeefbcf9d698e3970e6aa1a680a0031c336344c1d13186",
+    "result": "0b12f88335f662012514628341e99da4020c7bf42b3b280fa19ba1dbbf6babd2",
+    "edits": [
+      {
+        "line": 90,
+        "before": "    rw [← measure_union (disjoint_left.mpr fun z hz hz' => hz'.2 hz.2)\n",
+        "after": "    rw [← measure_union (show Disjoint (E ∩ C) (E ∩ Cᶜ) from\n      disjoint_left.mpr fun z hz hz' => hz'.2 hz.2)\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/CHExteriorCentralActualTilt.lean": {
+    "sha256": "51a1b248aff7b6ff26040dcd2b0066d1a2d15b68dabdf8269845623c80ea0a05",
+    "result": "480035557353a2f27ed7aea7af9caa7d952cf91b11e20dc370a71b7eb75dd57a",
+    "edits": [
+      {
+        "line": 103,
+        "before": "  have hEH' : E =ᵐ[cond μ A] H := cond_absolutelyContinuous.ae_eq hEH\n",
+        "after": "  have hEH' : E =ᵐ[cond μ A] H := hEH.filter_mono cond_absolutelyContinuous.ae_le\n"
+      },
+      {
+        "line": 122,
+        "before": "      exact iff_of_eq hp\n",
+        "after": "      exact hp\n"
+      },
+      {
+        "line": 124,
+        "before": "    exact propext hq\n",
+        "after": "    exact hq\n"
+      },
+      {
+        "line": 133,
+        "before": "    change (q ∈ G) = (R q ∈ E)\n    apply propext\n",
+        "after": "    change (q ∈ G) ↔ (R q ∈ E)\n"
+      },
+      {
+        "line": 206,
+        "before": "      exact iff_of_eq hq\n",
+        "after": "      exact hq\n"
+      },
+      {
+        "line": 209,
+        "before": "    exact propext hp\n",
+        "after": "    exact hp\n"
+      },
+      {
+        "line": 231,
+        "before": "  have hBB'' : B =ᵐ[cond μ A'] B' := cond_absolutelyContinuous.ae_eq hBB'\n",
+        "after": "  have hBB'' : B =ᵐ[cond μ A'] B' := hBB'.filter_mono cond_absolutelyContinuous.ae_le\n"
+      },
+      {
+        "line": 240,
+        "before": "    exact propext (and_congr (iff_of_eq ha) (iff_of_eq hb))\n",
+        "after": "    exact and_congr ha hb\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/CHMeasurableWallConditioning.lean": {
+    "sha256": "3f0804bf2ecd6250ea66333f1f57f673fab5831bbddd772bbfdfb3ec3bfa5dc8",
+    "result": "a60b4ff60083cca49114a268d9ffdeb8a76c4bc58e0e09e44d5c6b12ab8b26e2",
+    "edits": [
+      {
+        "line": 85,
+        "before": "    exact propext (and_congr_right fun _ => Iff.of_eq hp)\n",
+        "after": "    exact and_congr_right fun _ => hp\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/CHMelonUniformRankLowerTail.lean": {
+    "sha256": "cafa61be6c92b83ed02ba9026ba4125e0232473943d1b58ec2f0ea9f30c79173",
+    "result": "a1ccd45a1af5e7586c3c88bd564e00bb7447fdb6b37ffec84afc4e151d8b1549",
+    "edits": [
+      {
+        "line": 49,
+        "before": "  | h rank ih =>\n",
+        "after": "  | ind rank ih =>\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/CHRightDerivativeThresholds.lean": {
+    "sha256": "0fc0b11c9b18ec72f56396352665c8697db91e0cad101255bd6eae9b95b16fd2",
+    "result": "93478d1ec98511ff11558cc5e806557794d6aba9e6dc18af2259c549dd5851b1",
+    "edits": [
+      {
+        "line": 5,
+        "before": "",
+        "after": "import Mathlib.Analysis.Convex.Slope\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/CHStoppedMelonCentralEstimates.lean": {
+    "sha256": "3167a67822c5a0e2e05da9ca18c5f08b00192668b4209f3571c3eee33ca9fb86",
+    "result": "af55a95c53f36c4c5ee3a1165997144305d26f1aee50287bb0c42616fd1f856a",
+    "edits": [
+      {
+        "line": 500,
+        "before": "        hae.mono fun X hX => propext (iff_of_true hX.ne' (mem_univ X))\n",
+        "after": "        hae.mono fun X hX => iff_of_true hX.ne' (mem_univ X)\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/ContinuumDyadicZeroEndpointTimeTail.lean": {
+    "sha256": "f0badd648cef79c9771d086fd369737a713c8fcce6087f4e8e8566ba43117c6a",
+    "result": "884b9de187724b70621e86f6e5816c18d0774d1d480a9c85dfdab3d5b20d0570",
+    "edits": [
+      {
+        "line": 220,
+        "before": "    apply propext\n",
+        "after": ""
+      }
+    ]
+  },
+  "PathLaws/LastPassage/DVAiryActualClockCountLaw.lean": {
+    "sha256": "0005666898a05db271483c2061933e22fe933145e36db642f2b752533bebf71a",
+    "result": "ab7205251ca0f111a4273a77d722eca4e6ca77afeee3e22c9402a437894df625",
+    "edits": [
+      {
+        "line": 357,
+        "before": "  apply propext\n",
+        "after": ""
+      }
+    ]
+  },
+  "PathLaws/LastPassage/DVAiryOffDiagonalSquare.lean": {
+    "sha256": "632bfe958652e030c8376403ba72cfbb48e30c3169d5619f20f0b16b4c6aa59d",
+    "result": "8137909e433277398804f6065342e911f6a80f9adc9025cf3c8ff817347ab2b1",
+    "edits": [
+      {
+        "line": 137,
+        "before": "    setIntegral_union (Set.disjoint_left.mpr fun _ hx hy => hy.1.not_ge hx.2) measurableSet_Ioc\n",
+        "after": "    setIntegral_union (show Disjoint (Ioc l m) (Ioc m r) from\n      Set.disjoint_left.mpr fun _ hx hy => hy.1.not_ge hx.2) measurableSet_Ioc\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/DVAiryTopClockTails.lean": {
+    "sha256": "64666a2c64937c2568575d8233c56fbbbf9c021d7df87eece8a0d63dbb4bd374",
+    "result": "dd4ec979cb8c67aecd946dda57f5b8e69923115b6e2413b8af6070bf9c0fe853",
+    "edits": [
+      {
+        "line": 234,
+        "before": "  apply propext\n",
+        "after": ""
+      }
+    ]
+  },
+  "PathLaws/LastPassage/DVBridgeSlabConditioning.lean": {
+    "sha256": "8c43f0f9da77321777d507d6093af439342112ca678f9cb0228353dd9957bc2b",
+    "result": "b6f3695cda20d144748c9ef4fc7d74c489dbbe18655c98bd390a34a21e44ebf6",
+    "edits": [
+      {
+        "line": 103,
+        "before": "    exact propext (slabEvent_iff_physicalAcceptance t ht hℓ h.val (glue z) z hz).symm\n",
+        "after": "    exact (slabEvent_iff_physicalAcceptance t ht hℓ h.val (glue z) z hz).symm\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/FosterKrasikovOscillatoryEnvelope.lean": {
+    "sha256": "a17e72d379d8f6f1722acf0bd294429b023b883879077dfdf402831aeab82a9c",
+    "result": "9fe2e7776ffdd0a94ba9322dc962dd9a2eb51cab1724c7c45b150561304d2fbd",
+    "edits": [
+      {
+        "line": 225,
+        "before": "      div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hs (by positivity)) (by positivity)\n",
+        "after": "      div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hs (by positivity)) (mul_pos hy₀ hg).le\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/HeadlineSheetSeamExcess.lean": {
+    "sha256": "b8702da84c5c1b2afcaa2d3bcce6d496dbe781d2b18730c0819baba7f098887d",
+    "result": "4f3e906c0b3017538a67cd9115901f7db3ecff956be6544d7c0e5ecf6bbe1af6",
+    "edits": [
+      {
+        "line": 267,
+        "before": "  apply propext\n",
+        "after": ""
       }
     ]
   },
@@ -249,10 +693,91 @@
       }
     ]
   },
+  "PathLaws/Polymer/OCY/TodaMarkovAux.lean": {
+    "sha256": "54f414a674ffd5796591d3bc506993b79451a83d6d8d7c0dccffe4fedc3ef943",
+    "result": "d5adae4ecc60b8a7e99e8621846587cc5d810843b3b21d41b03277af1b48a94b",
+    "edits": [
+      {
+        "line": 485,
+        "before": "    (contDiff_apply ℝ ℝ (⟨k, i⟩ : Σ k : Fin N, Fin (k.1 + 1))).comp contDiff_snd\n",
+        "after": "    (contDiff_apply ℝ (fun _ => ℝ) (⟨k, i⟩ : Σ k : Fin N, Fin (k.1 + 1))).comp contDiff_snd\n"
+      }
+    ]
+  },
+  "PathLaws/Polymer/StationaryOCY/Burke.lean": {
+    "sha256": "5c3e6da86e9ae30529b13d36b4c178565eff06873a1cb7a1119b866c80279c81",
+    "result": "1c988a225bba1f04b0f18d7cb272e805d7f63f32133476280938afd4280845b0",
+    "edits": [
+      {
+        "line": 37,
+        "before": "  exact existsUnique_subtype_law P _ (integral_domain_ae_provider β n P hB)\n",
+        "after": "  exact existsUnique_subtype_law P {B | integral_domain β B}\n    (integral_domain_ae_provider β n P hB)\n"
+      },
+      {
+        "line": 102,
+        "before": "  exact existsUnique_subtype_law P _ (last_passage_domain_ae_provider n P hB)\n",
+        "after": "  exact existsUnique_subtype_law P {B | last_passage_domain B}\n    (last_passage_domain_ae_provider n P hB)\n"
+      },
+      {
+        "line": 184,
+        "before": "  exact existsUnique_subtype_law P _ (zero_temperature_domain_ae_provider n α P hB)\n",
+        "after": "  exact existsUnique_subtype_law P {B | zero_temperature_domain α B}\n    (zero_temperature_domain_ae_provider n α P hB)\n"
+      }
+    ]
+  },
+  "PathLaws/Polymer/StationaryOCY/BurkeAux.lean": {
+    "sha256": "afc028dcfe7208ab9b2bd3e8122f411fde0ddaa0d4ce8a964a17dc1cfc303081",
+    "result": "24c0f6dc0e2fd517b1f06e7f5e7c049d829f0dde0115b9f4fd56ff39870f4b6a",
+    "edits": [
+      {
+        "line": 323,
+        "before": "    (by filter_upwards [hs] with x hx; exact propext (iff_of_true trivial hx))\n",
+        "after": "    (by filter_upwards [hs] with x hx; exact iff_of_true trivial hx)\n"
+      }
+    ]
+  },
+  "PathLaws/Polymer/StationaryOCY/BurkeFull/CornerNoise.lean": {
+    "sha256": "843def8902ddbeee0c65d12b67cdcce5bfbda19684f706dc4a99bab166d5cfac",
+    "result": "747a1bbe782b1abed78c0994e481eaf894eb4a86198cb296d636b21930083609",
+    "edits": [
+      {
+        "line": 286,
+        "before": "        exact propext (iff_of_true ((sub_nonpos.mpr hy).trans_lt hpos) (mem_univ _))\n",
+        "after": "        exact iff_of_true ((sub_nonpos.mpr hy).trans_lt hpos) (mem_univ _)\n"
+      }
+    ]
+  },
+  "PathLaws/Polymer/StationaryOCY/BurkeFull/CornerVertices.lean": {
+    "sha256": "7b7687c29f67af8b8e7d928e3ddafaaaa2f4e3a69fc008f1fbe70dd1e8fb58c3",
+    "result": "88890552ff7b590c0d953838ff9a45f1e3752ffc25394f7258afccaa3a8055a4",
+    "edits": [
+      {
+        "line": 366,
+        "before": "          exact propext (iff_of_true ((sub_neg.mpr hy).trans_le (jump_bounds hγ _).1) (mem_univ _))\n",
+        "after": "          exact iff_of_true ((sub_neg.mpr hy).trans_le (jump_bounds hγ _).1) (mem_univ _)\n"
+      }
+    ]
+  },
+  "PathLaws/Polymer/StationaryOCY/BurkeFull/FirstJumpDerivative.lean": {
+    "sha256": "a799363e699622193c99f0317abc8ffcb47d62fe34bc4bb4c497632ef242863c",
+    "result": "3ec5d4599280e344119bca647be1e06b460ff40f2ddcf285f7e1c1938aea780d",
+    "edits": [
+      {
+        "line": 6,
+        "before": "",
+        "after": "import Mathlib.Analysis.Calculus.Deriv.Prod\n"
+      }
+    ]
+  },
   "PathLaws/Polymer/StationaryOCY/BurkeFull/Noise.lean": {
     "sha256": "808680368d2429d17f084a39d470fe5d3cdf75792e3f866c686d5cb4f6d64c84",
-    "result": "9b4e88547dc8af774ef41eca005a66287c154e7d4082c04a19e8bda80a32359a",
+    "result": "8e252d97aacc693ca116dcd3b34d0919b8451c20d3945b73e2a31ede55a0719d",
     "edits": [
+      {
+        "line": 51,
+        "before": "    apply propext\n",
+        "after": ""
+      },
       {
         "line": 189,
         "before": "      memLp_indicator_const 1 measurableSet_Ioc 1 (Or.inr measure_Ioc_lt_top.ne)\n",
@@ -271,6 +796,102 @@
       }
     ]
   },
+  "PathLaws/Polymer/StationaryOCY/FirstMeeting.lean": {
+    "sha256": "f16a578d8aaefa6d81817fb757de7db29fe3b8e34e0abc7f5e9b578676614167",
+    "result": "092b7d0134b92249a378fc87c78ca76b0c29a60852943ed87bdc4cf4fa301e87",
+    "edits": [
+      {
+        "line": 459,
+        "before": "    apply propext\n",
+        "after": ""
+      }
+    ]
+  },
+  "PathLaws/Polymer/StationaryOCY/FirstMeetingAux.lean": {
+    "sha256": "dbeaa06177e06b6ba4b966a9979c077f6e78bf280af440e5c7bb280d3b3a4402",
+    "result": "4439da547511b10671801b42d5ff3d32c8f2619e44f4d29f3640a4acf8b9918c",
+    "edits": [
+      {
+        "line": 42,
+        "before": "",
+        "after": "  change MeasurableSet ({z : JumpTimes m × JumpTimes m |\n    ∀ j : Fin m, j < k → y + jump z.1 j.succ < x + jump z.2 j.castSucc} ∩\n    {z | x + jump z.2 k.castSucc < y + jump z.1 k.succ})\n"
+      },
+      {
+        "line": 43,
+        "before": "  · change MeasurableSet {z : JumpTimes m × JumpTimes m |\n      ∀ j : Fin m, j < k → y + jump z.1 j.succ < x + jump z.2 j.castSucc}\n    simp only [ofPred_forall]\n",
+        "after": "  · simp only [ofPred_forall]\n"
+      },
+      {
+        "line": 165,
+        "before": "  apply propext\n",
+        "after": ""
+      },
+      {
+        "line": 544,
+        "before": "def meetingEvent (m : ℕ) (y x : ℝ) : Set (JumpTimes m × JumpTimes m) :=\n",
+        "after": "noncomputable def meetingEvent (m : ℕ) (y x : ℝ) : Set (JumpTimes m × JumpTimes m) :=\n"
+      }
+    ]
+  },
+  "PathLaws/Polymer/StationaryOCY/ZeroTemperature/Burke.lean": {
+    "sha256": "c9238d603a2c0139c92b7896047572b18f38f3c12e881393b11959d748b3150f",
+    "result": "55a8841604069c1e6335ce7b0726893ac95f6e4c44d22a6516dde9dca4bc8aef",
+    "edits": [
+      {
+        "line": 240,
+        "before": "    ae_transfer_subtype _ _ P ν (R.zero_temperature_domain_ae_provider n.val 1 μ hμB)\n      hνmap R.atZero (fun M => terminalEnvironment_one M.val) _ hc\n",
+        "after": "    ae_transfer_subtype {B : Environment n.val | R.zero_temperature_domain 1 B}\n      {B | last_passage_domain B} P ν (R.zero_temperature_domain_ae_provider n.val 1 μ hμB)\n      hνmap R.atZero (fun M => terminalEnvironment_one M.val)\n      (fun M => ∀ k, Continuous (horizontalAlong (fun k u => L M u k) x k)) hc\n"
+      }
+    ]
+  },
+  "PathLaws/Polymer/StationaryOCY/ZeroTemperature/CompactSimplex.lean": {
+    "sha256": "d67fa0fec615611281395301cd363aa05a1b424396ea5824013f2f5eb92275fc",
+    "result": "fc9223dc05957f841c6a2e0cdeca637576e6017e892badf1db95dc79bfdfe641",
+    "edits": [
+      {
+        "line": 157,
+        "before": "  apply measureReal_mono _ (ne_of_lt (lt_of_le_of_lt\n    (measure_mono fun _ h => h.2.1) hK.measure_lt_top))\n",
+        "after": "  have hsub : ball γ.val r ∩ (K ∩ simplex m) ⊆ K := fun _ h => h.2.1\n  apply measureReal_mono _ (ne_of_lt (lt_of_le_of_lt (measure_mono hsub) hK.measure_lt_top))\n"
+      }
+    ]
+  },
+  "PathLaws/Polymer/StationaryOCY/ZeroTemperature/ProcessLaw.lean": {
+    "sha256": "edf186a3b7800964d5d40c5e7f6653cc1cc2f69cbc452c9aeed7b374dccdc7f4",
+    "result": "5738b247bdf2c7850ff772a4e2c75f1ff2b082a9a975eac445072a38d463ee84",
+    "edits": [
+      {
+        "line": 249,
+        "before": "    (by filter_upwards [hs] with z hz; exact propext (iff_of_true trivial hz))\n",
+        "after": "    (by filter_upwards [hs] with z hz; exact iff_of_true trivial hz)\n"
+      },
+      {
+        "line": 263,
+        "before": "    exact propext (iff_of_true hz trivial)\n",
+        "after": "    exact iff_of_true hz trivial\n"
+      },
+      {
+        "line": 269,
+        "before": "    exact (Iff.of_eq hz).mpr ⟨⟨z, hzs⟩, mem_univ _, rfl⟩\n",
+        "after": "    exact hz.mpr ⟨⟨z, hzs⟩, mem_univ _, rfl⟩\n"
+      }
+    ]
+  },
+  "PathLaws/Probability/ScalarLaws.lean": {
+    "sha256": "9b4c0bf3a8347a1e15b51cffb814d92e9c956c9c8cbcd25a393103cf833f3e3e",
+    "result": "a830341b46123199c7a84cf0791be880f3ff5d3d04805009127e902431d2f2b5",
+    "edits": [
+      {
+        "line": 229,
+        "before": "      exact propext ⟨fun ho i hi => ⟨ho i hi, hx i⟩, fun ho i hi => (ho i hi).1⟩\n",
+        "after": "      exact ⟨fun ho i hi => ⟨ho i hi, hx i⟩, fun ho i hi => (ho i hi).1⟩\n"
+      },
+      {
+        "line": 238,
+        "before": "      (fun _ => ⟨fun _ => univ, fun _ => isOpen_univ, by simp only [iUnion_const]⟩)).symm\n",
+        "after": "      (fun _ => ⟨fun _ => univ, fun _ => (show IsOpen (Set.univ : Set ℝ) from isOpen_univ),\n        by simp only [iUnion_const]⟩)).symm\n"
+      }
+    ]
+  },
   "PathLaws/Probability/ScalarLawsAux.lean": {
     "sha256": "2920f286f16558c97b6bf95ccda85e93552b32d4538d5c33d6c7e1e043af7fb1",
     "result": "93e97d3725caee573e15cef7b8e8cb717325794ca7dccc03ac836426d75da67d",
@@ -279,6 +900,17 @@
         "line": 145,
         "before": "      exact propext ⟨fun ho => ⟨ho, hx⟩, fun ho => ho.1⟩\n",
         "after": "      exact ⟨fun ho => ⟨ho, hx⟩, fun ho => ho.1⟩\n"
+      }
+    ]
+  },
+  "PathLaws/StochasticIntegral/ContinuousAux.lean": {
+    "sha256": "b9fd51d521e5e506414bf4433697b5702c1a8a645dfbac97f578f41ce3b410c1",
+    "result": "5244f1c90eb71f3cf976f2a521fcaa69e14ffa040d1589f2b9c0dd3096584d80",
+    "edits": [
+      {
+        "line": 44,
+        "before": "  exact fun u => closure_minimal heq (isClosed_eq hIc hJc) (hDense u)\n",
+        "after": "  have hsub : D ⊆ {v | I v ω = J v ω} := fun v hv => heq v hv\n  exact fun u => closure_minimal hsub (isClosed_eq hIc hJc) (hDense u)\n"
       }
     ]
   },
@@ -311,8 +943,13 @@
   },
   "PathLaws/StochasticIntegral/StoppedAux.lean": {
     "sha256": "83c99bb595445f7b4477c5cf51dc5517000637ffea57fc9fc6575d7f882889c8",
-    "result": "68aac2f41abf865cad792e1fcbddcfdccb35c1c4d0a930fe7b07e40640889ac7",
+    "result": "12da95a900a7918e334b296361e13c77cc3b74a44d10ac4d2839d37d2c6a12da",
     "edits": [
+      {
+        "line": 53,
+        "before": "      exact MeasurableSet.biUnion (Finset.countable_toSet _) (fun i _ => hf i)\n",
+        "after": "      exact MeasurableSet.biUnion (Finset.countable_toSet (Finset.range n)) (fun i _ => hf i)\n"
+      },
       {
         "line": 227,
         "before": "        memLp_coeff := fun _ => (memLp_const (1 : ℝ)).indicator (ℱ.le t _ hA) }\n",
@@ -322,7 +959,7 @@
   },
   "PathLaws/StochasticIntegral/StoppingGrid.lean": {
     "sha256": "4b6b3f6f4a8d794037e836b4721af6dd9fb4e02b50a6fbd8f4f2ae6aeee1f880",
-    "result": "8bde3fe56b2e21e252667245efe05a2519ab139fdf27e768dc5d71f321c8e69d",
+    "result": "d5dbb1d9228e72d6805d8b719371cb6482ba13cca77605344d6a6eb53284816a",
     "edits": [
       {
         "line": 46,
@@ -333,6 +970,16 @@
         "line": 209,
         "before": "  have hV : MemLp V 2 (timeProbabilityMeasure T P) := (Lp.memLp f.1).indicator hm\n",
         "after": "  have hV : MemLp V 2 (timeProbabilityMeasure T P) := (Lp.memLp f.1).indicator hm.nullMeasurableSet\n"
+      },
+      {
+        "line": 291,
+        "before": "    refine (hm r).diff (MeasurableSet.biUnion (Finset.countable_toSet _) ?_)\n",
+        "after": "    refine (hm r).diff (MeasurableSet.biUnion (Finset.countable_toSet ((G n).filter fun v => v < r)) ?_)\n"
+      },
+      {
+        "line": 309,
+        "before": "    exact MeasurableSet.biUnion (Finset.countable_toSet _) (fun r hr =>\n",
+        "after": "    exact MeasurableSet.biUnion\n      (Finset.countable_toSet ((G n).filter fun r => r.1 ≤ t)) (fun r hr =>\n"
       }
     ]
   }
