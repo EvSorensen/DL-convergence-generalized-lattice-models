@@ -2,7 +2,7 @@
 
 **Planning inventory.** References to open work below describe the planning stage. See the [current theorem](../Lean/KSZ/Work/END04.lean) and [assumption guide](assumptions.md) for the proof and its actual inputs.
 
-The first place to look for the stationary estimates is the original KSZ Lean project. For reference convergence, the shortest route in this project is still the exponential model, its normalization, and the Dauvergne–Virág limit. The reusable material below serves specific work packages. The four mathematical inputs remain the original KSZ paper, Dauvergne–Ortmann–Virág, Dauvergne–Virág, and Dauvergne–Zhang, within the statements specified in the goal. Credit Bou-Rabee–Yang–Zhang for the comparison argument. Its one-sided identification and local comparison are proof obligations here. [Goal and source locations](../Lean/GOAL.md)
+The first place to look for the stationary estimates is the original KSZ Lean project. For reference convergence, the shortest route in this project is still the exponential model, its normalization, and the Dauvergne–Virág limit. The reusable material below serves specific work packages. The four mathematical inputs remain the original KSZ paper, Dauvergne–Ortmann–Virág, Dauvergne–Virág, and Dauvergne–Zhang, within the statements specified in the goal. The comparison argument draws on Section 14 of [the AI-generated text *Strong KPZ universality for last-passage percolation*](https://github.com/nitromannitol/KPZ-universality/blob/da25e8f9c4893f5211330b84a2c29365deeadd5c/lpp/paper.pdf). The one-sided identification and local comparison are proof obligations here. [Goal and source locations](../Lean/GOAL.md)
 
 ## Original KSZ and Tau Ceti
 

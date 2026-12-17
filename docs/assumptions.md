@@ -38,7 +38,7 @@ The [proof note](proof-routes/LAT-16.md) describes the adaptation. Earlier reduc
 | Copies and forward Brownian equilibrium | [CMP-03](../Lean/KSZ/Work/CMP03.lean) and [CMP-06](../Lean/KSZ/Work/CMP06.lean) give local copies and evolution including the absolute mean. |
 | `BarrierInputs` for every subsequential limit in this proof | [CMP-90](../Lean/KSZ/Work/CMP90.lean) uses the lattice bounds and subsequence convergence. [END-02](../Lean/KSZ/Work/END02.lean) supplies these hypotheses and assembles kernel convergence. |
 
-The comparison draws on Bou-Rabee–Yang–Zhang. Only the reference uses reversal. The proof assumes neither the identification theorem of Bou-Rabee–Yang–Zhang nor candidate reversibility. For a general kernel satisfying (T1)–(T4), the earlier [identification reduction](../Lean/KSZ/Conclusion.lean) still requires comparison estimates. This distinction explains the scope of the result.
+The comparison draws on Sections 13 and 14 of [the AI-generated text *Strong KPZ universality for last-passage percolation*](https://github.com/nitromannitol/KPZ-universality/blob/da25e8f9c4893f5211330b84a2c29365deeadd5c/lpp/paper.pdf). Only the reference uses reversal. The proof assumes neither the identification theorem in that text nor candidate reversibility. For a general kernel satisfying (T1)–(T4), the earlier [identification reduction](../Lean/KSZ/Conclusion.lean) still requires comparison estimates. This distinction explains the scope of the result.
 
 ## Deferred work
 
