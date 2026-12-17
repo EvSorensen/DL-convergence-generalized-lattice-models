@@ -1,0 +1,339 @@
+{
+  "GaussianAnalysis/Analysis/L2Differentiation.lean": {
+    "sha256": "7a40d1ad21c179438cf9a27eccc05dae462c98ca1a6225bfd029d1936f38be63",
+    "result": "146cb62d9910c918b199c93136bdb40d07430bfbab811027025ff32d66cdaf28",
+    "edits": [
+      {
+        "line": 28,
+        "before": "    memLp_indicator_const 2 hK 1 (Or.inr hKfinite.ne)\n",
+        "after": "    memLp_indicator_const 2 hK.nullMeasurableSet 1 (Or.inr hKfinite.ne)\n"
+      }
+    ]
+  },
+  "GaussianAnalysis/Exponential/CylindricalSobolevIntegral.lean": {
+    "sha256": "e2bdb70297c84aaa3216fa15c11bc920bd0fb0414ac2687bd8e2488313cf73c6",
+    "result": "9d9a8b6e3f48460422059f8c15e5a0f199090cbfbe22c1832cdac8b9b56e8fc8",
+    "edits": [
+      {
+        "line": 88,
+        "before": "      memLp_indicator_const 2 (hgm n t) c (Or.inr (measure_ne_top P _))) _\n        (memLp_indicator_const 2 (measurable_prodMk_left (x := t) (MeasurableSet.iUnion hfm)) c\n",
+        "after": "      memLp_indicator_const 2 (hgm n t).nullMeasurableSet c (Or.inr (measure_ne_top P _))) _\n        (memLp_indicator_const 2 (measurable_prodMk_left (x := t) (MeasurableSet.iUnion hfm)).nullMeasurableSet c\n"
+      },
+      {
+        "line": 137,
+        "before": "    exact ⟨memLp_indicator_const 2 (measurable_prodMk_left (x := t) hs) c\n",
+        "after": "    exact ⟨memLp_indicator_const 2 (measurable_prodMk_left (x := t) hs).nullMeasurableSet c\n"
+      }
+    ]
+  },
+  "GaussianAnalysis/HeatKernel/Derivatives.lean": {
+    "sha256": "51b5c8bdf65bc4a082c2a76c5a725b809498e62242c32b338d09252c8e7a8275",
+    "result": "50f061843f5fc9287cae4b98ba64c4dcea8b461600250e6b0c8a209121139e90",
+    "edits": [
+      {
+        "line": 26,
+        "before": "    ((hasDerivAt_id τ).const_mul 2) (by positivity))).exp\n",
+        "after": "    ((hasDerivAt_id τ).const_mul 2) (show (2 : ℝ) * τ ≠ 0 by positivity))).exp\n"
+      }
+    ]
+  },
+  "GaussianAnalysis/Isonormal/JointRepresentativeAux.lean": {
+    "sha256": "0782ed9ee4696870613c54a402d999749222f77dbf9eadec742cf442068bc068",
+    "result": "fdc93baa78759eafd3a30e01f8263e0249f13c673c822b59580c388d5d66eb8b",
+    "edits": [
+      {
+        "line": 99,
+        "before": "  exact hm.submartingale.exists_ae_tendsto_of_bdd hbdd\n",
+        "after": "  exact hm.submartingale.exists_ae_tendsto_of_bdd\n    ((iSup_le hbdd).trans_lt ENNReal.coe_lt_top)\n"
+      }
+    ]
+  },
+  "GaussianAnalysis/Mollifier/OrientedInterval.lean": {
+    "sha256": "3be7051dbfe69d0eda1ea0d99be040d11b5cc6ecf9140749e22b8b21c13554cd",
+    "result": "14e3cd6e10e2ceac420024763809e5b988af8f4b436e0e4316ea90eccb884e1a",
+    "edits": [
+      {
+        "line": 22,
+        "before": "    memLp_indicator_const 2 measurableSet_Ioc 1 (Or.inr measure_Ioc_lt_top.ne)\n",
+        "after": "    memLp_indicator_const 2 measurableSet_Ioc.nullMeasurableSet 1 (Or.inr measure_Ioc_lt_top.ne)\n"
+      },
+      {
+        "line": 24,
+        "before": "    memLp_indicator_const 2 measurableSet_Ioc 1 (Or.inr measure_Ioc_lt_top.ne)\n",
+        "after": "    memLp_indicator_const 2 measurableSet_Ioc.nullMeasurableSet 1 (Or.inr measure_Ioc_lt_top.ne)\n"
+      }
+    ]
+  },
+  "GaussianAnalysis/Mollifier/Real.lean": {
+    "sha256": "237fe5e75b986ad62bd95c12616784048a6d927acccd3ef81c240ff0c89e7874",
+    "result": "8efadd56169554c7e184841355a3947035a032594b29bb041fe444df9f62a380",
+    "edits": [
+      {
+        "line": 99,
+        "before": "      memLp_indicator_const 1 measurableSet_Ioc 1 (Or.inr measure_Ioc_lt_top.ne)\n",
+        "after": "      memLp_indicator_const 1 measurableSet_Ioc.nullMeasurableSet 1 (Or.inr measure_Ioc_lt_top.ne)\n"
+      },
+      {
+        "line": 101,
+        "before": "      memLp_indicator_const 1 measurableSet_Ioc 1 (Or.inr measure_Ioc_lt_top.ne)\n",
+        "after": "      memLp_indicator_const 1 measurableSet_Ioc.nullMeasurableSet 1 (Or.inr measure_Ioc_lt_top.ne)\n"
+      },
+      {
+        "line": 383,
+        "before": "      memLp_indicator_const 1 measurableSet_Ioc 1 (Or.inr measure_Ioc_lt_top.ne)\n",
+        "after": "      memLp_indicator_const 1 measurableSet_Ioc.nullMeasurableSet 1 (Or.inr measure_Ioc_lt_top.ne)\n"
+      }
+    ]
+  },
+  "GaussianAnalysis/Mollifier/RealAux.lean": {
+    "sha256": "1f52be2c53cc40c441b0dc863498a47cec1e2c22747b8b19eebdebbfeab98ddd",
+    "result": "f24eb2aff98d028814d8aafbacb8519b840130a7f0888576481b59cecef602e7",
+    "edits": [
+      {
+        "line": 470,
+        "before": "      (memLp_indicator_const 1 measurableSet_Ioc 1 (Or.inr measure_Ioc_lt_top.ne))\n",
+        "after": "      (memLp_indicator_const 1 measurableSet_Ioc.nullMeasurableSet 1 (Or.inr measure_Ioc_lt_top.ne))\n"
+      }
+    ]
+  },
+  "GaussianAnalysis/Mollifier/RealBase.lean": {
+    "sha256": "76633c23812f2bbc5fa7172ee01902309fc2c13cf4362a6ddf0660b85fbac771",
+    "result": "01584c3a4148db0f76eaadf19d39cca3f72df54a22bb0889b1615e47a084ec4c",
+    "edits": [
+      {
+        "line": 66,
+        "before": "      memLp_indicator_const 1 measurableSet_Ioc 1 (Or.inr measure_Ioc_lt_top.ne)\n",
+        "after": "      memLp_indicator_const 1 measurableSet_Ioc.nullMeasurableSet 1 (Or.inr measure_Ioc_lt_top.ne)\n"
+      }
+    ]
+  },
+  "PathLaws/Brownian/OccupationExponential/FactorialMoment.lean": {
+    "sha256": "83a2b390e8bec0dc7c48eca6593e83ad4ae8510405202d8c475c3b7f6bb508c1",
+    "result": "a01e3852e71da3ee7553690ff3ac484f36c367aeac8b5e255ee4bef33aa32857",
+    "edits": [
+      {
+        "line": 109,
+        "before": "    exact propext ⟨fun h => h.1, fun h => ⟨h, fun i => bot_lt_iff_ne_bot.mpr (hu i)⟩⟩\n",
+        "after": "    exact ⟨fun h => h.1, fun h => ⟨h, fun i => bot_lt_iff_ne_bot.mpr (hu i)⟩⟩\n"
+      }
+    ]
+  },
+  "PathLaws/Brownian/OccupationExponential/TimeShift.lean": {
+    "sha256": "33aa9cfcd789b2735eb61084abf71aff73dd298b5d56abcbd755e176e9600f4c",
+    "result": "cbb2cc8c2360208b8b68d61c55ee1dbd48c79ea1041069bee9fecec818bb5917",
+    "edits": [
+      {
+        "line": 87,
+        "before": "    exact propext ⟨fun h => ⟨lt_of_le_of_ne h.1 (Ne.symm hu), h.2⟩,\n",
+        "after": "    exact ⟨fun h => ⟨lt_of_le_of_ne h.1 (Ne.symm hu), h.2⟩,\n"
+      }
+    ]
+  },
+  "PathLaws/Frozen/KH/BrownianTools/BrownianGrowthExponent.lean": {
+    "sha256": "ff21c23cfc77ddfa1fe6c8e71738afebc9c29335dd9050212ed6d2ab812236a7",
+    "result": "3f258c6c00a68cab418d6d5ccc4770f42c9696b9bb55988ab1c36547ffb0610b",
+    "edits": [
+      {
+        "line": 12,
+        "before": "abbrev BrownianGrowthExponent := Ioo (1 / 2 : ℝ) 1\n",
+        "after": "noncomputable abbrev BrownianGrowthExponent := Ioo (1 / 2 : ℝ) 1\n"
+      }
+    ]
+  },
+  "PathLaws/KolmogorovChentsov/Metric/CountableBound.lean": {
+    "sha256": "068070334465111a710d3bf1f446d14ccd4fb0c8082f0456eb83e993018774cc",
+    "result": "759d698584a40898ef22ca4490e6fbfdf208ec23a76ae2a5d62fe7bc81c3c93b",
+    "edits": [
+      {
+        "line": 84,
+        "before": "      let J : Finset Θ := F.map (Function.Embedding.subtype D)\n",
+        "after": "      let J : Finset Θ := F.map (⟨Subtype.val, Subtype.val_injective⟩ : (↥D) ↪ Θ)\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/BrownianBridgeTimeChange.lean": {
+    "sha256": "54272a590cd92a1008564a35ea944ca305beeb79fb5e385ed50e9acb590e1160",
+    "result": "cc8ae76bf7d13476785759c113a48c75468b9252cdf94a7bd488aad2b68f6934",
+    "edits": [
+      {
+        "line": 22,
+        "before": "      (continuous_const.add continuous_subtype_val) (by intro r; have := r.property; positivity)⟩\n",
+        "after": "      (continuous_const.add continuous_subtype_val) (fun r =>\n        ne_of_gt (add_pos_of_pos_of_nonneg zero_lt_one r.property))⟩\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/BrownianHermiteFredholmApproximation.lean": {
+    "sha256": "e7a332de0a7efce8f391fa05e4164fb5ebf2acdf8cc6d66ad42d77f321bacfbe",
+    "result": "f537c06334c0a5bfbcb634712b7c4fd2f7e1b89ae38d9d1055afe7c02d95ffef",
+    "edits": [
+      {
+        "line": 50,
+        "before": "      exact Set.indicator_of_notMem (fun h => ha (funext fun i =>\n",
+        "after": "      exact Set.indicator_of_notMem (fun h : x ∈ S a => ha (funext fun i =>\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/HermiteGaussianTransition.lean": {
+    "sha256": "8d5dd757940e04a9d106480a72b006e49c3f623aebb630637d65c895687b0956",
+    "result": "8bea8059798727e57f2bf3e4f7cb96766c18659883af1a1cca2f260d791d7ab4",
+    "edits": [
+      {
+        "line": 90,
+        "before": "  | h n ih =>\n",
+        "after": "  | ind n ih =>\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/KrasikovHermiteMaximumLocation.lean": {
+    "sha256": "f0abc3b01b3f62f9d2cddcb18423991f7db8ac678d491ac0ecf8fda283373382",
+    "result": "a4c9b43f9ce76063b10a9b046639aa067b8c7e035339c04ea442e8906f830b36",
+    "edits": [
+      {
+        "line": 5,
+        "before": "",
+        "after": "import Mathlib.Analysis.Calculus.Deriv.Polynomial\nimport Mathlib.Analysis.Calculus.LocalExtr.Rolle\n"
+      }
+    ]
+  },
+  "PathLaws/LastPassage/PitmanRootWordChoice.lean": {
+    "sha256": "5cc0f47ee015d045f06a5e1aea3a73893f45a44fd1586dc0c87aed5e509e5cc3",
+    "result": "85a0388af0daf82f93fbd646a71a27fa66470e55b58c797483d6cb97a6be5625",
+    "edits": [
+      {
+        "line": 27,
+        "before": "  | h k ih =>\n",
+        "after": "  | ind k ih =>\n"
+      },
+      {
+        "line": 90,
+        "before": "  | h k ih =>\n",
+        "after": "  | ind k ih =>\n"
+      }
+    ]
+  },
+  "PathLaws/Markov/CollisionStop.lean": {
+    "sha256": "95966c7e58b4e0ef13dcfe030c931a9cfeab6f08b689a4ba2233b5ad70305d5d",
+    "result": "a4f72bfac5d6438ba1e8863ea93de1a8557cf5aa1a41f90bae719c22f0542e18",
+    "edits": [
+      {
+        "line": 98,
+        "before": "    rw [not_nonempty_iff_eq_empty.mp hX, sInf_empty]\n    rfl\n",
+        "after": "    rw [not_nonempty_iff_eq_empty.mp hX]\n    exact sInf_empty (α := Icc a b)\n"
+      }
+    ]
+  },
+  "PathLaws/Markov/Provider/Reflection.lean": {
+    "sha256": "21c9d42f290022bab213da775108eeef397efd5b39bdb12425d6ffe4dadde818",
+    "result": "aaed2b480824fa7f8e1b40207f80f5722acd132fb5f1fa2aed0ed1210a21effe",
+    "edits": [
+      {
+        "line": 47,
+        "before": "    apply propext\n",
+        "after": ""
+      },
+      {
+        "line": 61,
+        "before": "    apply propext\n",
+        "after": ""
+      }
+    ]
+  },
+  "PathLaws/Measure/FiniteCountPGFLimit.lean": {
+    "sha256": "6d9189ff3927d1a8acf0eee2d087b381ff0f5aa146481280da6011dc07cd5f17",
+    "result": "4c19c04f1e28f181c922a79e0240c7f8c58ee687731fb06240fb12e9ad7d5501",
+    "edits": [
+      {
+        "line": 63,
+        "before": "  | h m ih =>\n",
+        "after": "  | ind m ih =>\n"
+      }
+    ]
+  },
+  "PathLaws/Polymer/StationaryOCY/BurkeFull/Noise.lean": {
+    "sha256": "808680368d2429d17f084a39d470fe5d3cdf75792e3f866c686d5cb4f6d64c84",
+    "result": "9b4e88547dc8af774ef41eca005a66287c154e7d4082c04a19e8bda80a32359a",
+    "edits": [
+      {
+        "line": 189,
+        "before": "      memLp_indicator_const 1 measurableSet_Ioc 1 (Or.inr measure_Ioc_lt_top.ne)\n",
+        "after": "      memLp_indicator_const 1 measurableSet_Ioc.nullMeasurableSet 1 (Or.inr measure_Ioc_lt_top.ne)\n"
+      }
+    ]
+  },
+  "PathLaws/Polymer/StationaryOCY/BurkeFull/QuenchedStrips.lean": {
+    "sha256": "f3a33261201a68070c7e9715c3f291c679bae6b0890332888fb1479b66f02783",
+    "result": "5ac5f264c94085a1c51d233ffe641f22b8f0462f5140e80be29dcffc1bdb27e9",
+    "edits": [
+      {
+        "line": 94,
+        "before": "    (memLp_const (1 : ℝ)).indicator hs\n",
+        "after": "    (memLp_const (1 : ℝ)).indicator hs.nullMeasurableSet\n"
+      }
+    ]
+  },
+  "PathLaws/Probability/ScalarLawsAux.lean": {
+    "sha256": "2920f286f16558c97b6bf95ccda85e93552b32d4538d5c33d6c7e1e043af7fb1",
+    "result": "93e97d3725caee573e15cef7b8e8cb717325794ca7dccc03ac836426d75da67d",
+    "edits": [
+      {
+        "line": 145,
+        "before": "      exact propext ⟨fun ho => ⟨ho, hx⟩, fun ho => ho.1⟩\n",
+        "after": "      exact ⟨fun ho => ⟨ho, hx⟩, fun ho => ho.1⟩\n"
+      }
+    ]
+  },
+  "PathLaws/StochasticIntegral/Simple.lean": {
+    "sha256": "e8bf01685241bc177262a077f663bbac9a49b12f19a19f5312a65ab97d51e1ba",
+    "result": "4185efb880610017581f1dd3127642f0d7d6b890f173714591771f2c41d99bbc",
+    "edits": [
+      {
+        "line": 301,
+        "before": "  convert hc.indicator ((measurableSet_Ioc : MeasurableSet (Ioc l r)).preimage measurable_fst) using 1\n",
+        "after": "  convert hc.indicator ((measurableSet_Ioc : MeasurableSet (Ioc l r)).preimage measurable_fst).nullMeasurableSet using 1\n"
+      }
+    ]
+  },
+  "PathLaws/StochasticIntegral/SimpleAux.lean": {
+    "sha256": "a6bffc770ca7ab3efc43dcfd29bc0a1f7f101fdab321f73271d0e95a8410c36c",
+    "result": "1e5afd377ea94a4f868ff81152b5837b3215bd465f0fb10c62b1567ca5cf093e",
+    "edits": [
+      {
+        "line": 86,
+        "before": "    (Ioc (H.left k).1 (H.right k).1)).preimage measurable_fst) using 1\n",
+        "after": "    (Ioc (H.left k).1 (H.right k).1)).preimage measurable_fst).nullMeasurableSet using 1\n"
+      },
+      {
+        "line": 245,
+        "before": "    (hm.indicator hAs) (hξ.indicator (ℱ.le s.1 A hAs))\n",
+        "after": "    (hm.indicator hAs) (hξ.indicator (ℱ.le s.1 A hAs).nullMeasurableSet)\n"
+      }
+    ]
+  },
+  "PathLaws/StochasticIntegral/StoppedAux.lean": {
+    "sha256": "83c99bb595445f7b4477c5cf51dc5517000637ffea57fc9fc6575d7f882889c8",
+    "result": "68aac2f41abf865cad792e1fcbddcfdccb35c1c4d0a930fe7b07e40640889ac7",
+    "edits": [
+      {
+        "line": 227,
+        "before": "        memLp_coeff := fun _ => (memLp_const (1 : ℝ)).indicator (ℱ.le t _ hA) }\n",
+        "after": "        memLp_coeff := fun _ => (memLp_const (1 : ℝ)).indicator (ℱ.le t _ hA).nullMeasurableSet }\n"
+      }
+    ]
+  },
+  "PathLaws/StochasticIntegral/StoppingGrid.lean": {
+    "sha256": "4b6b3f6f4a8d794037e836b4721af6dd9fb4e02b50a6fbd8f4f2ae6aeee1f880",
+    "result": "8bde3fe56b2e21e252667245efe05a2519ab139fdf27e768dc5d71f321c8e69d",
+    "edits": [
+      {
+        "line": 46,
+        "before": "  memLp_coeff k := (H.memLp_coeff k).indicator ((ℱ.le r.1) A hA)\n",
+        "after": "  memLp_coeff k := (H.memLp_coeff k).indicator ((ℱ.le r.1) A hA).nullMeasurableSet\n"
+      },
+      {
+        "line": 209,
+        "before": "  have hV : MemLp V 2 (timeProbabilityMeasure T P) := (Lp.memLp f.1).indicator hm\n",
+        "after": "  have hV : MemLp V 2 (timeProbabilityMeasure T P) := (Lp.memLp f.1).indicator hm.nullMeasurableSet\n"
+      }
+    ]
+  }
+}
