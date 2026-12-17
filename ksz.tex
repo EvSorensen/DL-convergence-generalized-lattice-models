@@ -39,8 +39,8 @@ by a function satisfying a curvature bound. We also treat the Matsumoto--Yor and
 recursions and the critical perturbed beta model. The proof uses
 comparison with a stationary solution started on a late time layer
 and a characterization of the landscape from forward Brownian
-equilibrium. We remove the time-reversal and transposed equilibrium
-assumptions of Bou-Rabee, Yang and Zhang. We shift one test barrier
+equilibrium. Our criterion requires neither reflected time reversal nor preservation of
+zero-drift Brownian increments by the transposed kernel. We shift one test barrier
 by an independent height and count the intervals on which Brownian
 motion minus an arbitrary continuous barrier comes close to its
 maximum. A bounded log-concave example shows
@@ -48,7 +48,7 @@ that monotonicity and a positive third-cumulant coefficient do not imply
 point-source convergence.
 \end{abstract}
 
-\noindent This is an AI generated proof prompted by Bartosz Ko{\l}odziejek, Evan Sorensen and Xiaolin Zeng.
+\noindent This is an AI-generated proof prompted by Bartosz Ko{\l}odziejek, Evan Sorensen and Xiaolin Zeng.
 This is intended as a community project to better understand KPZ universality,
 and discussions across the community are invited.
 
@@ -118,11 +118,11 @@ and Zhang \cite{DZ} identify this coupling using order, height shifts and indepe
 addressed by Rahman \cite{Rah}, who recovers the landscape on the upper half-plane from the narrow-wedge fixed point observed as a
 space-time field.
 
-The preliminary manuscripts of Bou-Rabee, Yang and Zhang \cite{BYZ,BYZother} study general passage weights and Poisson-forced Burgers
-evolution. We use their comparison of short time intervals as the starting point for Theorem~\ref{thm:identify}. A related one-sided
-criterion in the planar first-passage project directed by Armstrong \cite[Theorem B]{Arm} uses a backward infimum operator, spatial
-regularity and monotone local approximations. Here we know how to evolve Brownian profiles forward at every drift. The issue is how to
-compare two such evolutions near a contact of the test barriers when equilibrium for the transposed kernel is unavailable.
+Recent AI-generated texts study last-passage percolation \cite{ai-lpp}, planar first-passage percolation \cite{ai-fpp}
+and Poisson-forced Burgers evolution \cite{ai-burgers}. The short-time comparison in \cite{ai-lpp} is the starting point for
+Theorem~\ref{thm:identify}. A related one-sided criterion in a separate AI-generated draft \cite[Theorem B]{ai-planar} uses a
+backward infimum operator, spatial regularity and monotone local approximations. Here we know how to evolve Brownian profiles
+forward at every drift. The issue is how to compare two such evolutions near a contact of the test barriers when equilibrium for the transposed kernel is unavailable.
 
 \subsection{Conditional quantiles and a source at one vertex}
 
@@ -491,9 +491,9 @@ pairwise disjoint.
 \end{description}
 \end{theorem}
 
-Bou-Rabee, Yang and Zhang \cite[Theorems 13.1 and 14.1]{BYZ}
-also assume reflected time reversal and preservation of zero-drift
-Brownian increments by the spatial transpose. Our statement removes
+The identification criterion in \cite[Theorem 14.1]{ai-lpp} uses conditions T1--T4 of Theorem~13.1 there.
+These include reflected time reversal and preservation of zero-drift Brownian
+increments by the spatial transpose. Our statement removes
 both assumptions on the candidate. It still requires supremum
 composition in the limit. This distinction matters because the proof
 uses transposition algebraically to express an upper test on a profile
@@ -510,7 +510,7 @@ turns a random choice of an earlier point into an inequality for
 deterministic moment bounds. At the identification stage
 (Section~\ref{sec:identification}) we replace the time intervals of
 one evolution successively by intervals of the other. The local
-comparison of \cite{BYZ} controls a step when two test barriers are
+comparison of \cite{ai-lpp} controls a step when two test barriers are
 separated. Proposition~\ref{prop:contact} controls the remaining steps
 using only Brownian regularity of the lower barrier. We recover the
 single-profile transition law and use the characterization of Dauvergne
@@ -1485,8 +1485,8 @@ windows separated from the input time.
 \section{Identification from forward equilibrium}\label{sec:identification}
 
 We prove Theorem~\ref{thm:identify}. The change of drift, observation
-of an output interval and switching argument follow Bou-Rabee, Yang and
-Zhang \cite[Sections 14.3--14.5]{BYZ}. We give the proofs to specify
+of an output interval and switching argument follow
+\cite[Sections 14.3--14.5]{ai-lpp}. We give the proofs to specify
 which increment laws enter. The principal change is in the estimate
 for barriers that almost touch. There the barrier obtained by transposing
 the candidate kernel can be an arbitrary continuous function.
@@ -2069,7 +2069,7 @@ was needed only at fixed $\epsilon$.
 
 \subsection{From the tests to a common landscape}
 
-We give the recovery argument of \cite[Section 14.7]{BYZ}, including the
+We give the recovery argument of \cite[Section 14.7]{ai-lpp}, including the
 support and finiteness points needed for the infinite measure
 $\mathfrak m$. Let
 \[
@@ -2752,7 +2752,7 @@ Theorem~\ref{thm:identify} now proves Theorem~\ref{thm:extensions}
 in case II as well. The argument concerns point kernels and uses
 no deterministic finite-source error estimate in these models.
 
-\begin{thebibliography}{JPNG}
+\begin{thebibliography}{AI-Burgers}
 \raggedright
 \setlength{\itemsep}{1.5pt}
 \setlength{\parskip}{0pt}
@@ -2762,11 +2762,29 @@ A.~Aggarwal, I.~Corwin and M.~Hegde.
 \emph{Scaling limit of the colored ASEP and stochastic six-vertex models}.
 \href{https://arxiv.org/abs/2403.01341}{arXiv:2403.01341}.
 
-\bibitem[Arm]{Arm}
-S.~Armstrong (project director).
+\bibitem[AI-LPP]{ai-lpp}
+AI-generated text, unverified.
+\emph{Strong KPZ universality for last-passage percolation}.
+Produced with AI agents run by A.~Bou-Rabee, Z.~Yang and L.~Zhang.
+\href{https://github.com/nitromannitol/KPZ-universality/blob/da25e8f9c4893f5211330b84a2c29365deeadd5c/lpp/paper.pdf}{KPZ-universality, 16 December 2026}.
+
+\bibitem[AI-FPP]{ai-fpp}
+AI-generated text, unverified.
+\emph{Strong KPZ universality for planar first-passage percolation}.
+Produced with AI agents run by A.~Bou-Rabee, Z.~Yang and L.~Zhang.
+\href{https://github.com/nitromannitol/KPZ-universality/blob/da25e8f9c4893f5211330b84a2c29365deeadd5c/fpp/paper.pdf}{KPZ-universality, 16 December 2026}.
+
+\bibitem[AI-Burgers]{ai-burgers}
+AI-generated text, unverified.
+\emph{Convergence from the Burgers equation to the directed landscape}.
+Produced with AI agents run by A.~Bou-Rabee, Z.~Yang and L.~Zhang.
+\href{https://github.com/nitromannitol/KPZ-universality/blob/da25e8f9c4893f5211330b84a2c29365deeadd5c/burgers/paper.pdf}{KPZ-universality, 16 December 2026}.
+
+\bibitem[AI-Planar]{ai-planar}
+AI-generated research draft.
 \emph{From planar first-passage percolation to the directed landscape}.
-AI-generated manuscript, version 4, 14 December 2026.
-\href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/b2064d14d9cbde80b6406c311108ebe90cc466c4/research/archive/20261214T084954Z/landscape.tex}{Archived source}.
+Produced with an AI research agent directed by S.~Armstrong.
+\href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/b2064d14d9cbde80b6406c311108ebe90cc466c4/research/archive/20261214T084954Z/landscape.tex}{FPP-fluctuations, version~4, 14 December 2026}.
 
 \bibitem[BCS]{BCS}
 M.~Bal\'azs, E.~Cator and T.~Sepp\"al\"ainen.
@@ -2777,19 +2795,6 @@ M.~Bal\'azs, E.~Cator and T.~Sepp\"al\"ainen.
 M.~Bal\'azs, J.~Quastel and T.~Sepp\"al\"ainen.
 \emph{Scaling exponent for the Hopf--Cole solution of KPZ/stochastic Burgers}.
 \href{https://arxiv.org/abs/0909.4816}{arXiv:0909.4816}.
-
-\bibitem[BYZ]{BYZ}
-A.~Bou-Rabee, Z.~Yang and L.~Zhang.
-\emph{Strong KPZ universality for last-passage percolation}.
-Preliminary manuscript, December 2026, Sections 13--14.
-\href{https://github.com/nitromannitol/KPZ-universality/blob/1f285bd17e3e0b7eabb7b68d29ee4d9f1e072472/lpp/paper.pdf}{Project manuscript}.
-
-\bibitem[BYZ$'$]{BYZother}
-A.~Bou-Rabee, Z.~Yang and L.~Zhang.
-\emph{Strong KPZ universality for planar first-passage percolation}
-and \emph{Convergence from the Burgers equation to the directed landscape}.
-Preliminary manuscripts, December 2026.
-\href{https://github.com/nitromannitol/KPZ-universality/tree/1f285bd17e3e0b7eabb7b68d29ee4d9f1e072472}{Project repository}.
 
 \bibitem[B]{Burke}
 P.~J.~Burke.
