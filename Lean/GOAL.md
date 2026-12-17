@@ -18,7 +18,7 @@ Use the standard Lean and Mathlib foundations and these three papers for mathema
 | [Dauvergne–Virág](https://arxiv.org/pdf/2104.08210v4), Corollary 16.1 | The rotated exponential last-passage limit | Match the grid, scaling and omitted endpoint. Derive the reference joint pair identity and local copies from the exponential model within this project. |
 | [Dauvergne–Zhang](https://arxiv.org/pdf/2412.13032v3), Theorem 1.3 and (6) | Uniqueness from the transition laws, order, shifts and independent increments | Match the specialization to continuous rational-time kernels. Lean checks the order and shift arguments and recovers the required rational wedge laws under the comparison estimates. |
 
-Bou-Rabee–Yang–Zhang is a source to study and credit. No BYZ theorem, reference adjoint, reference coupling or one-sided identification is an allowed external assumption. The [KSZ proof note](../docs/proof-routes/LAT-16.md) explains how the last KSZ input was discharged.
+The comparison argument draws on Section 14 of [the AI-generated text *Strong KPZ universality for last-passage percolation*](https://github.com/nitromannitol/KPZ-universality/blob/da25e8f9c4893f5211330b84a2c29365deeadd5c/lpp/paper.pdf). No theorem from that text, reference adjoint, reference coupling or one-sided identification is an allowed external assumption. The [KSZ proof note](../docs/proof-routes/LAT-16.md) explains how the last KSZ input was discharged.
 
 ## Completion criteria
 
