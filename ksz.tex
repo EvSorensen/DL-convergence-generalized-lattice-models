@@ -53,76 +53,76 @@ This is intended as a community project to better understand KPZ universality,
 and discussions across the community are invited.
 
 \section{Introduction and results}
-An equilibrium growth model can have a simple law for spatial increments
-and a complicated dependence on the initial condition. For lattice growth
-in the Kardar--Parisi--Zhang class one expects the fluctuations for
-many starting points and time intervals in the same environment to
-converge together. The limiting random function is the directed
-landscape $\mathcal L$ of Dauvergne, Ortmann and Vir\'ag \cite{DOV}.
-We write $\mathcal L(s,x;t,y)$ in time-first order on
-$\mathcal D=\{(s,x;t,y)\in\mathbb R^4:s<t\}$. We use the convention
-in which the deterministic parabola is $-(y-x)^2/(t-s)$ and the
-stationary Brownian variance rate is two. Equivalently, the reference
-law is specified by the rotated exponential last-passage limit
-\cite[Corollary 16.1]{DV}, with its constants given in
-Lemma~\ref{lem:reference} below.
+An equilibrium growth model can have a simple law for spatial increments and a complicated dependence on the initial condition. For
+lattice growth in the Kardar--Parisi--Zhang class one expects the fluctuations for many starting points and time intervals in the same
+environment to converge together. The limiting random function is the directed landscape $\mathcal L$ of Dauvergne, Ortmann and Vir\'ag
+\cite{DOV}. We write $\mathcal L(s,x;t,y)$ in time-first order on $\mathcal D=\{(s,x;t,y)\in\mathbb R^4:s<t\}$. We use the convention in
+which the deterministic parabola is $-(y-x)^2/(t-s)$ and the stationary Brownian variance rate is two. Equivalently, the reference law is
+specified by the rotated exponential last-passage limit \cite[Corollary 16.1]{DV}, with its constants given in Lemma~\ref{lem:reference}
+below.
 
-Ko{\l}odziejek, Sorensen and Zeng \cite{KSZ} construct lattice recursions
-by prescribing a pair of equilibrium increment laws and resampling
-conditionally at each vertex. Their stationary fluctuation estimates
-and point-source comparisons motivate two questions. Can one control the
-point-source field simultaneously in both endpoints? Can one identify
-a continuous limit when the recursion gives no reversed evolution with
-a known equilibrium law? Theorems~\ref{thm:main} and~\ref{thm:extensions} address
-the first question. Theorem~\ref{thm:identify} gives a forward criterion for the second.
+Ko{\l}odziejek, Sorensen and Zeng \cite{KSZ} construct lattice recursions by prescribing a pair of equilibrium increment laws and
+resampling conditionally at each vertex. Their stationary fluctuation estimates and point-source comparisons motivate two questions. Can
+one control the point-source field simultaneously in both endpoints? Can one identify a continuous limit when the recursion gives no
+reversed evolution with a known equilibrium law? Theorems~\ref{thm:main} and~\ref{thm:extensions} address the first question.
+Theorem~\ref{thm:identify} gives a forward criterion for the second.
 
 \paragraph{From one point to a random kernel.}
-Johansson's 1999 preprint, published in 2000 \cite{J}, identified the
-GUE Tracy--Widom limit for the centered passage time to a single
-endpoint in geometric and exponential last-passage percolation.
-Allowing the endpoint to vary on the transversal scale reveals the
-Airy process. Pr\"ahofer and Spohn \cite{PS} obtained it from the
-polynuclear growth droplet, and Johansson \cite{JPNG} proved a
-functional limit for discrete polynuclear growth. The multilayer
-description in \cite{PS} also records the curves below the top one.
-Corwin and Hammond \cite{CH} constructed a continuous, nonintersecting
-version of the Airy line ensemble and proved the Brownian Gibbs
-property after the parabolic shift.
+Johansson's 1999 preprint, published in 2000 \cite{J}, identified the GUE Tracy--Widom limit for the centered passage time to a single
+endpoint in geometric and exponential last-passage percolation. Allowing the endpoint to vary on the transversal scale reveals the Airy
+process. Pr\"ahofer and Spohn \cite{PS} obtained it from the polynuclear growth droplet, and Johansson \cite{JPNG} proved a functional
+limit for discrete polynuclear growth. The multilayer description in \cite{PS} also records the curves below the top one. Corwin and
+Hammond \cite{CH} constructed a continuous, nonintersecting version of the Airy line ensemble and proved the Brownian Gibbs property
+after the parabolic shift.
 
-There are two ways to vary the starting data. Matetski, Quastel and
-Remenik \cite{MQR} constructed the KPZ fixed point as the scaling limit
-of the height evolution of TASEP. The directed landscape \cite{DOV}
-records the random map acting on all initial profiles at once. In its
-construction the Airy line ensemble is used to couple different
-starting sites in an Airy sheet. Independent sheets on successive
-time intervals are then joined by variational composition.
-Dauvergne and Vir\'ag \cite{DV} developed a route from line ensembles
-to landscape convergence for last-passage models. Other routes have
-given landscape limits for the KPZ equation \cite{Wu}, coupled ASEP
-and the stochastic six-vertex model \cite{ACH}, and the log-gamma
-polymer \cite{XZ}. For the last of these, our argument recovers the
-limit from the same stationary calculation as for the other lattice
-polymers below.
+There are two ways to vary the starting data. Matetski, Quastel and Remenik \cite{MQR} constructed the KPZ fixed point as the scaling
+limit of the height evolution of TASEP. The directed landscape \cite{DOV} records the random map acting on all initial profiles at once.
+In its construction the Airy line ensemble is used to couple different starting sites in an Airy sheet. Independent sheets on successive
+time intervals are then joined by variational composition. Dauvergne and Vir\'ag \cite{DV} developed a route from line ensembles to
+landscape convergence for last-passage models. Other routes have given landscape limits for the KPZ equation \cite{Wu}, coupled ASEP and
+the stochastic six-vertex model \cite{ACH}, and the log-gamma polymer \cite{XZ}. For the last of these, our argument recovers the limit
+from the same stationary calculation as for the other lattice polymers below.
+
+\paragraph{The coupling technique.}
+To estimate fluctuations, we vary the boundary law while keeping the bulk randomness fixed. In the lattice models, the starting point is
+a product law for stationary increments, a counterpart of Burke's output theorem for queues \cite{Burke}. For stationary Hammersley
+growth, Cator and Groeneboom \cite{CG} related the height variance to the expected distance a maximizing path travels along the boundary.
+By perturbing the boundary intensity they controlled this exit distance on the $N^{2/3}$ scale and the height fluctuations on the
+$N^{1/3}$ scale along a characteristic. Bal\'azs, Cator and Sepp\"al\"ainen \cite{BCS} developed the corresponding argument for
+exponential last-passage percolation.
+
+At positive temperature one samples a path from the polymer measure and asks where it leaves the boundary. Sepp\"al\"ainen \cite{Sep}
+used this comparison for the log-gamma polymer, and Sepp\"al\"ainen and Valk\'o \cite{SV} for the O'Connell--Yor polymer. Chaumont and
+Noack \cite{CN} treated the four stationary lattice polymers in a common Mellin transform framework. Noack and Sosoe \cite{NS1,NS2}
+bounded higher moments of the free energy for the O'Connell--Yor and lattice polymers. For the stationary KPZ equation, Bal\'azs, Quastel
+and Sepp\"al\"ainen \cite{BQS} obtained variance bounds on the line and Gu and Tao \cite{GT} in a half-space. Landon, Noack and Sosoe
+\cite{LNS} proved variance bounds of order $N^{2/3}$ for the height function of a class of interacting diffusions in equilibrium.
+
+An exponential moment identity of Rains \cite[Corollary~3.4]{Rains} gives a way to sharpen the exit estimates. Emrah, Janjigian and
+Sepp\"al\"ainen gave a probabilistic proof of the identity for exponential last-passage percolation \cite[Proposition~2.1]{EJS1}. Along a
+characteristic they improved the moderate deviation bound for an exit beyond $uN^{2/3}$ from $Cu^{-3}$ to $C\exp(-cu^3)$ \cite{EJS2}.
+Landon and Sosoe \cite{LS1} proved upper-tail bounds for stationary lattice polymers and interacting diffusions. Their Theorem~2.1 gives
+the polymer version of the identity. They also derived tail estimates for the O'Connell--Yor polymer \cite{LS2} and for the stationary
+stochastic six-vertex model and ASEP \cite{LS3}.
+
+In the KSZ recursions, derivatives of the local update determine the transition probabilities of a backward path
+\cite[Definition~4.7]{KSZ}, extending the polymer construction of Janjigian and Rassoul-Agha \cite{JRA}. In Section~\ref{sec:lattice} we
+use the Rains--EJS identity \eqref{eq:mixed} of \cite[Proposition~3.2]{KSZ} and the exit argument of \cite[Lemma~9.2]{KSZ} to bound where
+this path reaches an earlier layer. Section~\ref{sec:point} uses this bound \eqref{eq:landing} to compare the point-source evolution with
+a fresh stationary walk started on that layer. The two evolutions share the randomness above the layer, while the landing site of the
+stationary path is independent of the point field through that layer. This independence yields the moment recursion \eqref{eq:restart}.
 
 \paragraph{Identification.}
-A limiting transition law for each initial profile does not, by
-itself, specify how different initial profiles evolve together.
-Dauvergne and Zhang \cite{DZ} identify this coupling using order,
-height shifts and independent increments. A different reconstruction
-problem is addressed by Rahman \cite{Rah}, who recovers the landscape
-on the upper half-plane from the narrow-wedge fixed point observed
-as a space-time field.
+A limiting transition law for each initial profile does not, by itself, specify how different initial profiles evolve together. Dauvergne
+and Zhang \cite{DZ} identify this coupling using order, height shifts and independent increments. A different reconstruction problem is
+addressed by Rahman \cite{Rah}, who recovers the landscape on the upper half-plane from the narrow-wedge fixed point observed as a
+space-time field.
 
-The preliminary manuscripts of Bou-Rabee, Yang and Zhang
-\cite{BYZ,BYZother} study general passage weights and Poisson-forced
-Burgers evolution. We use their comparison of short time intervals
-as the starting point for Theorem~\ref{thm:identify}. A related
-one-sided criterion in the planar first-passage project directed by
-Armstrong \cite[Theorem B]{Arm} uses a backward infimum operator,
-spatial regularity and monotone local approximations. Here we know
-how to evolve Brownian profiles forward at every drift. The issue is
-how to compare two such evolutions near a contact of the test barriers
-when equilibrium for the transposed kernel is unavailable.
+The preliminary manuscripts of Bou-Rabee, Yang and Zhang \cite{BYZ,BYZother} study general passage weights and Poisson-forced Burgers
+evolution. We use their comparison of short time intervals as the starting point for Theorem~\ref{thm:identify}. A related one-sided
+criterion in the planar first-passage project directed by Armstrong \cite[Theorem B]{Arm} uses a backward infimum operator, spatial
+regularity and monotone local approximations. Here we know how to evolve Brownian profiles forward at every drift. The issue is how to
+compare two such evolutions near a contact of the test barriers when equilibrium for the transposed kernel is unavailable.
 
 \subsection{Conditional quantiles and a source at one vertex}
 
@@ -2768,6 +2768,16 @@ S.~Armstrong (project director).
 AI-generated manuscript, version 4, 14 December 2026.
 \href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/b2064d14d9cbde80b6406c311108ebe90cc466c4/research/archive/20261214T084954Z/landscape.tex}{Archived source}.
 
+\bibitem[BCS]{BCS}
+M.~Bal\'azs, E.~Cator and T.~Sepp\"al\"ainen.
+\emph{Cube root fluctuations for the corner growth model associated to the exclusion process}.
+\href{https://arxiv.org/abs/math/0603306}{arXiv:math/0603306}.
+
+\bibitem[BQS]{BQS}
+M.~Bal\'azs, J.~Quastel and T.~Sepp\"al\"ainen.
+\emph{Scaling exponent for the Hopf--Cole solution of KPZ/stochastic Burgers}.
+\href{https://arxiv.org/abs/0909.4816}{arXiv:0909.4816}.
+
 \bibitem[BYZ]{BYZ}
 A.~Bou-Rabee, Z.~Yang and L.~Zhang.
 \emph{Strong KPZ universality for last-passage percolation}.
@@ -2780,6 +2790,16 @@ A.~Bou-Rabee, Z.~Yang and L.~Zhang.
 and \emph{Convergence from the Burgers equation to the directed landscape}.
 Preliminary manuscripts, December 2026.
 \href{https://github.com/nitromannitol/KPZ-universality/tree/1f285bd17e3e0b7eabb7b68d29ee4d9f1e072472}{Project repository}.
+
+\bibitem[B]{Burke}
+P.~J.~Burke.
+\emph{The output of a queuing system}.
+\href{https://doi.org/10.1287/opre.4.6.699}{Oper. Res. \textbf{4} (1956), 699--704}.
+
+\bibitem[CG]{CG}
+E.~Cator and P.~Groeneboom.
+\emph{Second class particles and cube root asymptotics for Hammersley's process}.
+\href{https://arxiv.org/abs/math/0603345}{arXiv:math/0603345}.
 
 \bibitem[CH]{CH}
 I.~Corwin and A.~Hammond.
@@ -2807,6 +2827,26 @@ D.~Dauvergne and L.~Zhang.
 \emph{Characterization of the directed landscape from the KPZ fixed point}.
 \href{https://arxiv.org/abs/2412.13032v3}{arXiv:2412.13032v3}.
 
+\bibitem[EJS1]{EJS1}
+E.~Emrah, C.~Janjigian and T.~Sepp\"al\"ainen.
+\emph{Right-tail moderate deviations in the exponential last-passage percolation}.
+\href{https://arxiv.org/abs/2004.04285}{arXiv:2004.04285}.
+
+\bibitem[EJS2]{EJS2}
+E.~Emrah, C.~Janjigian and T.~Sepp\"al\"ainen.
+\emph{Optimal-order exit point bounds in exponential last-passage percolation via the coupling technique}.
+\href{https://arxiv.org/abs/2105.09402}{arXiv:2105.09402}.
+
+\bibitem[GT]{GT}
+Y.~Gu and R.~Tao.
+\emph{Fluctuation exponents of the half-space KPZ at stationarity}.
+\href{https://arxiv.org/abs/2410.01653}{arXiv:2410.01653}.
+
+\bibitem[JRA]{JRA}
+C.~Janjigian and F.~Rassoul-Agha.
+\emph{Busemann functions and Gibbs measures in directed polymer models on $\mathbb{Z}^2$}.
+\href{https://arxiv.org/abs/1810.03580}{arXiv:1810.03580}.
+
 \bibitem[J]{J}
 K.~Johansson.
 \emph{Shape fluctuations and random matrices}.
@@ -2824,10 +2864,40 @@ B.~Ko{\l}odziejek, E.~Sorensen and X.~Zeng.
 generalized class of lattice growth models}.
 \href{https://arxiv.org/abs/2612.24334v1}{arXiv:2612.24334v1} (2026).
 
+\bibitem[LNS]{LNS}
+B.~Landon, C.~Noack and P.~Sosoe.
+\emph{KPZ-type fluctuation exponents for interacting diffusions in equilibrium}.
+\href{https://arxiv.org/abs/2011.12812}{arXiv:2011.12812}.
+
+\bibitem[LS1]{LS1}
+B.~Landon and P.~Sosoe.
+\emph{Upper tail bounds for stationary KPZ models}.
+\href{https://arxiv.org/abs/2208.01507}{arXiv:2208.01507}.
+
+\bibitem[LS2]{LS2}
+B.~Landon and P.~Sosoe.
+\emph{Tail bounds for the O'Connell--Yor polymer}.
+\href{https://arxiv.org/abs/2209.12704}{arXiv:2209.12704}.
+
+\bibitem[LS3]{LS3}
+B.~Landon and P.~Sosoe.
+\emph{Tail estimates for the stationary stochastic six vertex model and ASEP}.
+\href{https://arxiv.org/abs/2308.16812}{arXiv:2308.16812}.
+
 \bibitem[MQR]{MQR}
 K.~Matetski, J.~Quastel and D.~Remenik.
 \emph{The KPZ fixed point}.
 \href{https://arxiv.org/abs/1701.00018}{arXiv:1701.00018}.
+
+\bibitem[NS1]{NS1}
+C.~Noack and P.~Sosoe.
+\emph{Central moments of the free energy of the O'Connell--Yor polymer}.
+\href{https://arxiv.org/abs/2003.01170}{arXiv:2003.01170}.
+
+\bibitem[NS2]{NS2}
+C.~Noack and P.~Sosoe.
+\emph{Concentration for integrable directed polymer models}.
+\href{https://arxiv.org/abs/2005.00126}{arXiv:2005.00126}.
 
 \bibitem[PS]{PS}
 M.~Pr\"ahofer and H.~Spohn.
@@ -2838,6 +2908,21 @@ M.~Pr\"ahofer and H.~Spohn.
 M.~Rahman.
 \emph{The KPZ fixed point determines the directed landscape}.
 \href{https://arxiv.org/abs/2612.22005}{arXiv:2612.22005}.
+
+\bibitem[Rai]{Rains}
+E.~M.~Rains.
+\emph{A mean identity for longest increasing subsequence problems}.
+\href{https://arxiv.org/abs/math/0004082}{arXiv:math/0004082}.
+
+\bibitem[Sep]{Sep}
+T.~Sepp\"al\"ainen.
+\emph{Scaling for a one-dimensional directed polymer with boundary conditions}.
+\href{https://arxiv.org/abs/0911.2446}{arXiv:0911.2446}.
+
+\bibitem[SV]{SV}
+T.~Sepp\"al\"ainen and B.~Valk\'o.
+\emph{Bounds for scaling exponents for a 1+1 dimensional directed polymer in a Brownian environment}.
+\href{https://arxiv.org/abs/1006.4864}{arXiv:1006.4864}.
 
 \bibitem[Wu]{Wu}
 X.~Wu.
