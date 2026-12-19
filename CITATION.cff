@@ -1,11 +1,22 @@
 cff-version: 1.2.0
-message: "For the Lean development, cite this repository and the commit you used. Cite the mathematical papers separately."
-title: "Directed landscape convergence for a generalized class of lattice growth models — Lean formalization"
 type: software
+message: >-
+  Use this citation for the Lean 4 proof of Theorem 1.1.
+  The README gives a separate citation for the AI-generated manuscript.
+title: >-
+  Lean 4 formalization of Theorem 1.1 in “Directed landscape convergence
+  for a generalized class of lattice growth models”
 authors:
-  - name: "KSZ formalization contributors"
+  - name: "Directed Landscape Convergence project contributors"
+version: "d1dcac9"
+date-released: "2026-12-17"
+commit: "d1dcac9172c4a988f6956bdde3ccdfad9f0970c9"
+url: "https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/tree/d1dcac9172c4a988f6956bdde3ccdfad9f0970c9"
 repository-code: "https://github.com/EvSorensen/DL-convergence-generalized-lattice-models"
 license: Apache-2.0
+abstract: >-
+  The Lean proof of Theorem 1.1 assumes two external results, one by
+  Dauvergne and Virág and one by Dauvergne and Zhang.
 keywords:
   - Lean 4
   - probability
