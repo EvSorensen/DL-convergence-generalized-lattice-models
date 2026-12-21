@@ -1,0 +1,325 @@
+{
+  "identification/KPZIdentification/DZ/Assembly/Identification.lean": {
+    "sha256": "105e6ec04601b68fe1a1196a811764288aa1265596129a7a8a64a1b0472fa812",
+    "result": "35b537b5eb76b12d9a1c5e149de151f55b4d0a8758fe085adb947d31854b6785",
+    "edits": [
+      {
+        "line": 116,
+        "before": "    change (∀ i, K (pts i) ≤ b i) = ∀ i, Ψ (gridSlabs tg tg.strictMono K) i ≤ b i\n",
+        "after": "    change (∀ i, K (pts i) ≤ b i) ↔ ∀ i, Ψ (gridSlabs tg tg.strictMono K) i ≤ b i\n"
+      }
+    ]
+  },
+  "identification/KPZIdentification/DZ/Branching/BranchingEstimate.lean": {
+    "sha256": "d0ad935b10ad46495df3a4b3a9290877cf8dd64b0d6723c94633305334d37852",
+    "result": "06556d3fe012e951e9f319f7f54ae3c0c20a0ab1de7a204103ffb3034f6e36b9",
+    "edits": [
+      {
+        "line": 90,
+        "before": "      ((measure_mono fun M hM hgood => ?_).trans h)\n    exact hM (hgood.1 ht)\n",
+        "after": "      (le_trans ?_ h)\n    exact measure_mono fun M hM hgood => hM (hgood.1 ht)\n"
+      }
+    ]
+  },
+  "identification/KPZIdentification/DZ/Branching/Cells.lean": {
+    "sha256": "cb5405640223503769adb65628daef0f73bb9b3dad8f38dbddc785fc4bceef16",
+    "result": "6164f494fbd46c3e963a75e9d329d562b807578b187d5b2a271c5678564b8bf9",
+    "edits": [
+      {
+        "line": 75,
+        "before": "",
+        "after": "  have split_event {X : Type} (p q : X → Prop) :\n      {x | p x ∧ q x} = {x | p x} ∩ {x | q x} := rfl\n  rw [branchCell, split_event, split_event]\n"
+      }
+    ]
+  },
+  "identification/KPZIdentification/DZ/Branching/LemmaFourTwo.lean": {
+    "sha256": "153ba14d2f6ff130810a889c7e701c7b72f4424bdf31b99f5553243f076a24d3",
+    "result": "9742c0dcefe31793333846280e3fdaf4ffda327fc0d8277e4fe361cf8b8648cf",
+    "edits": [
+      {
+        "line": 97,
+        "before": "",
+        "after": "  have split_event {X : Type} (p q : X → Prop) :\n      {x | p x ∧ q x} = {x | p x} ∩ {x | q x} := rfl\n"
+      },
+      {
+        "line": 98,
+        "before": "",
+        "after": "    unfold U\n    rw [split_event]\n"
+      }
+    ]
+  },
+  "identification/KPZIdentification/DZ/Steps/TailStepColumns.lean": {
+    "sha256": "d30ec542b7b3a3682be21756185a5f9256a8ee7a73bbec96aabe324c606396c9",
+    "result": "aca7bad6edcdfb20924c63949b587fd4a54caf99231628f3adb52fc96666a655",
+    "edits": [
+      {
+        "line": 81,
+        "before": "  change (∀ i, _) = ∀ i, _\n  refine propext (forall_congr' fun i => ?_)\n",
+        "after": "  change (∀ i : Fin m, _) ↔ ∀ i : Fin m, _\n  refine forall_congr' fun i => ?_\n"
+      }
+    ]
+  },
+  "identification/KPZIdentification/DZ/Steps/TailStepProb.lean": {
+    "sha256": "775adb3183f06380b56c3fa2021dfddf90754344cf178bf9122fef61ed120e41",
+    "result": "214094a1dbe2da2ba2a5ba33394d9822b2182350d709881c2cd6f954c1509e1d",
+    "edits": [
+      {
+        "line": 68,
+        "before": "      _ ≤ _ := measure_mono fun K hK hgood => hK (tailStepColGood_of_lGood hgood hs hst y)\n",
+        "after": "      _ ≤ (dovFieldLaw P : Measure Field) {L | ¬ TailStepLGood ρ L} :=\n          measure_mono fun K hK hgood => hK (tailStepColGood_of_lGood hgood hs hst y)\n"
+      },
+      {
+        "line": 81,
+        "before": "      _ ≤ _ := measure_mono fun K hK hgood => hK (tailStepPairGood_of_lGood hρ hgood hs hst ht1 y b)\n",
+        "after": "      _ ≤ (dovFieldLaw P : Measure Field) {L | ¬ TailStepLGood ρ L} :=\n          measure_mono fun K hK hgood => hK (tailStepPairGood_of_lGood hρ hgood hs hst ht1 y b)\n"
+      }
+    ]
+  },
+  "identification/KPZIdentification/Existence/Assembly/CdfCompare.lean": {
+    "sha256": "28bcdaef8cc2463f77f1f79e0be35d21970d5474643d8b0ddd397581b21ed44b",
+    "result": "d8a0da80b3c724f6b3046f47f00faabe8811c6732ebfd5e2eba0cae0f799a3d2",
+    "edits": [
+      {
+        "line": 39,
+        "before": "  have hmono : Monotone C := fun N M hNM =>\n    Set.biInter_mono (fun n (hn : n ≥ M) => hNM.trans hn) fun _ _ => subset_rfl\n",
+        "after": "  have hmono : Monotone C := by\n    intro N M hNM x hx\n    exact Set.mem_iInter₂.mpr fun n hn => Set.mem_iInter₂.mp hx n (hNM.trans hn)\n"
+      },
+      {
+        "line": 49,
+        "before": "  exact Set.biInter_subset_of_mem (Set.mem_ofPred_eq ▸ le_refl N)\n",
+        "after": "  exact fun _ hx => Set.mem_iInter₂.mp hx N le_rfl\n"
+      }
+    ]
+  },
+  "identification/KPZIdentification/RBM/LimitKernel/Determinant.lean": {
+    "sha256": "7cfab21f2cc0185ba386e0e3f5c5c744877cdc0b33a1338ccdb923844526cf0a",
+    "result": "d83ca54f92ecf42e1f98bfb2bf09e933831a814705759d43532c42dc5481d013",
+    "edits": [
+      {
+        "line": 76,
+        "before": "    apply propext\n",
+        "after": ""
+      }
+    ]
+  },
+  "identification/KPZIdentification/RBM/TasepToRbm/Colouring.lean": {
+    "sha256": "ca2d1a5f59a42f21cc933c26588429ecf3b001d817eed46b0b97babe8404b984",
+    "result": "b8a2422de314d85b8e363440ac1194c0c414f5186aeb1115650d16ce68513030",
+    "edits": [
+      {
+        "line": 2,
+        "before": "",
+        "after": "\npublic import KPZDirectedLandscape.TASEP.Uniform436\n"
+      },
+      {
+        "line": 39,
+        "before": "    (Measure.pi fun _ : Fin k => (PMF.uniformOfFintype (Fin N)).toMeasure).map List.ofFn\n",
+        "after": "    (Measure.pi fun _ : Fin k => (PMF.kszUniform (Fin N)).toMeasure).map List.ofFn\n"
+      },
+      {
+        "line": 99,
+        "before": "          (Measure.pi fun _ : Fin k => (PMF.uniformOfFintype (Fin N)).toMeasure).map List.ofFn) =\n",
+        "after": "          (Measure.pi fun _ : Fin k => (PMF.kszUniform (Fin N)).toMeasure).map List.ofFn) =\n"
+      },
+      {
+        "line": 106,
+        "before": "    simp only [PMF.uniformOfFintype_apply, Fintype.card_fin, ENNReal.toReal_inv,\n",
+        "after": "    simp only [PMF.kszUniform_apply, Fintype.card_fin, ENNReal.toReal_inv,\n"
+      }
+    ]
+  },
+  "identification/KPZIdentification/StationaryHorizon/FutureSup.lean": {
+    "sha256": "5a70d7a31bb1949b9f0068d8f82c19515758cc5abef61ec4bc549951d54d1717",
+    "result": "49b279cf96c795e56ab8405d4afe25e09cc27f8dd5b7b8951a22921105434488",
+    "edits": [
+      {
+        "line": 50,
+        "before": "",
+        "after": "open scoped Pointwise in\n"
+      }
+    ]
+  },
+  "identification/KPZIdentification/StationaryHorizon/Limit/SupConvMeasurable.lean": {
+    "sha256": "67b7927cc1e49c239826ef8eb31cfd7f413a455299e1e1c27e74b4c0bf135b52",
+    "result": "2ce1af2ce2dec8e38ea3aec491e55a0dada5879849832b93d32cf17bd1e5ff53",
+    "edits": [
+      {
+        "line": 40,
+        "before": "      fun q => MeasurableSet.iInter fun _ => MeasurableSet.inter ?_ ?_ <;>\n    exact measurableSet_le (measurable_convIntegrand _ _) (measurable_convIntegrand _ _)\n",
+        "after": "      fun q => MeasurableSet.iInter fun _ => ?_\n    change MeasurableSet ({p : C(ℝ, ℝ) × C(ℝ × ℝ, ℝ) | _} ∩ {p | _})\n    refine MeasurableSet.inter ?_ ?_ <;>\n      exact measurableSet_le (measurable_convIntegrand _ _) (measurable_convIntegrand _ _)\n"
+      }
+    ]
+  },
+  "identification/KPZIdentification/StationaryHorizon/PastBurke.lean": {
+    "sha256": "f17aa6951c2dba19adfdee164d80779ed609b2e29dafdf4ac7528b60fba42e48",
+    "result": "e97443711dc30dec7222965f77d0efcf9df51dc0f09dfc65d3238e34a87876e9",
+    "edits": [
+      {
+        "line": 75,
+        "before": "  have hqmp : Measure.QuasiMeasurePreserving (fun η : Fin k → C(ℝ, ℝ) => η i) (mcLaw v a)\n",
+        "after": "  have hqmp : MeasurePreserving (fun η : Fin k → C(ℝ, ℝ) => η i) (mcLaw v a)\n"
+      },
+      {
+        "line": 77,
+        "before": "    ⟨measurable_pi_apply i, (mcLaw_map_eval hv ha i).absolutelyContinuous⟩\n  exact hqmp.ae (ae_bmLaw_hasSlope hv)\n",
+        "after": "    ⟨measurable_pi_apply i, mcLaw_map_eval hv ha i⟩\n  exact hqmp.quasiMeasurePreserving.ae (ae_bmLaw_hasSlope hv)\n"
+      }
+    ]
+  },
+  "lean/KPZDirectedLandscape/KPZFixedPoint/Domains/HitProduct.lean": {
+    "sha256": "627c53b9e390293e3a6ead96152000c3e02194347d7b9e78714e0c7d336c9e2c",
+    "result": "0a97da957be3297e62e49ea7b9e31aa85f73448609a6c3dfb848f2679525c035",
+    "edits": [
+      {
+        "line": 308,
+        "before": "",
+        "after": "  let : IsProbabilityMeasure μ := by unfold μ gridGaussian; infer_instance\n  let : SFinite μ := inferInstance\n  let : SFinite (μ.prod μ) := Measure.prod.instSFinite\n"
+      }
+    ]
+  },
+  "lean/KPZDirectedLandscape/KPZFixedPoint/PackedLimit/GramDomains.lean": {
+    "sha256": "bb307a61bfbd03d1b49effd62649b26eed11f76adf0e42ddeb661e1ccd5ae6ed",
+    "result": "9808f94f3fcee24f4d698ff6108c402adc732db4e653f0876f26000e7a7eeb50",
+    "edits": [
+      {
+        "line": 272,
+        "before": "",
+        "after": "    change MeasurableSet ({p : HitPoint | ∃ d : ℕ, p.2.1 = ε.val * (d : ℝ)} ∩ {p | p.2.2 ≤ B})\n"
+      }
+    ]
+  },
+  "lean/KPZDirectedLandscape/KPZFixedPoint/Saddles/BarredLength.lean": {
+    "sha256": "87a0b095a5713fe2e65e87e0ec397bf082e4de80ae5a73b1573258d0cea27eb4",
+    "result": "94bfd18fa4b5d238410434a3a98b318400174f0d688b40f9c98b684e0b2c7b79",
+    "edits": [
+      {
+        "line": 165,
+        "before": "      setIntegral_mono_set hi (Eventually.of_forall fun _ => by dsimp [G]; positivity) hsub.eventuallyLE\n",
+        "after": "      setIntegral_mono_set hi (Eventually.of_forall fun _ => by dsimp [G]; positivity)\n        (by filter_upwards with t ht; exact hsub ht)\n"
+      }
+    ]
+  },
+  "lean/KPZDirectedLandscape/KPZFixedPoint/Threshold/ContinuousSeries.lean": {
+    "sha256": "a07a2e49fd03c3fe2288a2e6f060b2d494ab5b94f5d9c566053418449388e973",
+    "result": "86e9363c3b0f3854c48bca2b28f662d413d11cb5557fffcaafd3f72ef2bd1d22",
+    "edits": [
+      {
+        "line": 105,
+        "before": "    refine tendsto_detOneSub_of_bound (K := K) hp hq hpq\n",
+        "after": "    refine tendsto_detOneSub_of_bound (K := K) (s := {x : Fin m × ℝ | x.2 ≠ b x.1}) hp hq hpq\n"
+      }
+    ]
+  },
+  "lean/KPZDirectedLandscape/TASEP/ArrayTail/Absolute.lean": {
+    "sha256": "67ec610a41eb78a9347ffb8a3ae679cc7ea7cd3e8f86a33404393d036310ab08",
+    "result": "41050c9768ba032f5ac5fb8b4382e968a130c0bb5b2422ca41e9a1f02081029e",
+    "edits": [
+      {
+        "line": 5,
+        "before": "",
+        "after": "public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal\n"
+      }
+    ]
+  },
+  "lean/KPZDirectedLandscape/TASEP/Generator/Rates.lean": {
+    "sha256": "ce277dfecfeb433fd0a34ef049949d28bd12b12f7e8aee7e50b6fad5c192db52",
+    "result": "dfefbc08ddb5c290ea592fcf8451089a9e86efd74cf2b5b855e5c05cc1c48d96",
+    "edits": [
+      {
+        "line": 2,
+        "before": "",
+        "after": "\npublic import KPZDirectedLandscape.TASEP.Uniform436\n"
+      },
+      {
+        "line": 31,
+        "before": "  (Measure.pi fun _ : Fin k => (PMF.uniformOfFintype (Fin N)).toMeasure).real\n",
+        "after": "  (Measure.pi fun _ : Fin k => (PMF.kszUniform (Fin N)).toMeasure).real\n"
+      },
+      {
+        "line": 50,
+        "before": "  change attempt z i = x ↔ z ∈\n    (if attempt x i = x then {x} else ∅) ∪\n      (if attemptLeft x i = x then ∅ else {attemptLeft x i})\n",
+        "after": "  change attempt z i = x ↔ _\n"
+      }
+    ]
+  },
+  "lean/KPZDirectedLandscape/TASEP/Law/Defs.lean": {
+    "sha256": "50853df8a0e3c3e397f848cb0127e3dcbd8cefb44e04d9c5669b28ed9684b627",
+    "result": "c0bb5e9a3eab98e9394fe42bda3359d9b45610b97327185055cd5b979b292d0c",
+    "edits": [
+      {
+        "line": 2,
+        "before": "",
+        "after": "\npublic import KPZDirectedLandscape.TASEP.Uniform436\n"
+      },
+      {
+        "line": 31,
+        "before": "        (Measure.pi fun _ : Fin k => (PMF.uniformOfFintype (Fin N)).toMeasure).map\n",
+        "after": "        (Measure.pi fun _ : Fin k => (PMF.kszUniform (Fin N)).toMeasure).map\n"
+      }
+    ]
+  },
+  "lean/KPZDirectedLandscape/TASEP/Law/Defs2.lean": {
+    "sha256": "720bd506b39852cd53152d98340f23df2246ac5454539106139d89d630f398bf",
+    "result": "8d6568cd3c954246a84517305f149afcc24e13036df092d155c5a97aa26f9a5c",
+    "edits": [
+      {
+        "line": 2,
+        "before": "",
+        "after": "\npublic import KPZDirectedLandscape.TASEP.Uniform436\n"
+      },
+      {
+        "line": 30,
+        "before": "        (Measure.pi fun _ : Fin k => (PMF.uniformOfFintype (Fin N)).toMeasure)\n",
+        "after": "        (Measure.pi fun _ : Fin k => (PMF.kszUniform (Fin N)).toMeasure)\n"
+      },
+      {
+        "line": 43,
+        "before": "    (Measure.pi fun _ : Fin k => (PMF.uniformOfFintype (Fin N)).toMeasure) {labels} =\n",
+        "after": "    (Measure.pi fun _ : Fin k => (PMF.kszUniform (Fin N)).toMeasure) {labels} =\n"
+      },
+      {
+        "line": 47,
+        "before": "    PMF.uniformOfFintype_apply, Fintype.card_fin, Finset.prod_const, Finset.card_univ]\n",
+        "after": "    PMF.kszUniform_apply, Fintype.card_fin, Finset.prod_const, Finset.card_univ]\n"
+      }
+    ]
+  },
+  "lean/KPZDirectedLandscape/TASEP/RowTail/Multilinear.lean": {
+    "sha256": "6f42af18365b480197d325bbd2002bcb60ea83bef7c2de27bd209c2c872cd66a",
+    "result": "bc823b85937d241a1f844ba47cd4bafc9109e51b1fa399475616a8303edc1ef1",
+    "edits": [
+      {
+        "line": 4,
+        "before": "",
+        "after": "public import Mathlib.Analysis.Normed.Group.InfiniteSum\n"
+      }
+    ]
+  },
+  "lean/KPZDirectedLandscape/TASEP/Schutz/Transition.lean": {
+    "sha256": "84b0f8040203b0d08052ee0d4bdad4737d462c970ca36361fe5e3c8b03c5a0c5",
+    "result": "753d48480ee01ddc0656db2823ebd54efc8c317f94a5fefd90ff5b031e39da48",
+    "edits": [
+      {
+        "line": 24,
+        "before": "  | h n ih =>\n",
+        "after": "  | ind n ih =>\n"
+      }
+    ]
+  },
+  "lean/KPZDirectedLandscape/TASEP/Semigroup/Labels.lean": {
+    "sha256": "9b5cef63935109876053afb0f5fbc3840af074701361785bbbbdd75295ea0f41",
+    "result": "f4d9ef91826f6718f2b71a23bc199d5516cd132099d69e3a63058ff117b79589",
+    "edits": [
+      {
+        "line": 2,
+        "before": "",
+        "after": "\npublic import KPZDirectedLandscape.TASEP.Uniform436\n"
+      },
+      {
+        "line": 25,
+        "before": "  Measure.pi fun _ => (PMF.uniformOfFintype (Fin N)).toMeasure\n",
+        "after": "  Measure.pi fun _ => (PMF.kszUniform (Fin N)).toMeasure\n"
+      }
+    ]
+  }
+}
