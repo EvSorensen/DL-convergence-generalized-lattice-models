@@ -1580,15 +1580,16 @@ independent of the difference. Thus the update adds a fresh rate-one
 exponential to the larger parent and satisfies (PC). Here $S=8$,
 $D=16$, $v=1/2$, $\alpha=2$ and $\beta=1$.
 The lattice results through Section~\ref{sec:forward}, prior to
-identification, give (T1)--(T4) for every limit. The limit is the
-landscape by Dauvergne and Vir\'ag \cite[Corollary 16.1]{DV}.
-Their rotated coordinates are $(i-j,i+j)=(2N^{2/3}x,Nt)$, with centering
-$2$ per layer and height divisor $2N^{1/3}$. Their graph convergence
-identifies each continuous subsequential limit on $s<t$. Indeed on a
-joint convergent coupling, lattice pairs approaching an interior pair
-have graph points converging to the interpolant limit there, necessarily
-on the limiting graph. Including or excluding an endpoint changes compact
-sets of scores by at most the largest weight in a polynomial-size window,
+identification, give (T1)--(T4) for every subsequential limit.
+Appendix~\ref{sec:packed} identifies that limit by expressing the
+joint heights of a finite particle system as last-passage events
+in this same exponential environment. The resulting convergence
+agrees with the exponential case of \cite[Corollary 16.1]{DV}.
+The coordinates are $(i-j,i+j)=(2N^{2/3}x,Nt)$, with centering
+$2$ per layer and height divisor $2N^{1/3}$.
+
+For the symmetry argument, including or excluding an endpoint changes
+scores on compact sets by at most the largest weight in a polynomial-size window,
 $o_{\mathbb P}(N^{1/3})$. Rotation through $180$ degrees with exchange
 of endpoints therefore gives symmetry under
 $(s,x;t,y)\mapsto(-t,-y;-s,-x)$ for the reference. Reflecting the input
@@ -2810,8 +2811,202 @@ Theorem~\ref{thm:identify} now proves Theorem~\ref{thm:extensions}
 in case II as well. The argument concerns point kernels and uses
 no deterministic finite-source error estimate in these models.
 
+\appendix
+\section{The exponential reference limit from particle heights}
+\label{sec:packed}
+
+We prove the exponential convergence used in Lemma~\ref{lem:reference}.
+The point of this argument is that the lattice estimates already give
+tightness of the whole field. Particle heights will identify a single
+finite-wedge law at a time. The characterization in
+\cite{DZ,dl-lean} then determines how all these laws fit together.
+
+Give each site $p$ an independent rate-one exponential weight $w_p$
+and put $G^+(p,q)=G(p,q)+w_p$ for $p\le q$ in coordinatewise order.
+Thus $G^+$ charges both endpoints, including just one weight if $p=q$.
+Write $M=N^{1/3}$. In the symmetric exponential case \eqref{eq:scaling}
+reads
+\[
+ \pi_N(p)=\left(\frac{k_p}{N},\frac{p_1-p_2}{2M^2}\right),
+ \qquad M_N(\pi_N(p);\pi_N(q))
+ =\frac{G(p,q)-2(k_q-k_p)}{2M}.
+\]
+By Section~\ref{sec:tightness} every subsequential limit $K$ satisfies
+(T1). Fix a finite wedge with distinct sites $x_i$, heights $a_i$,
+and value $-\infty$ elsewhere. Translate so that $\max_i x_i=0$,
+shifting the observation points by the same amount. By translation
+invariance it suffices to identify the law of
+\[
+ V_l=\max_i\{a_i+K(0,x_i;t,y_l)\},\qquad y_1<\cdots<y_m,\quad t>0 .
+\]
+
+\paragraph{The particle law.}
+We use the correspondence between the exclusion process and exponential
+last passage going back to Rost \cite{Rost}, with the waiting-time
+convention of \cite[Section~2.1]{FS}.
+Start the totally asymmetric simple exclusion process (TASEP) with
+$n$ particles at integer sites $Y_0>\cdots>Y_{n-1}$. Independently
+at rate one, each particle attempts a step to the right and moves if
+the next site is vacant. Write $Y_j(u)$ for its position at time $u$.
+For finitely many requirements $Y_{j_l}(u)\ge z_l$, set
+$q_l=(z_l+j_l,j_l)$ and
+\[
+ D(Y)=\{(d,j)\in\mathbb Z^2:0\le j<n,\ d>Y_j+j,\
+                       (d,j)\le q_l\text{ for some }l\}.
+\]
+Their joint probability equals the probability that every chain in
+$D(Y)$ has total weight at most $u$. Here a chain is any subset totally
+ordered by the coordinatewise order.
+
+To see this, note that $Y_j+j$ is nonincreasing in $j$. The minimal
+sites of $D(Y)$ are exactly the next sites $(Y_j+j+1,j)$ that lie in
+$D(Y)$ and whose particles can move. Indeed, only the first required
+column in each row can be minimal. If particle $j$ is blocked, the site in the
+same column one row earlier is required. If it can move, all earlier rows
+have already reached that column. A successful move erases
+its next site if present. All other attempts leave the set unchanged.
+The requirements hold precisely when the set is empty.
+
+Let $F_Y(u)$ be the chain probability. Run the exponential clocks of
+the minimal sites, adding independent dummy clocks so there is one
+clock per label. If $D(Y)$ is nonempty, then
+\[
+ F_Y(u)=\sum_{j=0}^{n-1}\int_0^u e^{-ns} F_{T_jY}(u-s)\,ds ,
+\]
+where $T_j$ attempts the move of particle $j$. Indeed, subtracting
+$s$ from the clocks of all minimal sites subtracts $s$ from the
+maximum chain weight as long as the remaining weights are nonnegative.
+Every chain can be extended down to a minimal site and contains at
+most one such site. When a minimal site's clock rings, its residual
+weight is zero and the site can be erased. A dummy ring leaves the
+set unchanged. The joint density for label $j$ to ring first at $s$
+is $e^{-ns}$, and memorylessness gives fresh independent residual
+weights. Ties have probability zero.
+
+The particle probability satisfies the same recursion by its first
+attempt. Equivalently a prescribed word of $r$ labels in time $u$
+has probability $e^{-nu}u^r/r!$, by conditioning on the Poisson
+number of attempts. Both probabilities are one for $D(Y)=\varnothing$.
+If two solutions differ by at most $A e^u$ for all $Y,u$, the recursion
+improves $A$ to $An/(n+1)$. Iteration gives uniqueness among bounded
+solutions.
+
+\paragraph{From a finite wedge to rectangles.}
+Put $X_i=\lfloor 2M^2 x_i\rfloor$ and let $A_i$ be the largest
+integer of the parity of $X_i$ at most $Ma_i$. Define
+\[
+ H(z)=\max_i\{A_i-|z-X_i|\},\qquad C=H(0),\qquad
+ L=\min_i X_i-1-\lceil M^4\rceil .
+\]
+The slopes of $H$ on the integer lattice are $\pm1$ by parity and
+the Lipschitz bound. Occupy the sites $L\le z<0$ at which
+$H(z+1)-H(z)=1$. All slopes to the right of zero are $-1$.
+If $R_u(z)$ counts particles at or to the right of $z$ at time $u$,
+summing the slopes gives
+\[
+ H(z)=C-z-2R_0(z)\qquad(z\ge L).
+\]
+In particular $C$ is even and $C=H(L)+L+2n$. The padding to the
+left of the leftmost peak gives $n\ge\lceil M^4\rceil$.
+
+For $z_l=\lfloor 2M^2 y_l\rfloor$ and thresholds $b_l$, consider
+the particle height events
+\begin{equation}\label{eq:packed-heights}
+ \frac{C-z_l-2R_{2Nt}(z_l)+Nt}{M}\le b_l\qquad(1\le l\le m).
+\end{equation}
+They are precisely the requirements $Y_{j_l}(2Nt)\ge z_l$ with
+\[
+ j_l=\left\lceil\frac{C-z_l+Nt-Mb_l}{2}\right\rceil-1.
+\]
+The subtraction of one accounts for labelling from zero. Since
+$C=O(M)$ and $z_l=O(M^2)$, all labels lie in $[0,n)$ for large $N$.
+
+The lower corners of the required region are
+\[
+ p_i=\left(\frac{C+X_i-A_i}{2},\frac{C-X_i-A_i}{2}\right).
+\]
+Indeed for $0\le j<n$ and $z=d-j\ge L$,
+\[
+ d>Y_j+j
+ \ \Longleftrightarrow\ R_0(z)\le j
+ \ \Longleftrightarrow\ d+j\ge C-H(d-j)
+ \ \Longleftrightarrow\ (d,j)\ge p_i\text{ for some }i .
+\]
+The bounds on each tent at $0$ and $L$ give $(p_i)_2\ge0$ and
+$(p_i)_1\ge L+n$. Hence a site between $p_i$ and $q_l$ lies in
+a valid row and has $d-j>L$. Conversely every required site has
+$d-j>Y_j\ge L$. This proves
+$D(Y)=\bigcup_{i,l}[p_i,q_l]$, with coordinatewise intervals.
+
+Every nonempty chain in the union lies in a single such rectangle.
+Take a lower corner for its first site and an upper corner for its last.
+In a rectangle the maximum chain weight is $G^+$ since nonnegative
+weights allow extension to a full up-right path. Translate all corners
+by $-(C/2,C/2)$, writing $P_i,Q_l$ for the resulting sites.
+The weights have a translation-invariant joint law. Thus the probability
+of \eqref{eq:packed-heights} equals
+\begin{equation}\label{eq:packed-rectangles}
+ \mathbb P\{G^+(P_i,Q_l)\le 2Nt\text{ for all }i,l\}.
+\end{equation}
+Here all pairs are feasible for large $N$, as the next calculation
+also shows.
+
+\paragraph{Removing the rounding.}
+The spatial coordinates of $\pi_N(P_i)$ and $\pi_N(Q_l)$ are
+$X_i/(2M^2)$ and $z_l/(2M^2)$. Their layers satisfy
+\[
+ a_i-\frac{2}{M}<a_i^{(N)}:=-\frac{k_{P_i}}{M}\le a_i,\qquad
+ b_l<b_l^{(N)}:=\frac{Nt-k_{Q_l}}{M}\le b_l+\frac{2}{M}.
+\]
+Indeed $k_{P_i}=-A_i$ and $k_{Q_l}=z_l+2j_l-C$.
+Thus $\pi_N(P_i)\to(0,x_i)$ and $\pi_N(Q_l)\to(t,y_l)$.
+The difference of layers is $Nt+O(M)$, whereas the change in the
+difference of the two lattice coordinates is $O(M^2)$. This proves
+feasibility. The event in \eqref{eq:packed-rectangles} is exactly
+\[
+ a_i^{(N)}+M_N(\pi_N(P_i);\pi_N(Q_l))+\frac{w_{P_i}}{2M}
+ \le b_l^{(N)}\qquad\text{for all }i,l.
+\]
+For any $\eta>0$, the probability that any source correction exceeds
+$\eta$ is at most $\sum_i e^{-2M\eta}$. Along any subsequence converging to $K$,
+the interpolated values at the moving pairs therefore converge jointly
+in law by continuity of evaluation on $C(\mathcal D)\times\mathcal D$. The points depend
+on the fixed thresholds $b_l$, but their limits do not.
+
+Let $F(b)$ be the KPZ fixed point distribution function for this
+wedge, time and list of observations. The finite-wedge limit of
+Matetski, Quastel and Remenik \cite{MQR} gives $F(b)$ as the limit
+of the probability of \eqref{eq:packed-heights}. For the precise
+finite truncation and rounding used here see the
+\href{https://github.com/scottnarmstrong/KPZ-directed-landscape/blob/8161c07f773f84cf28ac802f5cd94ade7542357f/lean/KPZDirectedLandscape/KPZFixedPoint/Representation/FiniteWedgeCdf.lean}{packed-height limit}
+in \cite{dl-lean}, with mesh $M^{-2}$. In that result the sites are
+listed from right to left. The shift by the rightmost site there is
+exactly the translation made at the start of this appendix.
+
+Apply the open and closed set bounds for weak convergence after
+subtracting the rounded thresholds and taking maxima over $i$.
+The preceding estimates give
+\[
+ \mathbb P\{V_l<b_l\text{ for all }l\}\ \le\ F(b)\
+ \le\ \mathbb P\{V_l\le b_l\text{ for all }l\}.
+\]
+Use the first inequality at $b+\eta\mathbf 1$ and let $\eta\downarrow0$.
+Right continuity of $F$ follows, for instance, from the finite-wedge
+formula for the directed landscape in \cite{dl-lean}. Hence
+$\mathbb P\{V_l\le b_l\text{ for all }l\}=F(b)$, without an
+atomlessness assumption.
+
+Time translation gives the same conclusion on any interval.
+By (T1), $K$ has independent increments on disjoint closed intervals
+and satisfies variational composition simultaneously. Together with
+the finite-wedge laws just proved, these are precisely the hypotheses
+of the continuous-field characterization in \cite{DZ,dl-lean}.
+Consequently $K$ has the law of $\mathcal L$. Tightness now gives
+convergence of the full sequence.
+
 \begin{thebibliography}{AI-Burgers}
 \raggedright
+\interlinepenalty=10000
 \setlength{\itemsep}{1.5pt}
 \setlength{\parskip}{0pt}
 
@@ -2909,6 +3104,11 @@ E.~Emrah, C.~Janjigian and T.~Sepp\"al\"ainen.
 \emph{Optimal-order exit point bounds in exponential last-passage percolation via the coupling technique}.
 \href{https://arxiv.org/abs/2105.09402}{arXiv:2105.09402}.
 
+\bibitem[FS]{FS}
+P.~L.~Ferrari and H.~Spohn.
+\emph{On time correlations for KPZ growth in one dimension}.
+\href{https://arxiv.org/abs/1602.00486}{arXiv:1602.00486}.
+
 \bibitem[GT]{GT}
 Y.~Gu and R.~Tao.
 \emph{Fluctuation exponents of the half-space KPZ at stationarity}.
@@ -2985,6 +3185,13 @@ M.~Rahman.
 E.~M.~Rains.
 \emph{A mean identity for longest increasing subsequence problems}.
 \href{https://arxiv.org/abs/math/0004082}{arXiv:math/0004082}.
+
+\bibitem[Rost]{Rost}
+H.~Rost.
+\emph{Non-equilibrium behaviour of a many particle process.
+Density profile and local equilibria}.
+\href{https://doi.org/10.1007/BF00536194}{Z.~Wahrsch.\ Verw.\ Gebiete
+\textbf{58} (1981), 41--53}.
 
 \bibitem[Sep]{Sep}
 T.~Sepp\"al\"ainen.

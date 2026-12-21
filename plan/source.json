@@ -3,7 +3,7 @@
   "target": "thm:main",
   "final": "END-99",
   "sha256": {
-    "ksz.tex": "5b2f2f0380d10d268a01854984d8850171e9aba7f56843681b1fcf6ad2951d4f",
+    "ksz.tex": "893f0b6e4b0355a903395eab47e6bed26d563f4a709147f31ddc4d3d8ea8ca98",
     "Lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
     "Lean/lakefile.toml": "03d2f94edb73a1f41b5b63dfc95014523f433fad91ee20dbcb39be596d2c3877",
     "Lean/lake-manifest.json": "08091f156cea15b01d2fdbba82303af9545804313fcf7df0a92e8e593dded790"
