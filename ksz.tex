@@ -514,11 +514,11 @@ one evolution successively by intervals of the other. The local
 comparison of \cite{ai-lpp} controls a step when two test barriers are
 separated. Proposition~\ref{prop:contact} controls the remaining steps
 using only Brownian regularity of the lower barrier. We recover the
-single-profile transition law and use the characterization of Dauvergne
-and Zhang \cite{DZ} to identify the joint field. The two external
-landscape inputs are the exponential reference limit and this
-characterization. We do not invoke a universality theorem for general
-passage weights.
+single-profile transition law. The finite-wedge characterization of
+the directed landscape then identifies the joint field
+\cite{DZ,dl-lean}. We use the exponential last-passage limit in
+Lemma~\ref{lem:reference} to obtain the reference process and its
+adjoint.
 
 \section{A point-source obstruction under monotonicity}
 \label{sec:obstruction}
@@ -1294,22 +1294,75 @@ as the source layer is omitted. Taking limits on finite lists of
 evaluations and then using continuity proves independence of the
 restrictions.
 
-The envelope \eqref{eq:global} holds for the limit with the same tail
-bound. Indeed, use the closed inequalities for finite sets of rounded
-evaluations and then exhaust a countable dense set and use continuity.
-For fixed rational endpoints and rational intermediate time, this
-envelope and the lower bound at the original pair localize the grid
-maximizers in a compact with arbitrarily high probability, uniformly
-for large $N$. On each compact the moving grid becomes dense, and the
-supremum of the two-piece sum converges jointly with the original
-evaluation by local uniform convergence. Letting the compact increase
-in \eqref{eq:cut} gives composition almost surely for these rational
-data. The limiting envelope localizes the supremum uniformly on every
-compact of triples of strictly ordered times and bounded endpoints.
-The supremum is thus continuous there, giving simultaneous composition.
-This proves \textup{(T1)}. Applying the fixed-cut part of
-Lemma~\ref{lem:scaled} on finite sets and then using continuity gives
-\textup{(T2)}.
+For fixed rational endpoints and a rational intermediate time, the
+bound at the original pair and \eqref{eq:global} confine the grid
+maximizers to a compact set with arbitrarily high probability, uniformly
+for large $N$. On any such compact interval the moving grid becomes
+dense, so the restricted maximum and the original score converge
+jointly in law. By \eqref{eq:cut}, the two limits agree except on an
+event of probability at most the confinement error. Let this error
+decrease to zero along increasing compact intervals. Superadditivity
+passes directly to all real data by continuity, so we obtain composition
+simultaneously for all rational data. The fixed-cut estimate in
+Lemma~\ref{lem:scaled}, first on finite sets and then on a countable
+dense set, gives \textup{(T2)}.
+
+\paragraph{Simultaneous composition.}
+We give the argument used in the formal proof to pass from rational
+cuts to all real cuts. It needs only fixed-duration bounds on the
+limiting kernel. Write $K_{st}(x,y)=M(s,x;t,y)$. Almost surely,
+whenever $s<t$, $x\le x'$ and $y\le y'$,
+\begin{equation}\label{eq:ordered-pairs}
+ K_{st}(x,y')+K_{st}(x',y)
+ \le K_{st}(x,y)+K_{st}(x',y').
+\end{equation}
+Indeed, let $H_L,H_R$ be the lattice profiles started on the same
+layer at two stations in increasing order. On each later layer
+$H_R-H_L$ is nondecreasing in the station. Give this difference the value
+$-\infty$ on the part reached only from the left and $+\infty$ on the
+part reached only from the right. Where both outputs are finite, their
+difference lies between the two predecessor differences by monotonicity
+and commutation with addition of constants. At the first overlap the
+common support has one site. At every subsequent step adjacent sites
+share a predecessor, so the order persists. Centering cancels from
+the four-point inequality. Pass to the limit at rational data and
+then use continuity.
+
+Fix rational $a<b$. Applying \textup{(T2)} at the integer shifts
+$R=\pm n$ and summing the exceptional probabilities gives
+\[
+ K_{ab}(0,R)+K_{ab}(R,0)=-2R^2/(b-a)+O(|R|)
+ \qquad (|R|\to\infty,\ R\in\mathbb Z).
+\]
+Spatial translation by either $1$ or $-1$ preserves the law of the
+whole field. Poincar\'e recurrence applied to a countable base of the
+compact-open topology shows that almost every field returns infinitely
+often to each of its neighborhoods in both directions. Take this
+event together with the preceding bounds for every rational $a<b$.
+We can now choose any real $u\in(a,b)$. For
+$V_u(R)=K_{au}(R,R)+K_{ub}(R,R)$ there are arbitrarily large positive
+and negative integers $R$ with $V_u(R)>V_u(0)-1$, since evaluation at
+these two fixed time pairs is continuous.
+
+Let $a<s<u<t<b$. If $0\le R\le z$ or $z\le R\le0$, then
+\begin{align*}
+ &K_{as}(0,x)+K_{su}(x,z)+K_{ut}(z,y)+K_{tb}(y,0)+V_u(R)\\
+ &\hspace{35mm}\le K_{ab}(0,R)+K_{ab}(R,0).
+\end{align*}
+Indeed, combine the first two and the next two terms by
+superadditivity. Apply \eqref{eq:ordered-pairs} to
+$K_{au}(0,z)+K_{au}(R,R)$, and join the resulting pairs across $u$.
+Choose a return $R$ of each sign so far away that the resulting upper
+bound on $K_{su}(x,z)+K_{ut}(z,y)$ is below $K_{st}(x,y)-1$.
+For these two fixed choices the strict inequalities persist under
+small perturbations of $(s,u,t,x,y)$.
+
+Approximate this tuple by rational tuples. The preceding bounds keep
+all sufficiently accurate near-maximizers for the rational cuts in the
+same compact interval. A convergent subsequence gives a point attaining
+$K_{st}(x,y)$ by continuity. Superadditivity bounds every other choice
+from above. The event was fixed before choosing the tuple, which
+proves \textup{(T1)}.
 \end{proof}
 
 \subsection{Independent copies of localized sections}\label{sec:local}
@@ -2146,29 +2199,36 @@ Kernel continuity gives locally uniform convergence to
 $\max_i\{a_i+K_t(x_i,\cdot)\}$. Thus the laws of these profiles agree.
 
 \begin{proof}[Conclusion of the proof of Theorem~\ref{thm:identify}]
-Apply Dauvergne and Zhang \cite[Theorem 1.3 and (6)]{DZ}. On rational
-times $s<t$ act on functions $f$ finite with rational values on a
-nonempty finite subset of $\mathbb Q$ and $-\infty$ elsewhere, by
+We use the continuous-field form of the characterization by the KPZ
+fixed point. In this form the criterion asks for three properties.
+The spatial sheets on pairwise disjoint closed time intervals are
+independent, the variational composition rule holds simultaneously
+for all real arguments, and the evolution of each finite wedge has
+the finite-dimensional distributions of the KPZ fixed point. The last
+condition uses the distribution function of Matetski,
+Quastel and Remenik \cite[(4.7)]{MQR}. Together these properties
+characterize the law of the directed landscape on $C(\mathcal D)$.
+See \cite{DZ} for the uniqueness argument and \cite{dl-lean} for
+the equivalence with the construction in \cite{DOV} in precisely this
+form.
+
+The first two properties are part of \textup{(T1)}. For the third,
+fix $s<t$, distinct sites $x_1,\ldots,x_k$, heights $a_1,\ldots,a_k$
+and targets $y_1<\cdots<y_m$. By the preceding argument and time
+translation, the vector
 \[
- P_{s,t}f(y)=\max_{x:\,f(x)>-\infty}\{f(x)+M(s,x;t,y)\},\qquad
- P_{s,s}f=f.
+ \left(\max_{1\le i\le k}\{a_i+M(s,x_i;t,y_j)\}\right)_{1\le j\le m}
 \]
-For positive duration the outputs are continuous with a quadratic
-upper tail in space by \eqref{eq:logbound}, hence are in the required
-upper semicontinuous state space with
-$\limsup_{|y|\to\infty}g(y)/y^2\le0$. Hypograph measurability follows
-by testing open sets with rational points for continuous outputs.
-These assertions hold simultaneously for the countable family. The
-preceding equality of laws gives exactly the one-time KPZ fixed point
-marginals by the landscape variational formula and time translation.
-Independence on disjoint intervals follows from (T1), and rational
-vertical translations commute with the maps. For $s\le u<t$,
-$g\le P_{s,u}f$ implies $P_{u,t}g\le P_{s,t}f$ by monotonicity and
-composition, exchanging a finite maximum with the intermediate
-supremum. The characterization therefore realizes all these operators
-on a single directed landscape. Single rational starting points with
-height zero recover the field on a countable dense set. Continuity
-identifies its law.
+has the same law as the corresponding vector for $\mathcal L$.
+Even equality for rational data suffices here. Approximate the times,
+sites, heights and targets simultaneously by rational numbers, keeping
+the sites distinct. Each vector converges almost surely on its own
+probability space by continuity and finiteness of the maxima. Testing
+against bounded continuous functions gives equality in law, without
+any continuity assumption on the distribution function. Since
+$\mathcal L$ satisfies the finite-wedge formula, so does $M$. The
+criterion identifies the law of the entire field,
+including the coupling between different initial profiles.
 \end{proof}
 
 \section{Three nonlinear families}
@@ -2783,6 +2843,15 @@ AI-generated research draft.
 \emph{From planar first-passage percolation to the directed landscape}.
 Produced with an AI research agent directed by S.~Armstrong.
 \href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/b2064d14d9cbde80b6406c311108ebe90cc466c4/research/archive/20261214T084954Z/landscape.tex}{FPP-fluctuations, version~4, 14 December 2026}.
+
+\bibitem[DL-Lean]{dl-lean}
+\emph{KPZ-directed-landscape}.
+Lean formalization produced by AI agents directed by S.~Armstrong,
+including the directed landscape construction contributed by
+C.~Janjigian. See
+\href{https://github.com/scottnarmstrong/KPZ-directed-landscape/blob/8161c07f773f84cf28ac802f5cd94ade7542357f/identification/KPZIdentification/Frozen/Roots/IsDLLawIffEqDovFieldLaw.lean}{the finite-wedge identification theorem}
+and the accompanying
+\href{https://github.com/scottnarmstrong/KPZ-directed-landscape/tree/8161c07f773f84cf28ac802f5cd94ade7542357f/identification/ledger}{proof notes}.
 
 \bibitem[BCS]{BCS}
 M.~Bal\'azs, E.~Cator and T.~Sepp\"al\"ainen.
