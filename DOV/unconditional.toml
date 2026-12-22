@@ -25,12 +25,12 @@ name = "KSZDOV"
 [[lean_lib]]
 name = "KPZDirectedLandscape"
 srcDir = ".lake/landscape436/lean"
-leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, "warn.classDefReducibility" = false }
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, warn.classDefReducibility = false }
 
 [[lean_lib]]
 name = "KPZIdentification"
 srcDir = ".lake/landscape436/identification"
-leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, "warn.classDefReducibility" = false }
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, warn.classDefReducibility = false }
 
 [[lean_lib]]
 name = "KSZUnconditional"
