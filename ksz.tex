@@ -514,11 +514,11 @@ one evolution successively by intervals of the other. The local
 comparison of \cite{ai-lpp} controls a step when two test barriers are
 separated. Proposition~\ref{prop:contact} controls the remaining steps
 using only Brownian regularity of the lower barrier. We recover the
-single-profile transition law and use the characterization of Dauvergne
-and Zhang \cite{DZ} to identify the joint field. The two external
-landscape inputs are the exponential reference limit and this
-characterization. We do not invoke a universality theorem for general
-passage weights.
+single-profile transition law. The finite-wedge characterization of
+the directed landscape then identifies the joint field
+\cite{DZ,dl-lean}. We use the exponential last-passage limit in
+Lemma~\ref{lem:reference} to obtain the reference process and its
+adjoint.
 
 \section{A point-source obstruction under monotonicity}
 \label{sec:obstruction}
@@ -1294,22 +1294,75 @@ as the source layer is omitted. Taking limits on finite lists of
 evaluations and then using continuity proves independence of the
 restrictions.
 
-The envelope \eqref{eq:global} holds for the limit with the same tail
-bound. Indeed, use the closed inequalities for finite sets of rounded
-evaluations and then exhaust a countable dense set and use continuity.
-For fixed rational endpoints and rational intermediate time, this
-envelope and the lower bound at the original pair localize the grid
-maximizers in a compact with arbitrarily high probability, uniformly
-for large $N$. On each compact the moving grid becomes dense, and the
-supremum of the two-piece sum converges jointly with the original
-evaluation by local uniform convergence. Letting the compact increase
-in \eqref{eq:cut} gives composition almost surely for these rational
-data. The limiting envelope localizes the supremum uniformly on every
-compact of triples of strictly ordered times and bounded endpoints.
-The supremum is thus continuous there, giving simultaneous composition.
-This proves \textup{(T1)}. Applying the fixed-cut part of
-Lemma~\ref{lem:scaled} on finite sets and then using continuity gives
-\textup{(T2)}.
+For fixed rational endpoints and a rational intermediate time, the
+bound at the original pair and \eqref{eq:global} confine the grid
+maximizers to a compact set with arbitrarily high probability, uniformly
+for large $N$. On any such compact interval the moving grid becomes
+dense, so the restricted maximum and the original score converge
+jointly in law. By \eqref{eq:cut}, the two limits agree except on an
+event of probability at most the confinement error. Let this error
+decrease to zero along increasing compact intervals. Superadditivity
+passes directly to all real data by continuity, so we obtain composition
+simultaneously for all rational data. The fixed-cut estimate in
+Lemma~\ref{lem:scaled}, first on finite sets and then on a countable
+dense set, gives \textup{(T2)}.
+
+\paragraph{Simultaneous composition.}
+We give the argument used in the formal proof to pass from rational
+cuts to all real cuts. It needs only fixed-duration bounds on the
+limiting kernel. Write $K_{st}(x,y)=M(s,x;t,y)$. Almost surely,
+whenever $s<t$, $x\le x'$ and $y\le y'$,
+\begin{equation}\label{eq:ordered-pairs}
+ K_{st}(x,y')+K_{st}(x',y)
+ \le K_{st}(x,y)+K_{st}(x',y').
+\end{equation}
+Indeed, let $H_L,H_R$ be the lattice profiles started on the same
+layer at two stations in increasing order. On each later layer
+$H_R-H_L$ is nondecreasing in the station. Give this difference the value
+$-\infty$ on the part reached only from the left and $+\infty$ on the
+part reached only from the right. Where both outputs are finite, their
+difference lies between the two predecessor differences by monotonicity
+and commutation with addition of constants. At the first overlap the
+common support has one site. At every subsequent step adjacent sites
+share a predecessor, so the order persists. Centering cancels from
+the four-point inequality. Pass to the limit at rational data and
+then use continuity.
+
+Fix rational $a<b$. Applying \textup{(T2)} at the integer shifts
+$R=\pm n$ and summing the exceptional probabilities gives
+\[
+ K_{ab}(0,R)+K_{ab}(R,0)=-2R^2/(b-a)+O(|R|)
+ \qquad (|R|\to\infty,\ R\in\mathbb Z).
+\]
+Spatial translation by either $1$ or $-1$ preserves the law of the
+whole field. Poincar\'e recurrence applied to a countable base of the
+compact-open topology shows that almost every field returns infinitely
+often to each of its neighborhoods in both directions. Take this
+event together with the preceding bounds for every rational $a<b$.
+We can now choose any real $u\in(a,b)$. For
+$V_u(R)=K_{au}(R,R)+K_{ub}(R,R)$ there are arbitrarily large positive
+and negative integers $R$ with $V_u(R)>V_u(0)-1$, since evaluation at
+these two fixed time pairs is continuous.
+
+Let $a<s<u<t<b$. If $0\le R\le z$ or $z\le R\le0$, then
+\begin{align*}
+ &K_{as}(0,x)+K_{su}(x,z)+K_{ut}(z,y)+K_{tb}(y,0)+V_u(R)\\
+ &\hspace{35mm}\le K_{ab}(0,R)+K_{ab}(R,0).
+\end{align*}
+Indeed, combine the first two and the next two terms by
+superadditivity. Apply \eqref{eq:ordered-pairs} to
+$K_{au}(0,z)+K_{au}(R,R)$, and join the resulting pairs across $u$.
+Choose a return $R$ of each sign so far away that the resulting upper
+bound on $K_{su}(x,z)+K_{ut}(z,y)$ is below $K_{st}(x,y)-1$.
+For these two fixed choices the strict inequalities persist under
+small perturbations of $(s,u,t,x,y)$.
+
+Approximate this tuple by rational tuples. The preceding bounds keep
+all sufficiently accurate near-maximizers for the rational cuts in the
+same compact interval. A convergent subsequence gives a point attaining
+$K_{st}(x,y)$ by continuity. Superadditivity bounds every other choice
+from above. The event was fixed before choosing the tuple, which
+proves \textup{(T1)}.
 \end{proof}
 
 \subsection{Independent copies of localized sections}\label{sec:local}
@@ -1527,15 +1580,16 @@ independent of the difference. Thus the update adds a fresh rate-one
 exponential to the larger parent and satisfies (PC). Here $S=8$,
 $D=16$, $v=1/2$, $\alpha=2$ and $\beta=1$.
 The lattice results through Section~\ref{sec:forward}, prior to
-identification, give (T1)--(T4) for every limit. The limit is the
-landscape by Dauvergne and Vir\'ag \cite[Corollary 16.1]{DV}.
-Their rotated coordinates are $(i-j,i+j)=(2N^{2/3}x,Nt)$, with centering
-$2$ per layer and height divisor $2N^{1/3}$. Their graph convergence
-identifies each continuous subsequential limit on $s<t$. Indeed on a
-joint convergent coupling, lattice pairs approaching an interior pair
-have graph points converging to the interpolant limit there, necessarily
-on the limiting graph. Including or excluding an endpoint changes compact
-sets of scores by at most the largest weight in a polynomial-size window,
+identification, give (T1)--(T4) for every subsequential limit.
+Appendix~\ref{sec:packed} identifies that limit by expressing the
+joint heights of a finite particle system as last-passage events
+in this same exponential environment. The resulting convergence
+agrees with the exponential case of \cite[Corollary 16.1]{DV}.
+The coordinates are $(i-j,i+j)=(2N^{2/3}x,Nt)$, with centering
+$2$ per layer and height divisor $2N^{1/3}$.
+
+For the symmetry argument, including or excluding an endpoint changes
+scores on compact sets by at most the largest weight in a polynomial-size window,
 $o_{\mathbb P}(N^{1/3})$. Rotation through $180$ degrees with exchange
 of endpoints therefore gives symmetry under
 $(s,x;t,y)\mapsto(-t,-y;-s,-x)$ for the reference. Reflecting the input
@@ -2146,29 +2200,36 @@ Kernel continuity gives locally uniform convergence to
 $\max_i\{a_i+K_t(x_i,\cdot)\}$. Thus the laws of these profiles agree.
 
 \begin{proof}[Conclusion of the proof of Theorem~\ref{thm:identify}]
-Apply Dauvergne and Zhang \cite[Theorem 1.3 and (6)]{DZ}. On rational
-times $s<t$ act on functions $f$ finite with rational values on a
-nonempty finite subset of $\mathbb Q$ and $-\infty$ elsewhere, by
+We use the continuous-field form of the characterization by the KPZ
+fixed point. In this form the criterion asks for three properties.
+The spatial sheets on pairwise disjoint closed time intervals are
+independent, the variational composition rule holds simultaneously
+for all real arguments, and the evolution of each finite wedge has
+the finite-dimensional distributions of the KPZ fixed point. The last
+condition uses the distribution function of Matetski,
+Quastel and Remenik \cite[(4.7)]{MQR}. Together these properties
+characterize the law of the directed landscape on $C(\mathcal D)$.
+See \cite{DZ} for the uniqueness argument and \cite{dl-lean} for
+the equivalence with the construction in \cite{DOV} in precisely this
+form.
+
+The first two properties are part of \textup{(T1)}. For the third,
+fix $s<t$, distinct sites $x_1,\ldots,x_k$, heights $a_1,\ldots,a_k$
+and targets $y_1<\cdots<y_m$. By the preceding argument and time
+translation, the vector
 \[
- P_{s,t}f(y)=\max_{x:\,f(x)>-\infty}\{f(x)+M(s,x;t,y)\},\qquad
- P_{s,s}f=f.
+ \left(\max_{1\le i\le k}\{a_i+M(s,x_i;t,y_j)\}\right)_{1\le j\le m}
 \]
-For positive duration the outputs are continuous with a quadratic
-upper tail in space by \eqref{eq:logbound}, hence are in the required
-upper semicontinuous state space with
-$\limsup_{|y|\to\infty}g(y)/y^2\le0$. Hypograph measurability follows
-by testing open sets with rational points for continuous outputs.
-These assertions hold simultaneously for the countable family. The
-preceding equality of laws gives exactly the one-time KPZ fixed point
-marginals by the landscape variational formula and time translation.
-Independence on disjoint intervals follows from (T1), and rational
-vertical translations commute with the maps. For $s\le u<t$,
-$g\le P_{s,u}f$ implies $P_{u,t}g\le P_{s,t}f$ by monotonicity and
-composition, exchanging a finite maximum with the intermediate
-supremum. The characterization therefore realizes all these operators
-on a single directed landscape. Single rational starting points with
-height zero recover the field on a countable dense set. Continuity
-identifies its law.
+has the same law as the corresponding vector for $\mathcal L$.
+Even equality for rational data suffices here. Approximate the times,
+sites, heights and targets simultaneously by rational numbers, keeping
+the sites distinct. Each vector converges almost surely on its own
+probability space by continuity and finiteness of the maxima. Testing
+against bounded continuous functions gives equality in law, without
+any continuity assumption on the distribution function. Since
+$\mathcal L$ satisfies the finite-wedge formula, so does $M$. The
+criterion identifies the law of the entire field,
+including the coupling between different initial profiles.
 \end{proof}
 
 \section{Three nonlinear families}
@@ -2750,8 +2811,202 @@ Theorem~\ref{thm:identify} now proves Theorem~\ref{thm:extensions}
 in case II as well. The argument concerns point kernels and uses
 no deterministic finite-source error estimate in these models.
 
+\appendix
+\section{The exponential reference limit from particle heights}
+\label{sec:packed}
+
+We prove the exponential convergence used in Lemma~\ref{lem:reference}.
+The point of this argument is that the lattice estimates already give
+tightness of the whole field. Particle heights will identify a single
+finite-wedge law at a time. The characterization in
+\cite{DZ,dl-lean} then determines how all these laws fit together.
+
+Give each site $p$ an independent rate-one exponential weight $w_p$
+and put $G^+(p,q)=G(p,q)+w_p$ for $p\le q$ in coordinatewise order.
+Thus $G^+$ charges both endpoints, including just one weight if $p=q$.
+Write $M=N^{1/3}$. In the symmetric exponential case \eqref{eq:scaling}
+reads
+\[
+ \pi_N(p)=\left(\frac{k_p}{N},\frac{p_1-p_2}{2M^2}\right),
+ \qquad M_N(\pi_N(p);\pi_N(q))
+ =\frac{G(p,q)-2(k_q-k_p)}{2M}.
+\]
+By Section~\ref{sec:tightness} every subsequential limit $K$ satisfies
+(T1). Fix a finite wedge with distinct sites $x_i$, heights $a_i$,
+and value $-\infty$ elsewhere. Translate so that $\max_i x_i=0$,
+shifting the observation points by the same amount. By translation
+invariance it suffices to identify the law of
+\[
+ V_l=\max_i\{a_i+K(0,x_i;t,y_l)\},\qquad y_1<\cdots<y_m,\quad t>0 .
+\]
+
+\paragraph{The particle law.}
+We use the correspondence between the exclusion process and exponential
+last passage going back to Rost \cite{Rost}, with the waiting-time
+convention of \cite[Section~2.1]{FS}.
+Start the totally asymmetric simple exclusion process (TASEP) with
+$n$ particles at integer sites $Y_0>\cdots>Y_{n-1}$. Independently
+at rate one, each particle attempts a step to the right and moves if
+the next site is vacant. Write $Y_j(u)$ for its position at time $u$.
+For finitely many requirements $Y_{j_l}(u)\ge z_l$, set
+$q_l=(z_l+j_l,j_l)$ and
+\[
+ D(Y)=\{(d,j)\in\mathbb Z^2:0\le j<n,\ d>Y_j+j,\
+                       (d,j)\le q_l\text{ for some }l\}.
+\]
+Their joint probability equals the probability that every chain in
+$D(Y)$ has total weight at most $u$. Here a chain is any subset totally
+ordered by the coordinatewise order.
+
+To see this, note that $Y_j+j$ is nonincreasing in $j$. The minimal
+sites of $D(Y)$ are exactly the next sites $(Y_j+j+1,j)$ that lie in
+$D(Y)$ and whose particles can move. Indeed, only the first required
+column in each row can be minimal. If particle $j$ is blocked, the site in the
+same column one row earlier is required. If it can move, all earlier rows
+have already reached that column. A successful move erases
+its next site if present. All other attempts leave the set unchanged.
+The requirements hold precisely when the set is empty.
+
+Let $F_Y(u)$ be the chain probability. Run the exponential clocks of
+the minimal sites, adding independent dummy clocks so there is one
+clock per label. If $D(Y)$ is nonempty, then
+\[
+ F_Y(u)=\sum_{j=0}^{n-1}\int_0^u e^{-ns} F_{T_jY}(u-s)\,ds ,
+\]
+where $T_j$ attempts the move of particle $j$. Indeed, subtracting
+$s$ from the clocks of all minimal sites subtracts $s$ from the
+maximum chain weight as long as the remaining weights are nonnegative.
+Every chain can be extended down to a minimal site and contains at
+most one such site. When a minimal site's clock rings, its residual
+weight is zero and the site can be erased. A dummy ring leaves the
+set unchanged. The joint density for label $j$ to ring first at $s$
+is $e^{-ns}$, and memorylessness gives fresh independent residual
+weights. Ties have probability zero.
+
+The particle probability satisfies the same recursion by its first
+attempt. Equivalently a prescribed word of $r$ labels in time $u$
+has probability $e^{-nu}u^r/r!$, by conditioning on the Poisson
+number of attempts. Both probabilities are one for $D(Y)=\varnothing$.
+If two solutions differ by at most $A e^u$ for all $Y,u$, the recursion
+improves $A$ to $An/(n+1)$. Iteration gives uniqueness among bounded
+solutions.
+
+\paragraph{From a finite wedge to rectangles.}
+Put $X_i=\lfloor 2M^2 x_i\rfloor$ and let $A_i$ be the largest
+integer of the parity of $X_i$ at most $Ma_i$. Define
+\[
+ H(z)=\max_i\{A_i-|z-X_i|\},\qquad C=H(0),\qquad
+ L=\min_i X_i-1-\lceil M^4\rceil .
+\]
+The slopes of $H$ on the integer lattice are $\pm1$ by parity and
+the Lipschitz bound. Occupy the sites $L\le z<0$ at which
+$H(z+1)-H(z)=1$. All slopes to the right of zero are $-1$.
+If $R_u(z)$ counts particles at or to the right of $z$ at time $u$,
+summing the slopes gives
+\[
+ H(z)=C-z-2R_0(z)\qquad(z\ge L).
+\]
+In particular $C$ is even and $C=H(L)+L+2n$. The padding to the
+left of the leftmost peak gives $n\ge\lceil M^4\rceil$.
+
+For $z_l=\lfloor 2M^2 y_l\rfloor$ and thresholds $b_l$, consider
+the particle height events
+\begin{equation}\label{eq:packed-heights}
+ \frac{C-z_l-2R_{2Nt}(z_l)+Nt}{M}\le b_l\qquad(1\le l\le m).
+\end{equation}
+They are precisely the requirements $Y_{j_l}(2Nt)\ge z_l$ with
+\[
+ j_l=\left\lceil\frac{C-z_l+Nt-Mb_l}{2}\right\rceil-1.
+\]
+The subtraction of one accounts for labelling from zero. Since
+$C=O(M)$ and $z_l=O(M^2)$, all labels lie in $[0,n)$ for large $N$.
+
+The lower corners of the required region are
+\[
+ p_i=\left(\frac{C+X_i-A_i}{2},\frac{C-X_i-A_i}{2}\right).
+\]
+Indeed for $0\le j<n$ and $z=d-j\ge L$,
+\[
+ d>Y_j+j
+ \ \Longleftrightarrow\ R_0(z)\le j
+ \ \Longleftrightarrow\ d+j\ge C-H(d-j)
+ \ \Longleftrightarrow\ (d,j)\ge p_i\text{ for some }i .
+\]
+The bounds on each tent at $0$ and $L$ give $(p_i)_2\ge0$ and
+$(p_i)_1\ge L+n$. Hence a site between $p_i$ and $q_l$ lies in
+a valid row and has $d-j>L$. Conversely every required site has
+$d-j>Y_j\ge L$. This proves
+$D(Y)=\bigcup_{i,l}[p_i,q_l]$, with coordinatewise intervals.
+
+Every nonempty chain in the union lies in a single such rectangle.
+Take a lower corner for its first site and an upper corner for its last.
+In a rectangle the maximum chain weight is $G^+$ since nonnegative
+weights allow extension to a full up-right path. Translate all corners
+by $-(C/2,C/2)$, writing $P_i,Q_l$ for the resulting sites.
+The weights have a translation-invariant joint law. Thus the probability
+of \eqref{eq:packed-heights} equals
+\begin{equation}\label{eq:packed-rectangles}
+ \mathbb P\{G^+(P_i,Q_l)\le 2Nt\text{ for all }i,l\}.
+\end{equation}
+Here all pairs are feasible for large $N$, as the next calculation
+also shows.
+
+\paragraph{Removing the rounding.}
+The spatial coordinates of $\pi_N(P_i)$ and $\pi_N(Q_l)$ are
+$X_i/(2M^2)$ and $z_l/(2M^2)$. Their layers satisfy
+\[
+ a_i-\frac{2}{M}<a_i^{(N)}:=-\frac{k_{P_i}}{M}\le a_i,\qquad
+ b_l<b_l^{(N)}:=\frac{Nt-k_{Q_l}}{M}\le b_l+\frac{2}{M}.
+\]
+Indeed $k_{P_i}=-A_i$ and $k_{Q_l}=z_l+2j_l-C$.
+Thus $\pi_N(P_i)\to(0,x_i)$ and $\pi_N(Q_l)\to(t,y_l)$.
+The difference of layers is $Nt+O(M)$, whereas the change in the
+difference of the two lattice coordinates is $O(M^2)$. This proves
+feasibility. The event in \eqref{eq:packed-rectangles} is exactly
+\[
+ a_i^{(N)}+M_N(\pi_N(P_i);\pi_N(Q_l))+\frac{w_{P_i}}{2M}
+ \le b_l^{(N)}\qquad\text{for all }i,l.
+\]
+For any $\eta>0$, the probability that any source correction exceeds
+$\eta$ is at most $\sum_i e^{-2M\eta}$. Along any subsequence converging to $K$,
+the interpolated values at the moving pairs therefore converge jointly
+in law by continuity of evaluation on $C(\mathcal D)\times\mathcal D$. The points depend
+on the fixed thresholds $b_l$, but their limits do not.
+
+Let $F(b)$ be the KPZ fixed point distribution function for this
+wedge, time and list of observations. The finite-wedge limit of
+Matetski, Quastel and Remenik \cite{MQR} gives $F(b)$ as the limit
+of the probability of \eqref{eq:packed-heights}. For the precise
+finite truncation and rounding used here see the
+\href{https://github.com/scottnarmstrong/KPZ-directed-landscape/blob/8161c07f773f84cf28ac802f5cd94ade7542357f/lean/KPZDirectedLandscape/KPZFixedPoint/Representation/FiniteWedgeCdf.lean}{packed-height limit}
+in \cite{dl-lean}, with mesh $M^{-2}$. In that result the sites are
+listed from right to left. The shift by the rightmost site there is
+exactly the translation made at the start of this appendix.
+
+Apply the open and closed set bounds for weak convergence after
+subtracting the rounded thresholds and taking maxima over $i$.
+The preceding estimates give
+\[
+ \mathbb P\{V_l<b_l\text{ for all }l\}\ \le\ F(b)\
+ \le\ \mathbb P\{V_l\le b_l\text{ for all }l\}.
+\]
+Use the first inequality at $b+\eta\mathbf 1$ and let $\eta\downarrow0$.
+Right continuity of $F$ follows, for instance, from the finite-wedge
+formula for the directed landscape in \cite{dl-lean}. Hence
+$\mathbb P\{V_l\le b_l\text{ for all }l\}=F(b)$, without an
+atomlessness assumption.
+
+Time translation gives the same conclusion on any interval.
+By (T1), $K$ has independent increments on disjoint closed intervals
+and satisfies variational composition simultaneously. Together with
+the finite-wedge laws just proved, these are precisely the hypotheses
+of the continuous-field characterization in \cite{DZ,dl-lean}.
+Consequently $K$ has the law of $\mathcal L$. Tightness now gives
+convergence of the full sequence.
+
 \begin{thebibliography}{AI-Burgers}
 \raggedright
+\interlinepenalty=10000
 \setlength{\itemsep}{1.5pt}
 \setlength{\parskip}{0pt}
 
@@ -2783,6 +3038,15 @@ AI-generated research draft.
 \emph{From planar first-passage percolation to the directed landscape}.
 Produced with an AI research agent directed by S.~Armstrong.
 \href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/b2064d14d9cbde80b6406c311108ebe90cc466c4/research/archive/20261214T084954Z/landscape.tex}{FPP-fluctuations, version~4, 14 December 2026}.
+
+\bibitem[DL-Lean]{dl-lean}
+\emph{KPZ-directed-landscape}.
+Lean formalization produced by AI agents directed by S.~Armstrong,
+including the directed landscape construction contributed by
+C.~Janjigian. See
+\href{https://github.com/scottnarmstrong/KPZ-directed-landscape/blob/8161c07f773f84cf28ac802f5cd94ade7542357f/identification/KPZIdentification/Frozen/Roots/IsDLLawIffEqDovFieldLaw.lean}{the finite-wedge identification theorem}
+and the accompanying
+\href{https://github.com/scottnarmstrong/KPZ-directed-landscape/tree/8161c07f773f84cf28ac802f5cd94ade7542357f/identification/ledger}{proof notes}.
 
 \bibitem[BCS]{BCS}
 M.~Bal\'azs, E.~Cator and T.~Sepp\"al\"ainen.
@@ -2839,6 +3103,11 @@ E.~Emrah, C.~Janjigian and T.~Sepp\"al\"ainen.
 E.~Emrah, C.~Janjigian and T.~Sepp\"al\"ainen.
 \emph{Optimal-order exit point bounds in exponential last-passage percolation via the coupling technique}.
 \href{https://arxiv.org/abs/2105.09402}{arXiv:2105.09402}.
+
+\bibitem[FS]{FS}
+P.~L.~Ferrari and H.~Spohn.
+\emph{On time correlations for KPZ growth in one dimension}.
+\href{https://arxiv.org/abs/1602.00486}{arXiv:1602.00486}.
 
 \bibitem[GT]{GT}
 Y.~Gu and R.~Tao.
@@ -2916,6 +3185,13 @@ M.~Rahman.
 E.~M.~Rains.
 \emph{A mean identity for longest increasing subsequence problems}.
 \href{https://arxiv.org/abs/math/0004082}{arXiv:math/0004082}.
+
+\bibitem[Rost]{Rost}
+H.~Rost.
+\emph{Non-equilibrium behaviour of a many particle process.
+Density profile and local equilibria}.
+\href{https://doi.org/10.1007/BF00536194}{Z.~Wahrsch.\ Verw.\ Gebiete
+\textbf{58} (1981), 41--53}.
 
 \bibitem[Sep]{Sep}
 T.~Sepp\"al\"ainen.
