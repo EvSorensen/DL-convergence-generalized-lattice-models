@@ -50,7 +50,7 @@ theorem value_limit (hφ : Tendsto φ atTop atTop)
   refine ((hc.tendsto (K,d)).comp (hl.prodMk_nhds (hu.comp hφ))).congr' ?_
   filter_upwards [hφ.eventually hm] with r hr
   change kernel (φ r) (ω r) (u (φ r)) = _
-  rw [show u (φ r) = ⟨z (φ r),hr⟩ from dif_pos hr]
+  rw [show u (φ r) = ⟨z (φ r),hr⟩ from dite_eq_left hr]
   rfl
 
 def discrepancy (i : Fin (k+1)) (l : Fin m) (n : ℕ) (w : Noise) : ℝ :=

@@ -32,7 +32,7 @@ private theorem later_subset {A B : ℕ → Set Noise} {C : Set Kernel}
       Tendsto (fun r => kernel (φ r) (ω r)) atTop (𝓝 K) →
       (∀ r, ω r ∈ A (φ r)) → (∀ r, ω r ∉ B (φ r)) → K ∈ C) :
     (⋂ m, later A B m) ⊆ C := by
-  letI := TopologicalSpace.metrizableSpaceMetric Kernel
+  let _ := TopologicalSpace.metrizableSpaceMetric Kernel
   intro K hK
   have approx (m : ℕ) : ∃ n ≥ m, ∃ ω ∈ A n, ω ∉ B n ∧
       edist K (kernel n ω) < (m : ℝ≥0∞)⁻¹ := by
