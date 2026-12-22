@@ -1,10 +1,10 @@
 # Directed landscape convergence for a generalized class of lattice growth models
 
-[Read the paper](output/pdf/ksz.pdf) · [LaTeX source](ksz.tex) · [Theorem 1.1 in Lean](DOV/KSZDOV/Theorem.lean) · [Join the discussion](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/discussions/142)
+[Read the paper](output/pdf/ksz.pdf) · [LaTeX source](ksz.tex) · [Theorem 1.1 in Lean](DOV/KSZUnconditional/Conclusion.lean) · [Join the discussion](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/discussions/142)
 
 [Kołodziejek, Sorensen and Zeng (KSZ)](https://arxiv.org/abs/2612.24334) introduced a class of conditional-quantile lattice recursions. In the spirit of recent results on KPZ universality, we prove convergence in law of the rescaled point-source field to the directed landscape for a broad class of these recursions under polymer convexity and exponential moment assumptions. This gives a unified proof for the four classical solvable lattice polymers (log-gamma, strict-weak, beta and inverse-beta).
 
-The proof also covers [continuous strict-weak last passage and the Kummer–beta model](ksz.tex#L364-L400) (§1.2, p. 6). [Theorem 1.2](ksz.tex#L240-L252) (p. 4) gives new examples of point-kernel convergence for the Matsumoto–Yor, Kummer–gamma and perturbed beta models, including the critical perturbed beta case. The [model definitions and proof](ksz.tex#L2174-L2751) are in Section 7 (pp. 31–38). The argument also applies to a [broad class of nonlinear recursions](ksz.tex#L402-L437) (§1.2, p. 7) that are not expected to be exactly solvable in general.
+The proof also covers [continuous strict-weak last passage and the Kummer–beta model](ksz.tex#L364-L400) (§1.2, p. 6). [Theorem 1.2](ksz.tex#L240-L252) (p. 4) gives new examples of point-kernel convergence for the Matsumoto–Yor, Kummer–gamma and perturbed beta models, including the critical perturbed beta case. The [model definitions and proof](ksz.tex#L2235-L2813) are in Section 7 (pp. 32–39). The argument also applies to a [broad class of nonlinear recursions](ksz.tex#L402-L437) (§1.2, p. 7) that are not expected to be exactly solvable in general.
 
 **Community review.** Motivated by recent AI-generated work on [strong KPZ universality](https://github.com/nitromannitol/KPZ-universality) and [planar first-passage percolation](https://github.com/scottnarmstrong/FPP-fluctuations), we were naturally curious whether one could establish convergence to the directed landscape for this new class of models. Bartosz Kołodziejek, Evan Sorensen and Xiaolin Zeng prompted the AI agents that generated this proof. Evan Sorensen benefited from access to a GPT Pro 200 seat provided by Amol Aggarwal as part of OpenAI’s support for researchers affiliated with the Simons Foundation, and in particular in relation to the Targeted Simons Research Group on Universality of Integrable Systems. We invite the community to help us better understand KPZ universality. [Ask a question, suggest a simpler argument or flag a gap](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/discussions/142). No Lean experience is needed.
 
@@ -31,7 +31,7 @@ Please cite the manuscript as an AI-generated text and identify the version you 
 
 ### Lean formalization
 
-The [Lean 4 proof accompanying the 17 December 2026 manuscript](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/tree/d1dcac9172c4a988f6956bdde3ccdfad9f0970c9) establishes Theorem 1.1 under [two external hypotheses](#what-lean-verifies). To cite this version of the proof, use the following BibTeX entry.
+The [current proof](DOV/KSZUnconditional/Conclusion.lean) discharges all external paper hypotheses. The [earlier Lean 4 proof accompanying the 17 December 2026 manuscript](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/tree/d1dcac9172c4a988f6956bdde3ccdfad9f0970c9) establishes Theorem 1.1 under [two external hypotheses](DOV/README.md). To cite that earlier version of the proof, use the following BibTeX entry.
 
 ```bibtex
 @misc{dl-generalized-lattice-lean,
@@ -47,7 +47,7 @@ The [Lean 4 proof accompanying the 17 December 2026 manuscript](https://github.c
 
 ## What Lean verifies
 
-**Lean verifies [Theorem 1.1](DOV/KSZDOV/Theorem.lean) conditional on two external results, one by Dauvergne–Virág and one by Dauvergne–Zhang.** Both refer to the same directed landscape law [constructed in Lean](DOV/KSZDOV/Source.lean). The field converges in distribution in the topology of uniform convergence on compact sets of pairs of space-time points with strictly ordered times. The result holds separately at each fixed interior tilt, with centering and scaling recomputed there.
+**Lean verifies [Theorem 1.1](DOV/KSZUnconditional/Conclusion.lean) under its stated model hypotheses, with no external paper results assumed.** The limiting law is the [directed landscape constructed in Lean](DOV/KSZDOV/Source.lean). The field converges in distribution in the topology of uniform convergence on compact sets of pairs of space-time points with strictly ordered times. The result holds separately at each fixed interior tilt, with centering and scaling recomputed there.
 
 The kernel converges jointly with the profiles from any fixed finite family of convergent deterministic initial data. Each profile starts from a nonempty finite set on its own starting layer. For example, two sources at time $s$ with limiting locations $x_1,x_2$ and limiting centered heights $a_1,a_2$ give the limiting profile
 
@@ -57,18 +57,20 @@ $$
 
 The same random landscape drives both terms and every profile in the family. If two starting points coincide, the higher initial height wins.
 
-Our Lean proofs of the [increment estimate](docs/proof-routes/LAT-04.md) and the [mixed boundary transform](docs/proof-routes/LAT-16.md) adapt arguments from the [KSZ formalization in Bartosz Kołodziejek’s repository](https://github.com/kolodziejek/lattice-growth-lean). For the directed landscape construction of Dauvergne, Ortmann and Virág (DOV), we adapted [Chris Janjigian’s contribution](https://github.com/scottnarmstrong/KPZ-directed-landscape/pull/1) to [Scott Armstrong’s repository](https://github.com/scottnarmstrong/KPZ-directed-landscape/tree/48c6307aa2e2bf69ff05e8c5f919656dcc924e3f/contrib/DirectedLandscapeDOV).
-
-The two external results appear as explicit hypotheses in [`KSZ.Work.DOV.theorem_1_1`](DOV/KSZDOV/Theorem.lean). The [statement review](DOV/REVIEW.md) explains how the proof uses one landscape for the kernel and all the profiles.
-
-| Paper | External result used in Lean |
-| --- | --- |
-| [Dauvergne–Virág](Lean/KSZ/Work/IN03.lean) | Rotated exponential last-passage limit |
-| [Dauvergne–Zhang](Lean/KSZ/Work/IN04.lean) | Characterization via the KPZ fixed point |
-
-**Which examples are verified?** Lean checks the [symmetric exponential model](Lean/KSZ/Work/REF03.lean) used in the comparison. The paper also proves convergence for other examples, including the [Matsumoto–Yor, Kummer–gamma and critical perturbed beta models](ksz.tex#L2177-L2235). Lean verification of these additional examples is still incomplete.
+**Which examples are verified?** Lean checks the [symmetric exponential model](Lean/KSZ/Work/REF03.lean) used in the comparison. The paper also proves convergence for other examples, including the [Matsumoto–Yor, Kummer–gamma and critical perturbed beta models](ksz.tex#L2245-L2297). Lean verification of these additional examples is still incomplete.
 
 The comparison argument is verified for the subsequential limits arising here. The general one-sided criterion for arbitrary kernels in Theorem 1.3, the counterexample and the comparison with the usual linear beta boundary remain manuscript results.
+
+## Lean formalizations we drew on
+
+* **Lattice estimates.** We adapted arguments from Bartosz Kołodziejek’s [formalization of KSZ](https://github.com/kolodziejek/lattice-growth-lean) for the [increment estimate](docs/proof-routes/LAT-04.md) and the [mixed boundary transform](docs/proof-routes/LAT-16.md). The latter uses the change of measure in [RainsEJS.lean](https://github.com/kolodziejek/lattice-growth-lean/blob/d1ca9e2c3dead7cdadb3d2f2a2de76c873b54132/LatticeGrowth/Stationary/RainsEJS.lean). Our original audit tool also adapts [the project’s checker](https://github.com/kolodziejek/lattice-growth-lean/blob/2c1e4ccb9109887d45d4531d14856012c2d60193/scripts/Audit.lean).
+* **Construction of the directed landscape.** [Chris Janjigian’s contribution](https://github.com/scottnarmstrong/KPZ-directed-landscape/pull/1) to [Scott Armstrong’s KPZ-directed-landscape repository](https://github.com/scottnarmstrong/KPZ-directed-landscape) formalizes the construction of Dauvergne, Ortmann and Virág. We adapted [DirectedLandscapeDOV](https://github.com/scottnarmstrong/KPZ-directed-landscape/tree/48c6307aa2e2bf69ff05e8c5f919656dcc924e3f/contrib/DirectedLandscapeDOV) to [express the law in our coordinates](DOV/KSZDOV/Source.lean).
+* **Exponential last passage.** In [Appendix A](docs/proof-routes/EXPONENTIAL-REFERENCE.md) we use the same repository’s [finite TASEP law](https://github.com/scottnarmstrong/KPZ-directed-landscape/tree/8161c07f773f84cf28ac802f5cd94ade7542357f/lean/KPZDirectedLandscape/TASEP/Law) and [convergence of packed particle heights](https://github.com/scottnarmstrong/KPZ-directed-landscape/blob/8161c07f773f84cf28ac802f5cd94ade7542357f/lean/KPZDirectedLandscape/KPZFixedPoint/Representation/FiniteWedgeCdf.lean) to obtain the finite-wedge distributions of the exponential limit.
+* **Identification of the limit.** We apply the repository’s [finite-wedge characterization of the directed landscape](https://github.com/scottnarmstrong/KPZ-directed-landscape/blob/8161c07f773f84cf28ac802f5cd94ade7542357f/identification/KPZIdentification/Frozen/Roots/IsDLLawIffEqDovFieldLaw.lean) twice, first to the [exponential model](DOV/KSZUnconditional/Reference.lean) and then to the [general lattice model](DOV/KSZUnconditional/Identification.lean).
+
+The [one-sided comparison](DOV/KSZUnconditional/Comparison.lean) draws on Sections 13–14 of the AI-generated text [*Strong KPZ universality for last-passage percolation*](https://github.com/nitromannitol/KPZ-universality/blob/da25e8f9c4893f5211330b84a2c29365deeadd5c/lpp/paper.pdf). The [archived Lean formalization of that work](https://github.com/nitromannitol/KPZ-universality-history/tree/main/Lean) gives a related argument. We prove the comparison for our models here without importing its identification theorem.
+
+The proof uses [Mathlib](https://github.com/leanprover-community/mathlib4). The [upstream credits](https://github.com/scottnarmstrong/KPZ-directed-landscape/blob/8161c07f773f84cf28ac802f5cd94ade7542357f/README.md#credit) describe earlier contributions from [Chris Janjigian’s KPZ project](https://github.com/cjanjigi/KPZ). The [DOV package notes](https://github.com/scottnarmstrong/KPZ-directed-landscape/blob/48c6307aa2e2bf69ff05e8c5f919656dcc924e3f/contrib/DirectedLandscapeDOV/README.md) also credit work by Yuchen Liao and Scott Armstrong.
 
 ## Follow the proof
 
@@ -81,11 +83,14 @@ flowchart TD
     B --> C["Tightness and subsequential limits"]
     C --> D["Local copies and forward Brownian equilibrium"]
     E["DOV landscape constructed in Lean"] --> F["Reference comparison identities"]
-    V["Dauvergne–Virág exponential limit"] --> F
+    P["Packed particle limit in Lean"] --> V["Exponential reference limit"]
+    C --> V
+    V --> F
     D --> G["One-sided comparison of transition laws"]
     F --> G
     G --> H["Identification of each limit"]
-    Z["Dauvergne–Zhang characterization"] --> H
+    Z["Finite-wedge characterization in Lean"] --> V
+    Z --> H
     C --> I["Joint kernel convergence"]
     H --> I
     I --> J["Reapply at each fixed interior tilt"]
@@ -99,24 +104,25 @@ flowchart TD
 | How is the mixed boundary transform proved? | [KSZ Proposition 3.2 in Lean](Lean/KSZ/Work/LAT16.lean) and [proof note](docs/proof-routes/LAT-16.md) |
 | What controls the field at both endpoints? | [Vertex estimates](Lean/KSZ/Work/LAT90.lean) and [midpoint control](Lean/KSZ/Work/LAT91.lean) |
 | How is the reference landscape constructed? | [DOV construction and coordinate change](DOV/README.md) and [reference law](DOV/KSZDOV/Source.lean) |
-| How is the limiting law identified? | [Local copies](Lean/KSZ/Work/CMP03.lean), [forward evolution](Lean/KSZ/Work/CMP06.lean), [comparison](Lean/KSZ/Work/CMP90.lean) and [recovery of the joint law](Lean/KSZ/Work/REF11.lean) |
-| Where are the conditional reductions discharged? | [Base model](Lean/KSZ/Work/END02.lean), [tilted model](Lean/KSZ/Work/END03.lean) and [finite-source profiles](Lean/KSZ/Work/FIN04.lean) |
+| How does the exponential field converge? | [Particle law](DOV/KSZUnconditional/ParticleLaw.lean), [finite-wedge distributions](DOV/KSZUnconditional/Distribution.lean) and [reference convergence](DOV/KSZUnconditional/Reference.lean) |
+| How is the limiting law identified? | [Comparison](DOV/KSZUnconditional/Comparison.lean), [composition](DOV/KSZUnconditional/Composition.lean) and [field identification](DOV/KSZUnconditional/Identification.lean) |
+| How do the base model, tilts and finite-source statements fit together? | [Reduction](DOV/KSZUnconditional/Reduction.lean) and [final theorem](DOV/KSZUnconditional/Conclusion.lean) |
 
-The [proof notes](docs/proof-routes/) explain differences between the paper and Lean. The [work plan](docs/work-packages.md) and [completion records](plan/landed/) give the dependency graph and the fully qualified names for each package. Line numbers in the original plans and records refer to the [earlier manuscript](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/blob/4887f05346c05f152a15c876e19c9bf74bf663c1/ksz.tex). The [current statement](ksz.tex#L223-L238) and [finite-source proof](ksz.tex#L1473-L1481) have the same mathematical content.
+The [proof notes](docs/proof-routes/) explain differences between the paper and Lean. The [work plan](docs/work-packages.md) and [completion records](plan/landed/) give the dependency graph and the fully qualified names for each package. Line numbers in the original plans and records refer to the [earlier manuscript](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/blob/4887f05346c05f152a15c876e19c9bf74bf663c1/ksz.tex). The [current statement](ksz.tex#L223-L238) and [finite-source proof](ksz.tex#L1526-L1534) have the same mathematical content.
 
 ## Reproduce the checks
 
-[![Verify main](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/actions/workflows/verify.yml?query=branch%3Amain) · [Two-input statement review](DOV/REVIEW.md) · [Build history](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/actions/workflows/verify.yml)
+[![Verify main](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/actions/workflows/verify.yml?query=branch%3Amain) · [Proof and dependency audit](DOV/UNCONDITIONAL.md) · [Build history](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/actions/workflows/verify.yml)
 
-Install [Elan](https://github.com/leanprover/elan), Git and Python 3.9 or later. From the repository root, run the following command to verify [Theorem 1.1 with the DOV construction](DOV/README.md).
+Install [Elan](https://github.com/leanprover/elan), Git and Python 3.11 or later. From the repository root, run the following command to check [Theorem 1.1 and its complete dependencies](DOV/UNCONDITIONAL.md).
 
 ```sh
-python3 DOV/verify.py --cache
+python3 DOV/verify_unconditional.py --cache
 ```
 
-The verifier checks the pinned dependencies, builds the proof, checks the [full theorem statement](DOV/KSZDOV.lean) and [audits the axioms](DOV/Audit.lean) used by the proof. It prints the theorem type and the axiom list. On a warm build, omit `--cache`.
+The verifier checks the pinned dependencies, builds the proof and checks the [full theorem statement](DOV/KSZUnconditional.lean). The [dependency audit](DOV/AuditUnconditional.lean) follows the proof of Theorem 1.1 through the imported results. The only axioms it found were `propext`, `Classical.choice` and `Quot.sound`. On a warm build, omit `--cache`.
 
-The GitHub badge tracks the [KSZ project](docs/verification.md). Its workflow checks the work plan, pins, compilation and axiom dependencies of the original modules. The DOV verification above runs separately. The following commands reproduce the GitHub checks.
+The GitHub badge tracks the [KSZ project](docs/verification.md). Its workflow checks the work plan, pins, compilation and axiom dependencies of the original modules. The full verification above runs separately. The following commands reproduce the GitHub checks.
 
 ```sh
 python3 scripts/plan.py check
@@ -124,15 +130,15 @@ python3 -m unittest discover -s scripts
 python3 scripts/verify.py --cache
 ```
 
-The [underlying theorem](Lean/KSZ/Work/END04.lean) takes DOV as a third input. The same file defines `Joint`, the joint convergence statement. The [source guide](docs/assumptions.md) and [original verification report](docs/three-sources.md) describe that formulation. To inspect its four applications, run `lake env lean ../scripts/ThreeSources.lean` from `Lean/` after building the KSZ project.
+The [original conditional theorem](Lean/KSZ/Work/END04.lean) takes three external inputs and defines `Joint`, the joint convergence statement. The [source guide](docs/assumptions.md) and [original verification report](docs/three-sources.md) describe that formulation. The [two-input version](DOV/README.md) uses the constructed DOV law.
 
-To inspect the two-input theorem again without rebuilding, run `lake env lean KSZDOV.lean` from `DOV/` after the DOV check.
+After the full build, run `lake -f unconditional.toml env lean KSZUnconditional.lean` from `DOV/` to inspect the theorem and axiom report again.
 
 For the current proof, build from this checkout. The [historical archive](archive/) contains an earlier Lean snapshot and an audit of a previous manuscript.
 
 ## Contributing
 
-[Join the mathematical discussion](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/discussions/142) or [report a specific discrepancy](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/issues/new?template=mismatch.md). We especially welcome independent checks of the DOV construction and the two external inputs, extensions of the one-sided criterion and examples of models satisfying polymer convexity.
+[Join the mathematical discussion](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/discussions/142) or [report a specific discrepancy](https://github.com/EvSorensen/DL-convergence-generalized-lattice-models/issues/new?template=mismatch.md). We especially welcome independent checks of the DOV construction, the particle correspondence and the finite-wedge characterization, extensions of the one-sided criterion and examples of models satisfying polymer convexity.
 
 [Contribution guide](CONTRIBUTING.md) · [Lean overview](Lean/README.md) · [Reuse guide](docs/reuse.md) · [Agent instructions](AGENTS.md)
 

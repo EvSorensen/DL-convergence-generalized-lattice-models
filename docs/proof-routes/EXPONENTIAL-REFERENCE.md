@@ -8,8 +8,10 @@ Lemma 6.1. The Lean proof through
 `DOV/KSZUnconditional/Reference.lean` uses the constructed reference
 law, a criterion for identifying fields, and the packed-height limit
 for the finite particle system. There is no input asserting convergence
-of exponential last passage. The final step is to instantiate the
-criterion and the packed-height limit with their proofs.
+of exponential last passage. [Identification](../../DOV/KSZUnconditional/Identification.lean)
+instantiates the criterion with the DOV field law.
+[Conclusion](../../DOV/KSZUnconditional/Conclusion.lean) specializes the
+packed-height limit to the lattice mesh and applies both proofs.
 
 ## From the finite formula to the whole field
 
